@@ -18,7 +18,17 @@
     "strict": true,
     "target": "es2022",
     "paths": {
-      "@obsidiancodes/ngx-codemirror": ["./packages/ngx-codemirror/src/index.ts"]
+      "@obsidiancodes/ngx-codemirror": ["./packages/ngx-codemirror/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-view": ["./packages/ngx-codemirror-view/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-commands": ["./packages/ngx-codemirror-commands/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-language": ["./packages/ngx-codemirror-language/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-autocomplete": [
+        "./packages/ngx-codemirror-autocomplete/src/index.ts"
+      ],
+      "@obsidiancodes/ngx-codemirror-search": ["./packages/ngx-codemirror-search/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-lint": ["./packages/ngx-codemirror-lint/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-collab": ["./packages/ngx-codemirror-collab/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-diff": ["./packages/ngx-codemirror-diff/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
