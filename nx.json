@@ -27,8 +27,11 @@
     }
   },
   "release": {
+    "projects": ["packages/*"],
+    "projectsRelationship": "independent",
     "version": {
-      "preVersionCommand": "pnpm exec nx run-many -t build"
+      "preVersionCommand": "pnpm exec nx run-many -t build",
+      "preserveLocalDependencyProtocols": false
     }
   },
   "generators": {

@@ -1,0 +1,12 @@
+{
+  "name": "@obsidiancodes/ngx-codemirror-autocomplete",
+  "version": "0.0.1",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@codemirror/autocomplete": "^6.20.0",
+    "@codemirror/state": "^6.7.0",
+    "@obsidiancodes/ngx-codemirror": "workspace:^"
+  }
+}
