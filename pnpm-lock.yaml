@@ -242,10 +242,10 @@ importers:
         version: 22.2.8(chokidar@5.0.0)
       '@angular/build':
         specifier: ~22.2.0
-        version: 22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)
+        version: 22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(@types/node@22.20.7)(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)
       '@angular/cli':
         specifier: ~22.2.0
-        version: 22.2.8(chokidar@5.0.0)
+        version: 22.2.8(@types/node@22.20.7)(chokidar@5.0.0)
       '@angular/compiler-cli':
         specifier: ~22.2.0
         version: 22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3)
@@ -254,19 +254,34 @@ importers:
         version: 22.2.7
       '@nx/angular':
         specifier: 24.1.1
-        version: 24.1.1(f75a14c3001443e549cb0d9e59398aae)
+        version: 24.1.1(22f8efb64a26718872e94c4330526703)
+      '@nx/devkit':
+        specifier: 24.1.1
+        version: 24.1.1(nx@24.1.1(typescript@6.0.3))
       '@nx/js':
         specifier: 24.1.1
         version: 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
       '@nx/oxlint':
         specifier: 24.1.1
         version: 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(oxlint@1.97.0)(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      '@nx/playwright':
+        specifier: 24.1.1
+        version: 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      '@nx/web':
+        specifier: 24.1.1
+        version: 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@nx/eslint@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)))(@nx/playwright@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)))(debug@4.4.3(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      '@playwright/test':
+        specifier: ^1.37.0
+        version: 1.65.2
       '@schematics/angular':
         specifier: ~22.2.0
         version: 22.2.8(chokidar@5.0.0)
       '@swc/helpers':
         specifier: ~0.5.18
         version: 0.5.24
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
       autoprefixer:
         specifier: ^10.4.0
         version: 10.7.1(postcss@8.5.34)
@@ -299,7 +314,7 @@ importers:
         version: 6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)
       vitest:
         specifier: ^4.0.8
-        version: 4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
+        version: 4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
 
   packages/ngx-codemirror:
     dependencies:
@@ -2116,6 +2131,37 @@ packages:
       oxlint:
         optional: true
 
+  '@nx/playwright@24.1.1':
+    resolution: {integrity: sha512-kStFLU/xJwk4SKzaHHLA+dayb5+dK3IJaweVJP6x67E1bSylpHYnnlUcc3Hy5uqmi2yyCITghK6tNyBIeTVWaA==}
+    peerDependencies:
+      '@playwright/test': ^1.36.0
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+
+  '@nx/web@24.1.1':
+    resolution: {integrity: sha512-NNOC8zzF6lt3cnCnh8OfCxdQ7eG3NU3fN/U+suce3McGpKOK0kZdzhbBiHvyUdmysnxJb99cguMJH+eTdWSeog==}
+    peerDependencies:
+      '@nx/cypress': 24.1.1
+      '@nx/eslint': 24.1.1
+      '@nx/jest': 24.1.1
+      '@nx/playwright': 24.1.1
+      '@nx/vite': 24.1.1
+      '@nx/webpack': 24.1.1
+    peerDependenciesMeta:
+      '@nx/cypress':
+        optional: true
+      '@nx/eslint':
+        optional: true
+      '@nx/jest':
+        optional: true
+      '@nx/playwright':
+        optional: true
+      '@nx/vite':
+        optional: true
+      '@nx/webpack':
+        optional: true
+
   '@nx/workspace@24.1.1':
     resolution: {integrity: sha512-IiijJ07lm6kKAbnyUG0/p+oVJyHI1IKYFwp62QW2fXBNZCvL2SLUkylsPRCemICGYK78UhxE4DmgOlZvYiceIg==}
 
@@ -2585,6 +2631,11 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   '@rolldown/binding-android-arm-eabi@1.2.16':
     resolution: {integrity: sha512-ia3DwAs0OsMGS7+IConptSiyk9pEXkOx/AbJ2n/lAGxH3QkWQus1t8d7gnAT38FCU2sQu8lUbeR6AiZFv4JxaA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2834,6 +2885,9 @@ packages:
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
+
+  '@types/node@22.20.7':
+    resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
 
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
@@ -3335,6 +3389,10 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  basic-auth@2.0.1:
+    resolution: {integrity: sha512-NF+epuEdnUYVlGuhaxbbq+dvJttwLnGY+YixlXlME5KpQ5W3CnXA5cVTneY3SPbPDRkcjMbifrwmFYcClgOZeg==}
+    engines: {node: '>= 0.8'}
+
   bcrypt-pbkdf@1.0.2:
     resolution: {integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==}
 
@@ -3565,6 +3623,10 @@ packages:
   cors@2.8.6:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
+
+  corser@2.0.1:
+    resolution: {integrity: sha512-utCYNzRSQIZNPIcGZdQc92UVJYAhtGAteCFg0yRaFm8f0P+CPtyGyHXJcGXnffjCybUCEx3FQ2G7U3/o9eIkVQ==}
+    engines: {node: '>= 0.4.0'}
 
   cosmiconfig@7.1.0:
     resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
@@ -3866,6 +3928,9 @@ packages:
     resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
     engines: {node: '>=6'}
 
+  eventemitter3@4.0.7:
+    resolution: {integrity: sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw==}
+
   events-universal@1.0.1:
     resolution: {integrity: sha512-LUd5euvbMLpwOF8m6ivPCbhQeSiYVNb8Vs0fQ8QjXo0JTkEHpz8pxdQf0gStltaPpw0Cca8b39KxvK9cfKRiAw==}
 
@@ -3966,6 +4031,15 @@ packages:
   flru@1.0.2:
     resolution: {integrity: sha512-kWyh8ADvHBFz6ua5xYOPnUroZTT/bwWfrCeL0Wj1dzG4/YOmOcfJ99W8dOVyyynJN35rZ9aCOtHChqQovV7yog==}
     engines: {node: '>=6'}
+
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
+    engines: {node: '>=4.0'}
+    peerDependencies:
+      debug: '*'
+    peerDependenciesMeta:
+      debug:
+        optional: true
 
   forever-agent@0.6.1:
     resolution: {integrity: sha512-j0KLYPhm6zeac4lz3oJ3o65qvgQCcPubiyotZrXqEaG4hNagNYO8qdlUrX5vwqv9ohqeT/Z3j6+yW067yWWdUw==}
@@ -4087,6 +4161,10 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
+  he@1.2.0:
+    resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
+    hasBin: true
+
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
 
@@ -4096,6 +4174,10 @@ packages:
   hosted-git-info@10.1.1:
     resolution: {integrity: sha512-DeOnSPAvOndYKfw075gt8yZzQ7S2hNztw34zBTfhIzLhmBTswIBg5/y+pqu/VD5cYWm5goAFTusDmUEmKZ0PEQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+
+  html-encoding-sniffer@3.0.0:
+    resolution: {integrity: sha512-oWv4T4yJ52iKrufjnyZPkrN0CH3QnrUqdB6In1g5Fe1mia8GmF36gnfNySxoZtxD5+NmYw1EElVXiBk93UeskA==}
+    engines: {node: '>=12'}
 
   html-encoding-sniffer@6.0.0:
     resolution: {integrity: sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==}
@@ -4115,6 +4197,15 @@ packages:
   http-proxy-agent@7.0.2:
     resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
     engines: {node: '>= 14'}
+
+  http-proxy@1.18.1:
+    resolution: {integrity: sha512-7mz/721AbnJwIVbnaSv1Cz3Am0ZLT/UBwkC92VlxhXv/k/BBQfM2fXElQNC27BVGr0uwUpplYPQM9LnaBMR5NQ==}
+    engines: {node: '>=8.0.0'}
+
+  http-server@14.1.1:
+    resolution: {integrity: sha512-+cbxadF40UXd9T01zUHgA+rlo2Bg1Srer4+B4NwIHdaGxAGGv59nYRnGGDJ9LBk7alpS0US+J+bLLdQOOkJq4A==}
+    engines: {node: '>=12'}
+    hasBin: true
 
   http-signature@1.4.0:
     resolution: {integrity: sha512-G5akfn7eKbpDN+8nPS/cb57YeA1jLTVxjpCj7tmm3QKPdyDy7T+qSC40e9ptydSWvkwjSXw1VbkpyEm39ukeAg==}
@@ -4751,6 +4842,10 @@ packages:
     resolution: {integrity: sha512-VXJjc87FScF88uafS3JllDgvAm+c/Slfz06lorj2uAY34rlUu0Nt+v8wreiImcrgAjjIHp1rXpTDlLOGw29WwQ==}
     engines: {node: '>=18'}
 
+  opener@1.5.2:
+    resolution: {integrity: sha512-ur5UIdyw5Y7yEj9wLzhqXiy6GZ3Mwx0yGI+5sMn2r0N0v3cKJvUmFH5yPP+WXh9e0xfyzyJX95D8l088DNFj7A==}
+    hasBin: true
+
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -4895,6 +4990,20 @@ packages:
     resolution: {integrity: sha512-4peoBq4Wks0riS0z8741NVv+/8IiTvqnZAr8QGgtdifrtpdXbNw/FxRS1l6NFqm4EMzuS0EDqNNx4XGaz8cuyQ==}
     engines: {node: '>=18'}
 
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  portfinder@1.0.38:
+    resolution: {integrity: sha512-rEwq/ZHlJIKw++XtLAO8PPuOQA/zaPJOZJ37BVuN97nLpMJeuDVLVGRwbFoBgLudgdTMP2hdRJP++H+8QOA3vg==}
+    engines: {node: '>= 10.12'}
+
   postcss-media-query-parser@0.2.3:
     resolution: {integrity: sha512-3sOlxmbKcSHMjlUXQZKQ06jOswE7oVkXPxmZdoB1r5l0q6gTFTQSHxNxOrCccElbW7dxNytifNEo8qidX2Vsig==}
 
@@ -5038,6 +5147,9 @@ packages:
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
+
+  requires-port@1.0.0:
+    resolution: {integrity: sha512-KigOCHcocU3XODJxsu8i/j8T9tzT4adHiecwORRQ0ZZFcp7ahwXuRU1m+yuO90C5ZUyGeGfocHDI14M3L3yDAQ==}
 
   resolve-alpn@1.2.1:
     resolution: {integrity: sha512-0a1F4l73/ZFZOakJnQ3FvkJ2+gSTQWz/r2KE5OdDY0TxPm5h4GkqkWWfM47T7HsbnOtcJVEF4epCVy6u7Q3K+g==}
@@ -5380,6 +5492,9 @@ packages:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
 
+  secure-compare@3.0.1:
+    resolution: {integrity: sha512-AckIIV90rPDcBcglUwXPF3kg0P0qmPsPXAj6BBEENQE1p5yA1xfmDJzfi1Tappj37Pv2mVbKpL3Z1T+Nn7k1Qw==}
+
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
     hasBin: true
@@ -5704,6 +5819,9 @@ packages:
     resolution: {integrity: sha512-8iAasVS4wUx0gPLjH8Xtz2PeDzTSiy8QiLGu2DT3X5GU+egFEQhpnbtkehbAwjvDcxIERmCYcysiODFmE3Ud0Q==}
     engines: {node: '>=18'}
 
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
   undici@7.30.1:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
@@ -5724,6 +5842,10 @@ packages:
     resolution: {integrity: sha512-hpbDzxUY9BFwX+UeBnxv3Sh1q7HFxj48DTmXchNgRa46lO8uj3/1iEn3MiNUYTg1g9ctIqXCCERn8gYZhHC5lQ==}
     engines: {node: '>=4'}
 
+  union@0.5.0:
+    resolution: {integrity: sha512-N6uOhuW6zO95P3Mel2I2zMsbsanvvtgn6jVqJv4vbVcz/JN0OkL9suomjQGmWtxJQXOCqUJvquc1sMeNz/IwlA==}
+    engines: {node: '>= 0.8.0'}
+
   unix-crypt-td-js@1.1.4:
     resolution: {integrity: sha512-8rMeVYWSIyccIJscb9NdCfZKSRBKYTeVnwmiRYT2ulE3qd1RaDQ0xQDP+rI3ccIWbhu/zuo5cgN8z73belNZgw==}
 
@@ -5739,6 +5861,9 @@ packages:
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
+
+  url-join@4.0.1:
+    resolution: {integrity: sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==}
 
   utf8-byte-length@1.0.5:
     resolution: {integrity: sha512-Xn0w3MtiQ6zoz2vFyUVruaCL53O/DwUvkEeOvj+uulMm0BkUGYWmBYVyElqZaSLhY6ZD0ulfU3aBra2aVT4xfA==}
@@ -5892,6 +6017,11 @@ packages:
   webidl-conversions@8.0.1:
     resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
     engines: {node: '>=20'}
+
+  whatwg-encoding@2.0.0:
+    resolution: {integrity: sha512-p41ogyeMUrw3jWclHWTQg1k05DSVXPLcVxRTYsXUk+ZooOCZLcoYgPZ/HL/D/N+uQPOtcp1me1WhBEaX02mhWg==}
+    engines: {node: '>=12'}
+    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
   whatwg-mimetype@4.0.0:
     resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
@@ -6078,16 +6208,16 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@angular/build@22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)':
+  '@angular/build@22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(@types/node@22.20.7)(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2202.8(chokidar@5.0.0)
       '@angular/compiler': 22.2.7
       '@angular/compiler-cli': 22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3)
       '@babel/core': 8.0.5
-      '@inquirer/confirm': 6.3.2
+      '@inquirer/confirm': 6.3.2(@types/node@22.20.7)
       '@parcel/watcher': 2.6.0
-      '@vitejs/plugin-basic-ssl': 2.3.0(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
+      '@vitejs/plugin-basic-ssl': 2.3.0(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
       beasties: 0.5.4
       browserslist: 4.29.6
       chokidar: 5.0.0
@@ -6109,7 +6239,7 @@ snapshots:
       tinyglobby: 0.2.17
       tslib: 2.9.1
       typescript: 6.0.3
-      vite: 8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
+      vite: 8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
       xxhash-wasm: 1.1.0
     optionalDependencies:
       '@angular/core': 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
@@ -6119,7 +6249,7 @@ snapshots:
       lmdb: 3.5.6
       ng-packagr: 22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)
       postcss: 8.5.34
-      vitest: 4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
+      vitest: 4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -6132,13 +6262,13 @@ snapshots:
       - tsx
       - yaml
 
-  '@angular/cli@22.2.8(chokidar@5.0.0)':
+  '@angular/cli@22.2.8(@types/node@22.20.7)(chokidar@5.0.0)':
     dependencies:
       '@angular-devkit/architect': 0.2202.8(chokidar@5.0.0)
       '@angular-devkit/core': 22.2.8(chokidar@5.0.0)
       '@angular-devkit/schematics': 22.2.8(chokidar@5.0.0)
-      '@inquirer/prompts': 8.7.2
-      '@listr2/prompt-adapter-inquirer': 4.2.7(@inquirer/prompts@8.7.2)(listr2@11.1.0)
+      '@inquirer/prompts': 8.7.2(@types/node@22.20.7)
+      '@listr2/prompt-adapter-inquirer': 4.2.7(@inquirer/prompts@8.7.2(@types/node@22.20.7))(@types/node@22.20.7)(listr2@11.1.0)
       '@modelcontextprotocol/server': 2.3.1
       '@schematics/angular': 22.2.8(chokidar@5.0.0)
       jsonc-parser: 3.3.1
@@ -7343,102 +7473,134 @@ snapshots:
 
   '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/checkbox@5.3.2':
+  '@inquirer/checkbox@5.3.2(@types/node@22.20.7)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/confirm@6.3.2':
+  '@inquirer/confirm@6.3.2(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.1.1
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.1.1(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/confirm@6.4.2':
+  '@inquirer/confirm@6.4.2(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/core@12.1.2':
+  '@inquirer/core@12.1.2(@types/node@22.20.7)':
     dependencies:
       '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.0
       mute-stream: 3.0.0
       signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/editor@5.5.1':
+  '@inquirer/editor@5.5.1(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/external-editor': 3.1.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/external-editor': 3.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/expand@5.2.2':
+  '@inquirer/expand@5.2.2(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/external-editor@3.1.2':
+  '@inquirer/external-editor@3.1.2(@types/node@22.20.7)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
+    optionalDependencies:
+      '@types/node': 22.20.7
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/input@5.2.2':
+  '@inquirer/input@5.2.2(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/number@4.3.2':
+  '@inquirer/number@4.3.2(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/password@5.3.2':
-    dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
-
-  '@inquirer/prompts@8.7.2':
-    dependencies:
-      '@inquirer/checkbox': 5.3.2
-      '@inquirer/confirm': 6.4.2
-      '@inquirer/editor': 5.5.1
-      '@inquirer/expand': 5.2.2
-      '@inquirer/input': 5.2.2
-      '@inquirer/number': 4.3.2
-      '@inquirer/password': 5.3.2
-      '@inquirer/rawlist': 5.4.2
-      '@inquirer/search': 4.4.2
-      '@inquirer/select': 5.3.2
-
-  '@inquirer/rawlist@5.4.2':
-    dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/type': 4.3.2
-
-  '@inquirer/search@4.4.2':
-    dependencies:
-      '@inquirer/core': 12.1.2
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2
-
-  '@inquirer/select@5.3.2':
+  '@inquirer/password@5.3.2(@types/node@22.20.7)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
+
+  '@inquirer/prompts@8.7.2(@types/node@22.20.7)':
+    dependencies:
+      '@inquirer/checkbox': 5.3.2(@types/node@22.20.7)
+      '@inquirer/confirm': 6.4.2(@types/node@22.20.7)
+      '@inquirer/editor': 5.5.1(@types/node@22.20.7)
+      '@inquirer/expand': 5.2.2(@types/node@22.20.7)
+      '@inquirer/input': 5.2.2(@types/node@22.20.7)
+      '@inquirer/number': 4.3.2(@types/node@22.20.7)
+      '@inquirer/password': 5.3.2(@types/node@22.20.7)
+      '@inquirer/rawlist': 5.4.2(@types/node@22.20.7)
+      '@inquirer/search': 4.4.2(@types/node@22.20.7)
+      '@inquirer/select': 5.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
+
+  '@inquirer/rawlist@5.4.2(@types/node@22.20.7)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
+
+  '@inquirer/search@4.4.2(@types/node@22.20.7)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/type@4.1.1': {}
+  '@inquirer/select@5.3.2(@types/node@22.20.7)':
+    dependencies:
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/figures': 2.1.1
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
+    optionalDependencies:
+      '@types/node': 22.20.7
 
-  '@inquirer/type@4.3.2': {}
+  '@inquirer/type@4.1.1(@types/node@22.20.7)':
+    optionalDependencies:
+      '@types/node': 22.20.7
+
+  '@inquirer/type@4.3.2(@types/node@22.20.7)':
+    optionalDependencies:
+      '@types/node': 22.20.7
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -7486,10 +7648,10 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.7
 
-  '@listr2/prompt-adapter-inquirer@4.2.7(@inquirer/prompts@8.7.2)(listr2@11.1.0)':
+  '@listr2/prompt-adapter-inquirer@4.2.7(@inquirer/prompts@8.7.2(@types/node@22.20.7))(@types/node@22.20.7)(listr2@11.1.0)':
     dependencies:
-      '@inquirer/prompts': 8.7.2
-      '@inquirer/type': 4.3.2
+      '@inquirer/prompts': 8.7.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
       listr2: 11.1.0
     transitivePeerDependencies:
       - '@types/node'
@@ -7641,7 +7803,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nx/angular@24.1.1(f75a14c3001443e549cb0d9e59398aae)':
+  '@nx/angular@24.1.1(22f8efb64a26718872e94c4330526703)':
     dependencies:
       '@angular-devkit/core': 22.2.8(chokidar@5.0.0)
       '@angular-devkit/schematics': 22.2.8(chokidar@5.0.0)
@@ -7659,7 +7821,8 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@angular/build': 22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)
+      '@angular/build': 22.2.8(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(@angular/compiler@22.2.7)(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(@types/node@22.20.7)(less@4.9.1(supports-color@7.2.0))(ng-packagr@22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3))(postcss@8.5.34)(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)))(yaml@2.9.0)
+      '@nx/playwright': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
       ng-packagr: 22.2.6(@angular/compiler-cli@22.2.7(@angular/compiler@22.2.7)(typescript@6.0.3))(supports-color@7.2.0)(tslib@2.9.1)(typescript@6.0.3)
     transitivePeerDependencies:
       - '@babel/traverse'
@@ -7823,6 +7986,52 @@ snapshots:
       - supports-color
       - typescript
       - typescript-eslint
+      - verdaccio
+
+  '@nx/playwright@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))':
+    dependencies:
+      '@nx/devkit': 24.1.1(nx@24.1.1(typescript@6.0.3))
+      '@nx/eslint': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      '@nx/js': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      https-proxy-agent: 7.0.6(supports-color@7.2.0)
+      minimatch: 11.0.8
+      semver: 7.8.6
+      tslib: 2.9.1
+    optionalDependencies:
+      '@playwright/test': 1.65.2
+    transitivePeerDependencies:
+      - '@babel/traverse'
+      - '@nx/jest'
+      - '@swc-node/register'
+      - '@swc/cli'
+      - '@swc/core'
+      - '@zkochan/js-yaml'
+      - eslint
+      - nx
+      - supports-color
+      - typescript
+      - verdaccio
+
+  '@nx/web@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@nx/eslint@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)))(@nx/playwright@24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)))(debug@4.4.3(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))':
+    dependencies:
+      '@nx/devkit': 24.1.1(nx@24.1.1(typescript@6.0.3))
+      '@nx/js': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      detect-port: 2.1.0
+      http-server: 14.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+      picocolors: 1.1.1
+      tslib: 2.9.1
+    optionalDependencies:
+      '@nx/eslint': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+      '@nx/playwright': 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@playwright/test@1.65.2)(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(supports-color@7.2.0))(nx@24.1.1(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.11.4(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0))
+    transitivePeerDependencies:
+      - '@babel/traverse'
+      - '@swc-node/register'
+      - '@swc/cli'
+      - '@swc/core'
+      - debug
+      - nx
+      - supports-color
+      - typescript
       - verdaccio
 
   '@nx/workspace@24.1.1(typescript@6.0.3)':
@@ -8086,6 +8295,10 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
+  '@playwright/test@1.65.2':
+    dependencies:
+      playwright: 1.65.2
+
   '@rolldown/binding-android-arm-eabi@1.2.16':
     optional: true
 
@@ -8232,6 +8445,10 @@ snapshots:
   '@types/jsesc@2.5.1': {}
 
   '@types/json-schema@7.0.15': {}
+
+  '@types/node@22.20.7':
+    dependencies:
+      undici-types: 6.21.0
 
   '@types/parse-json@4.0.2': {}
 
@@ -8511,9 +8728,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-basic-ssl@2.3.0(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))':
+  '@vitejs/plugin-basic-ssl@2.3.0(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))':
     dependencies:
-      vite: 8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
+      vite: 8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -8524,13 +8741,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.1
 
-  '@vitest/mocker@4.1.12(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.12(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
+      vite: 8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -8799,6 +9016,10 @@ snapshots:
 
   baseline-browser-mapping@2.11.43: {}
 
+  basic-auth@2.0.1:
+    dependencies:
+      safe-buffer: 5.1.2
+
   bcrypt-pbkdf@1.0.2:
     dependencies:
       tweetnacl: 0.14.5
@@ -9046,6 +9267,8 @@ snapshots:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
+
+  corser@2.0.1: {}
 
   cosmiconfig@7.1.0:
     dependencies:
@@ -9360,6 +9583,8 @@ snapshots:
 
   event-target-shim@5.0.1: {}
 
+  eventemitter3@4.0.7: {}
+
   events-universal@1.0.1:
     dependencies:
       bare-events: 2.10.3
@@ -9493,6 +9718,10 @@ snapshots:
   flatted@3.6.1: {}
 
   flru@1.0.2: {}
+
+  follow-redirects@1.16.3(debug@4.4.3(supports-color@7.2.0)):
+    optionalDependencies:
+      debug: 4.4.3(supports-color@7.2.0)
 
   forever-agent@0.6.1: {}
 
@@ -9628,6 +9857,8 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
+  he@1.2.0: {}
+
   hookified@1.15.1: {}
 
   hookified@2.2.0: {}
@@ -9635,6 +9866,10 @@ snapshots:
   hosted-git-info@10.1.1:
     dependencies:
       lru-cache: 11.5.4
+
+  html-encoding-sniffer@3.0.0:
+    dependencies:
+      whatwg-encoding: 2.0.0
 
   html-encoding-sniffer@6.0.0:
     dependencies:
@@ -9664,6 +9899,33 @@ snapshots:
       agent-base: 7.1.4
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
+      - supports-color
+
+  http-proxy@1.18.1(debug@4.4.3(supports-color@7.2.0)):
+    dependencies:
+      eventemitter3: 4.0.7
+      follow-redirects: 1.16.3(debug@4.4.3(supports-color@7.2.0))
+      requires-port: 1.0.0
+    transitivePeerDependencies:
+      - debug
+
+  http-server@14.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
+    dependencies:
+      basic-auth: 2.0.1
+      chalk: 4.1.2
+      corser: 2.0.1
+      he: 1.2.0
+      html-encoding-sniffer: 3.0.0
+      http-proxy: 1.18.1(debug@4.4.3(supports-color@7.2.0))
+      mime: 1.6.0
+      minimist: 1.2.8
+      opener: 1.5.2
+      portfinder: 1.0.38(supports-color@7.2.0)
+      secure-compare: 3.0.1
+      union: 0.5.0
+      url-join: 4.0.1
+    transitivePeerDependencies:
+      - debug
       - supports-color
 
   http-signature@1.4.0:
@@ -9709,7 +9971,6 @@ snapshots:
   iconv-lite@0.6.3:
     dependencies:
       safer-buffer: 2.1.2
-    optional: true
 
   iconv-lite@0.7.3:
     dependencies:
@@ -10360,6 +10621,8 @@ snapshots:
     dependencies:
       mimic-function: 5.0.1
 
+  opener@1.5.2: {}
+
   optionator@0.9.4:
     dependencies:
       deep-is: 0.1.4
@@ -10565,6 +10828,19 @@ snapshots:
     dependencies:
       find-up-simple: 1.0.1
 
+  playwright-core@1.65.2: {}
+
+  playwright@1.65.2:
+    dependencies:
+      playwright-core: 1.65.2
+
+  portfinder@1.0.38(supports-color@7.2.0):
+    dependencies:
+      async: 3.2.6
+      debug: 4.4.3(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - supports-color
+
   postcss-media-query-parser@0.2.3: {}
 
   postcss-safe-parser@7.1.0(postcss@8.5.34):
@@ -10705,6 +10981,8 @@ snapshots:
   require-directory@2.1.1: {}
 
   require-from-string@2.0.2: {}
+
+  requires-port@1.0.0: {}
 
   resolve-alpn@1.2.1: {}
 
@@ -11010,6 +11288,8 @@ snapshots:
   saxes@6.0.0:
     dependencies:
       xmlchars: 2.2.0
+
+  secure-compare@3.0.1: {}
 
   semver@6.3.2: {}
 
@@ -11349,6 +11629,8 @@ snapshots:
 
   uint8array-extras@1.6.0: {}
 
+  undici-types@6.21.0: {}
+
   undici@7.30.1: {}
 
   unicode-canonical-property-names-ecmascript@2.0.1: {}
@@ -11361,6 +11643,10 @@ snapshots:
   unicode-match-property-value-ecmascript@2.2.1: {}
 
   unicode-property-aliases-ecmascript@2.2.0: {}
+
+  union@0.5.0:
+    dependencies:
+      qs: 6.17.1
 
   unix-crypt-td-js@1.1.4: {}
 
@@ -11375,6 +11661,8 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
+
+  url-join@4.0.1: {}
 
   utf8-byte-length@1.0.5: {}
 
@@ -11463,7 +11751,7 @@ snapshots:
       core-util-is: 1.0.2
       extsprintf: 1.3.0
 
-  vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0):
+  vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -11471,6 +11759,7 @@ snapshots:
       rolldown: 1.2.16
       tinyglobby: 0.2.17
     optionalDependencies:
+      '@types/node': 22.20.7
       esbuild: 0.28.2
       fsevents: 2.3.3
       less: 4.9.1(supports-color@7.2.0)
@@ -11478,10 +11767,10 @@ snapshots:
       sass-embedded: 1.104.1
       yaml: 2.9.0
 
-  vitest@4.1.12(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)):
+  vitest@4.1.12(@types/node@22.20.7)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.12(vite@8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -11498,9 +11787,10 @@ snapshots:
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.1
-      vite: 8.3.5(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
+      vite: 8.3.5(@types/node@22.20.7)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass-embedded@1.104.1)(sass@1.104.1)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
+      '@types/node': 22.20.7
       jsdom: 27.4.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - msw
@@ -11521,6 +11811,10 @@ snapshots:
   webidl-conversions@3.0.1: {}
 
   webidl-conversions@8.0.1: {}
+
+  whatwg-encoding@2.0.0:
+    dependencies:
+      iconv-lite: 0.6.3
 
   whatwg-mimetype@4.0.0: {}
 

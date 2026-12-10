@@ -12,6 +12,12 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/playwright/plugin",
+      "options": {
+        "targetName": "e2e"
+      }
     }
   ],
   "nxCloudId": "6b1af8a21ec239eae017ebc7",
@@ -22,6 +28,15 @@
       "inputs": ["production", "^production"]
     },
     "@nx/angular:unit-test": {
+      "cache": true,
+      "inputs": ["default", "^production"]
+    },
+    "@angular/build:application": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production"]
+    },
+    "@angular/build:unit-test": {
       "cache": true,
       "inputs": ["default", "^production"]
     }
@@ -41,6 +56,12 @@
     },
     "@nx/angular:component": {
       "style": "css"
+    },
+    "@nx/angular:application": {
+      "e2eTestRunner": "playwright",
+      "linter": "oxlint",
+      "style": "css",
+      "unitTestRunner": "vitest-angular"
     }
   }
 }
