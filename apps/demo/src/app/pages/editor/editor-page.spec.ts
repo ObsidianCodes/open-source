@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideCodeMirrorTheme } from '@obsidiancodes/ngx-codemirror-theme';
 import { EditorPage } from './editor-page';
 
 describe('EditorPage', () => {
@@ -8,6 +9,7 @@ describe('EditorPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditorPage],
+      providers: [provideCodeMirrorTheme({ initial: 'light' })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EditorPage);

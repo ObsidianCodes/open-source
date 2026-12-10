@@ -20,7 +20,10 @@
             "input": "apps/demo/public"
           }
         ],
-        "styles": ["apps/demo/src/styles.css"]
+        "styles": [
+          "packages/ngx-codemirror-theme/presets/ngx-codemirror-preset.css",
+          "apps/demo/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {

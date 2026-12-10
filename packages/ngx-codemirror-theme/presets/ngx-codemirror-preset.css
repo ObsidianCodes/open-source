@@ -1,0 +1,174 @@
+/*
+ * @obsidiancodes/ngx-codemirror-theme: plain CSS preset. GENERATED, do not edit:
+ * pnpm exec nx run ngx-codemirror-theme:generate-preset
+ *
+ * Every theme token with its default value (CodeMirror's own; dark syntax from one-dark).
+ * Import it as is, or copy it and change values. Token values set with withThemeTokens()
+ * override these: light values sit on :root (inherited), and the dark block is wrapped in
+ * :where() so it has zero specificity and never beats a token rule on the editor.
+ */
+:root {
+  --ngx-cm-background: transparent;
+  /* --ngx-cm-foreground: inherit; */
+  --ngx-cm-font-family: monospace;
+  /* --ngx-cm-font-size: inherit; */
+  --ngx-cm-line-height: 1.4;
+  --ngx-cm-focused-outline: 1px dotted #212121;
+  --ngx-cm-caret-color: black;
+  --ngx-cm-selection-background: #d9d9d9;
+  --ngx-cm-focused-selection-background: #d7d4f0;
+  --ngx-cm-active-line-background: #cceeff44;
+  --ngx-cm-special-char-color: red;
+  --ngx-cm-placeholder-color: #888;
+  --ngx-cm-trailing-space-background: #ff332255;
+  --ngx-cm-highlight-space-color: #aaa;
+  --ngx-cm-gutters-background: #f5f5f5;
+  --ngx-cm-gutters-color: #6c6c6c;
+  --ngx-cm-gutters-border: #ddd;
+  --ngx-cm-active-line-gutter-background: #e2f2ff;
+  /* --ngx-cm-active-line-gutter-color: inherit; */
+  --ngx-cm-panels-background: #f5f5f5;
+  --ngx-cm-panels-color: black;
+  --ngx-cm-panels-border: #ddd;
+  --ngx-cm-tooltip-background: #f5f5f5;
+  /* --ngx-cm-tooltip-color: inherit; */
+  --ngx-cm-tooltip-border: #bbb;
+  --ngx-cm-button-background: linear-gradient(#eff1f5, #d9d9df);
+  --ngx-cm-button-active-background: linear-gradient(#b4b4b4, #d0d3d6);
+  --ngx-cm-button-border: #888;
+  --ngx-cm-textfield-background: white;
+  --ngx-cm-textfield-border: silver;
+  --ngx-cm-fold-placeholder-background: #eee;
+  --ngx-cm-fold-placeholder-color: #888;
+  --ngx-cm-fold-placeholder-border: #ddd;
+  --ngx-cm-matching-bracket-background: #328c8252;
+  --ngx-cm-nonmatching-bracket-background: #bb555544;
+  --ngx-cm-search-match-background: #ffff0054;
+  --ngx-cm-search-match-selected-background: #ff6a0054;
+  --ngx-cm-selection-match-background: #99ff7780;
+  --ngx-cm-lint-range-active-background: #ffdd9980;
+  --ngx-cm-diagnostic-action-background: #444;
+  --ngx-cm-diagnostic-action-color: white;
+  --ngx-cm-lint-panel-selected-background: #ddd;
+  --ngx-cm-completion-selected-background: #17c;
+  --ngx-cm-completion-selected-color: white;
+  --ngx-cm-completion-disabled-selected-background: #777;
+  --ngx-cm-completion-info-border: silver;
+  --ngx-cm-snippet-field-background: #00000022;
+  --ngx-cm-snippet-field-position-border: #888;
+  --ngx-cm-changed-line-background-a: rgba(160, 128, 100, .08);
+  --ngx-cm-changed-line-background-b: rgba(100, 160, 128, .08);
+  --ngx-cm-changed-text-a: #ee443366;
+  --ngx-cm-changed-text-b: #22bb22aa;
+  --ngx-cm-deleted-text-background-b: #ff000033;
+  --ngx-cm-changed-line-gutter-a: #e43;
+  --ngx-cm-changed-line-gutter-b: #2b2;
+  --ngx-cm-inline-changed-line-gutter: #75d;
+  --ngx-cm-collapsed-lines-background: #f3f3f3;
+  --ngx-cm-collapsed-lines-color: #444;
+  --ngx-cm-chunk-accept-background: #2a2;
+  --ngx-cm-chunk-reject-background: #d43;
+  --ngx-cm-syntax-meta: #404740;
+  --ngx-cm-syntax-keyword: #708;
+  --ngx-cm-syntax-atom: #219;
+  --ngx-cm-syntax-literal: #164;
+  --ngx-cm-syntax-string: #a11;
+  --ngx-cm-syntax-string-special: #e40;
+  --ngx-cm-syntax-variable-definition: #00f;
+  --ngx-cm-syntax-variable-local: #30a;
+  --ngx-cm-syntax-type: #085;
+  --ngx-cm-syntax-class: #167;
+  --ngx-cm-syntax-variable-special: #256;
+  --ngx-cm-syntax-property-definition: #00c;
+  --ngx-cm-syntax-comment: #940;
+  --ngx-cm-syntax-invalid: #f00;
+  /* --ngx-cm-syntax-function: inherit; */
+  /* --ngx-cm-syntax-property: inherit; */
+  /* --ngx-cm-syntax-operator: inherit; */
+  /* --ngx-cm-syntax-punctuation: inherit; */
+  /* --ngx-cm-syntax-tag: inherit; */
+  /* --ngx-cm-syntax-attribute: inherit; */
+}
+
+:where(.cm-editor[data-ngx-cm-theme="dark"]) {
+  --ngx-cm-background: transparent;
+  /* --ngx-cm-foreground: inherit; */
+  --ngx-cm-font-family: monospace;
+  /* --ngx-cm-font-size: inherit; */
+  --ngx-cm-line-height: 1.4;
+  --ngx-cm-focused-outline: 1px dotted #212121;
+  --ngx-cm-caret-color: #ddd;
+  --ngx-cm-selection-background: #222;
+  --ngx-cm-focused-selection-background: #233;
+  --ngx-cm-active-line-background: #99eeff33;
+  --ngx-cm-special-char-color: #f78;
+  --ngx-cm-placeholder-color: #888;
+  --ngx-cm-trailing-space-background: #ff332255;
+  --ngx-cm-highlight-space-color: #aaa;
+  --ngx-cm-gutters-background: #333338;
+  --ngx-cm-gutters-color: #ccc;
+  --ngx-cm-gutters-border: #ddd;
+  --ngx-cm-active-line-gutter-background: #222227;
+  /* --ngx-cm-active-line-gutter-color: inherit; */
+  --ngx-cm-panels-background: #333338;
+  --ngx-cm-panels-color: white;
+  --ngx-cm-panels-border: #ddd;
+  --ngx-cm-tooltip-background: #333338;
+  --ngx-cm-tooltip-color: white;
+  --ngx-cm-tooltip-border: #333338;
+  --ngx-cm-button-background: linear-gradient(#393939, #111);
+  --ngx-cm-button-active-background: linear-gradient(#111, #333);
+  --ngx-cm-button-border: #888;
+  /* --ngx-cm-textfield-background: inherit; */
+  --ngx-cm-textfield-border: #555;
+  --ngx-cm-fold-placeholder-background: #eee;
+  --ngx-cm-fold-placeholder-color: #888;
+  --ngx-cm-fold-placeholder-border: #ddd;
+  --ngx-cm-matching-bracket-background: #328c8252;
+  --ngx-cm-nonmatching-bracket-background: #bb555544;
+  --ngx-cm-search-match-background: #00ffff8a;
+  --ngx-cm-search-match-selected-background: #ff00ff8a;
+  --ngx-cm-selection-match-background: #99ff7780;
+  --ngx-cm-lint-range-active-background: #86714a80;
+  --ngx-cm-diagnostic-action-background: #444;
+  --ngx-cm-diagnostic-action-color: white;
+  --ngx-cm-lint-panel-selected-background: #2e343e;
+  --ngx-cm-completion-selected-background: #347;
+  --ngx-cm-completion-selected-color: white;
+  --ngx-cm-completion-disabled-selected-background: #444;
+  --ngx-cm-completion-info-border: silver;
+  --ngx-cm-snippet-field-background: #ffffff22;
+  --ngx-cm-snippet-field-position-border: #888;
+  --ngx-cm-changed-line-background-a: rgba(160, 128, 100, .08);
+  --ngx-cm-changed-line-background-b: rgba(100, 160, 128, .08);
+  --ngx-cm-changed-text-a: #ffaa9966;
+  --ngx-cm-changed-text-b: #88ff88aa;
+  --ngx-cm-deleted-text-background-b: #ff000033;
+  --ngx-cm-changed-line-gutter-a: #fa9;
+  --ngx-cm-changed-line-gutter-b: #8f8;
+  --ngx-cm-inline-changed-line-gutter: #75d;
+  --ngx-cm-collapsed-lines-background: #222;
+  --ngx-cm-collapsed-lines-color: #ddd;
+  --ngx-cm-chunk-accept-background: #2a2;
+  --ngx-cm-chunk-reject-background: #d43;
+  --ngx-cm-syntax-meta: #7d8799;
+  --ngx-cm-syntax-keyword: #c678dd;
+  --ngx-cm-syntax-atom: #d19a66;
+  --ngx-cm-syntax-literal: #e5c07b;
+  --ngx-cm-syntax-string: #98c379;
+  --ngx-cm-syntax-string-special: #56b6c2;
+  --ngx-cm-syntax-variable-definition: #abb2bf;
+  --ngx-cm-syntax-variable-local: #e06c75;
+  --ngx-cm-syntax-type: #e5c07b;
+  --ngx-cm-syntax-class: #e5c07b;
+  --ngx-cm-syntax-variable-special: #d19a66;
+  --ngx-cm-syntax-property-definition: #abb2bf;
+  --ngx-cm-syntax-comment: #7d8799;
+  --ngx-cm-syntax-invalid: #ffffff;
+  --ngx-cm-syntax-function: #61afef;
+  --ngx-cm-syntax-property: #e06c75;
+  --ngx-cm-syntax-operator: #56b6c2;
+  --ngx-cm-syntax-punctuation: #abb2bf;
+  --ngx-cm-syntax-tag: #e06c75;
+  --ngx-cm-syntax-attribute: #d19a66;
+}

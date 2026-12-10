@@ -1,11 +1,9 @@
 import type { Diagnostic, LintSource } from '@codemirror/lint';
 import { EditorView } from '@codemirror/view';
 
-/** Demo theme: bordered box with a fixed height so the lint gutter has room. */
-export const demoTheme = EditorView.theme({
+/** Demo layout: bordered box with a fixed height so the lint gutter has room. Colours come from theme tokens. */
+export const demoLayout = EditorView.theme({
   '&': { height: '320px', border: '1px solid #ccc', borderRadius: '4px', fontSize: '14px' },
-  '&.cm-focused': { outline: '2px solid #4c8bf5' },
-  '.cm-scroller': { fontFamily: 'ui-monospace, monospace' },
 });
 
 const RULES: { pattern: RegExp; severity: Diagnostic['severity']; message: string }[] = [

@@ -5,18 +5,18 @@ import type { Extension } from '@codemirror/state';
  * Features (lint, search, ...) are NOT here: each feature lib ships its own
  * `provideCodeMirror<Feature>Config()`, see `provideCodeMirrorFeature()`.
  *
+ * Theming is NOT here either: it lives in `@obsidiancodes/ngx-codemirror-theme`
+ * (`provideCodeMirrorTheme()`).
+ *
  * TODO(api): final shape not decided. Candidates: placeholder, line wrapping,
- * root (shadow DOM), theme presets.
+ * root (shadow DOM).
  */
 export interface CodeMirrorConfig {
-  /** Theme extension. Default none (CodeMirror base styles). */
-  theme: Extension;
   /** Escape hatch: raw extensions, appended last. */
   extensions: readonly Extension[];
 }
 
 export const CODEMIRROR_DEFAULT_CONFIG: CodeMirrorConfig = {
-  theme: [],
   extensions: [],
 };
 

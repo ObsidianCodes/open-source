@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+/* Demo palette. withThemeTokens() in app.config.ts points CodeMirror tokens at these. */
+:root {
+  --demo-mono: ui-monospace, SFMono-Regular, monospace;
+  --demo-surface: #fbfbfd;
+  --demo-surface-dark: #1e1f24;
+  --demo-text-dark: #e6e6e6;
+  --demo-gutter: #eef0f4;
+  --demo-gutter-dark: #2a2c33;
+  --demo-gutter-text-dark: #8b8f99;
+  --demo-comment: #2e7d32;
+  --demo-comment-dark: #81c784;
+}
