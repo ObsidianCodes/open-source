@@ -1,0 +1,82 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "ebe36f322c516b3f7278bd3bf1358990d99b6dda",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
+      "skillPath": "skills/dev-skills/angular-developer/SKILL.md",
+      "source": "angular/angular",
+      "sourceType": "github"
+    },
+    "link-workspace-packages": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "40a2d9d7e659a1849bd1375fff6837ed154250240c7afd5908cc6a5dfaa1e5f5",
+      "skillPath": "skills/link-workspace-packages/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "monitor-ci": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "da5274120a896c27a5af0007dedb4a1997af6c47867a8a67ef07db0389c59647",
+      "skillPath": "skills/monitor-ci/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-cloud-api": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "047b293b1f04a8c20d8c6c440f920be8d1894f32bebcf5f3363daab336d26cad",
+      "skillPath": "skills/nx-cloud-api/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-cloud-cache-investigator": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "e215fc6db3d41af99ced8cd77c4699eb7e350ec4e44c0e970356478158446d39",
+      "skillPath": "skills/nx-cloud-cache-investigator/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-cloud-ci-failure-review": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "74324aeb34085e386cd685898d9e676c1c512d3cfbeeb34adf3b575e27a68ff1",
+      "skillPath": "skills/nx-cloud-ci-failure-review/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-generate": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "7be569456abfdbbefd01fa3aafea7cfe1ed1bbf659ada20b9c122cdfdce22672",
+      "skillPath": "skills/nx-generate/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-import": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "350f5bf3d06a052a1bd791c311a5d44abce73175bcd66275fa1ff0f08c752a20",
+      "skillPath": "skills/nx-import/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-plugins": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "e8a105aac5c56158f829562cd8bd0b0d26ecc3835c6e2d48b3afd2b2a4a9d346",
+      "skillPath": "skills/nx-plugins/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-run-tasks": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "60b9ce79b342b2b95a56294abe89407884eb18fce0a04c9bb199564201403297",
+      "skillPath": "skills/nx-run-tasks/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-workspace": {
+      "commit": "b55904cf250ae7a472c7e3838a51c810966ae7b6",
+      "computedHash": "f3353821bc40fef50e72ae05cce3efcf1f187b52d515239e728a2f29c04175e3",
+      "skillPath": "skills/nx-workspace/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
