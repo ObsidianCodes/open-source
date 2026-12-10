@@ -12,7 +12,7 @@ import {
   output,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
-import { CodeMirrorEditor } from '@obsidiancodes/ngx-codemirror';
+import { CodeMirrorEditorService } from '@obsidiancodes/ngx-codemirror';
 
 /**
  * Barebone CodeMirror editor. Its only job: two-way `value`.
@@ -36,7 +36,7 @@ import { CodeMirrorEditor } from '@obsidiancodes/ngx-codemirror';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [CodeMirrorEditor],
+  providers: [CodeMirrorEditorService],
 })
 export class NgxCodemirror implements FormValueControl<string> {
   readonly value = model('');
@@ -44,7 +44,7 @@ export class NgxCodemirror implements FormValueControl<string> {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
 
-  private readonly editor = inject(CodeMirrorEditor);
+  private readonly editor = inject(CodeMirrorEditorService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
