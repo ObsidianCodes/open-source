@@ -3,6 +3,5 @@
   "dest": "../../dist/packages/ngx-codemirror-theme",
   "lib": {
     "entryFile": "src/index.ts"
-  },
-  "assets": ["presets/*.css"]
+  }
 }

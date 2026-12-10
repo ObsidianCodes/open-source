@@ -20,7 +20,9 @@ import { CODEMIRROR_THEME_CONFIG } from './theme-config';
 @Injectable()
 export class CodeMirrorThemeService {
   private readonly injector = inject(Injector);
-  private readonly state = signal<CodeMirrorTheme>(inject(CODEMIRROR_THEME_CONFIG).initial);
+  private readonly state = signal<CodeMirrorTheme>(
+    inject(CODEMIRROR_THEME_CONFIG).initial ?? 'light',
+  );
 
   /** Active theme. Read-only: change it through the methods below. */
   readonly theme: Signal<CodeMirrorTheme> = this.state.asReadonly();

@@ -1,10 +1,11 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { oneDark } from '@codemirror/theme-one-dark';
 import { provideCodeMirrorConfig } from '@obsidiancodes/ngx-codemirror';
 import { provideCodeMirrorLintConfig } from '@obsidiancodes/ngx-codemirror-lint';
-import { provideCodeMirrorTheme, withThemeTokens } from '@obsidiancodes/ngx-codemirror-theme';
+import { provideCodeMirrorTheme, withThemes } from '@obsidiancodes/ngx-codemirror-theme';
 import { appRoutes } from './app.routes';
-import { demoLayout, demoLintSource } from './codemirror/demo-codemirror';
+import { demoLayout, demoLight, demoLintSource } from './codemirror/demo-codemirror';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,25 +13,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(appRoutes),
     // App-level CodeMirror config: every <ngx-codemirror> below inherits it.
     provideCodeMirrorConfig({ extensions: [demoLayout] }),
-    provideCodeMirrorTheme(
-      { initial: 'light' },
-      // Token values are names of CSS variables (see styles.css), never raw values.
-      withThemeTokens({
-        default: { fontFamily: '--demo-mono' },
-        light: {
-          background: '--demo-surface',
-          guttersBackground: '--demo-gutter',
-          syntaxComment: '--demo-comment',
-        },
-        dark: {
-          background: '--demo-surface-dark',
-          foreground: '--demo-text-dark',
-          guttersBackground: '--demo-gutter-dark',
-          guttersColor: '--demo-gutter-text-dark',
-          syntaxComment: '--demo-comment-dark',
-        },
-      }),
-    ),
+    // Any CodeMirror theme per mode: our own (CSS variables) for light, a third-party one for dark.
+    provideCodeMirrorTheme({ initial: 'light' }, withThemes({ light: demoLight, dark: oneDark })),
     provideCodeMirrorLintConfig({ source: demoLintSource, options: { delay: 300 } }),
   ],
 };

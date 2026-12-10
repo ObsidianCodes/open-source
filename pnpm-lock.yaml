@@ -252,6 +252,9 @@ importers:
       '@angular/language-service':
         specifier: ~22.2.0
         version: 22.2.7
+      '@codemirror/theme-one-dark':
+        specifier: ^6.1.3
+        version: 6.1.3
       '@nx/angular':
         specifier: 24.1.1
         version: 24.1.1(22f8efb64a26718872e94c4330526703)
@@ -468,9 +471,6 @@ importers:
       '@codemirror/state':
         specifier: ^6.7.0
         version: 6.7.6
-      '@codemirror/view':
-        specifier: ^6.44.0
-        version: 6.44.2
       '@obsidiancodes/ngx-codemirror':
         specifier: workspace:^
         version: link:../ngx-codemirror
@@ -1304,6 +1304,9 @@ packages:
 
   '@codemirror/streamparser@6.0.0':
     resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
+
+  '@codemirror/theme-one-dark@6.1.3':
+    resolution: {integrity: sha512-NzBdIvEJmx6fjeremiGp3t/okrLPYT0d9orIc7AFun8oZcRk58aejkqhv6spnz4MLAevrKNPMQYXEWMg4s+sKA==}
 
   '@codemirror/view@6.44.2':
     resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
@@ -7279,6 +7282,13 @@ snapshots:
       '@marijn/find-cluster-break': 1.0.4
 
   '@codemirror/streamparser@6.0.0': {}
+
+  '@codemirror/theme-one-dark@6.1.3':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@lezer/highlight': 1.2.5
 
   '@codemirror/view@6.44.2':
     dependencies:

@@ -1,4 +1,6 @@
-# Theme tokens: full list (draft)
+# Theme tokens: full list (SUPERSEDED)
+
+> Superseded: the token system was dropped (option A, see `design/pending-analysis.md`). The theme lib now takes plain CodeMirror `Extension`s. Kept as a reference of CodeMirror's built-in selectors and colours, useful when writing a theme.
 
 Source: the built-in styles of the installed CodeMirror packages:
 - `@codemirror/view` 6.44 (base theme + tooltips)

@@ -1,4 +1,5 @@
 import { InjectionToken, signal, type Signal } from '@angular/core';
+import type { Extension } from '@codemirror/state';
 
 /** The two theme modes. Detecting the OS preference is the app's job: it calls the theme service. */
 export type CodeMirrorTheme = 'light' | 'dark';
@@ -20,7 +21,12 @@ export const CODEMIRROR_ACTIVE_THEME = new InjectionToken<Signal<CodeMirrorTheme
 export const CODEMIRROR_THEME_ATTRIBUTE = 'data-ngx-cm-theme';
 
 /**
- * Attribute set on `.cm-editor` with the editor's language, by `@obsidiancodes/ngx-codemirror-language`.
- * Theme CSS keys per-language syntax overrides on it.
+ * CodeMirror theme extension per mode, e.g. `{ light: myLight, dark: oneDark }`.
+ * Any CodeMirror theme works: it's the common `Extension` API every theme package exports.
+ *
+ * Core only declares it: `withThemes()` in `@obsidiancodes/ngx-codemirror-theme` provides it.
+ * The editor swaps in the active mode's extension; a missing mode means stock CodeMirror.
  */
-export const CODEMIRROR_LANGUAGE_ATTRIBUTE = 'data-ngx-cm-language';
+export const CODEMIRROR_THEME_EXTENSIONS = new InjectionToken<
+  Readonly<Partial<Record<CodeMirrorTheme, Extension>>>
+>('CODEMIRROR_THEME_EXTENSIONS', { providedIn: 'root', factory: () => ({}) });

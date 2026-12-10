@@ -6,59 +6,44 @@ Design log for `@obsidiancodes/ngx-codemirror*`. Decided items are kept for cont
 
 ### Decided
 
-- Function name: `provideCodeMirrorTheme()`.
-- Package: new `@obsidiancodes/ngx-codemirror-theme`. Core loses its `theme` field, so there is one theme path.
-- Feature pattern: Angular-style `withX()` functions, kind-tagged (`ɵkind` + `ɵproviders`), as in `provideHttpClient` and `provideRouter`.
-- Incompatible features (CSS vs Tailwind): for now, throw at runtime in dev mode. This matches Angular, which checks only at runtime (e.g. `withXsrfConfiguration()` with `withNoXsrfProtection()` throws).
-- Signature: `provideCodeMirrorTheme({ initial }, withThemeTokens({ default, light, dark }))`.
-  - The common config holds only the **initial** theme. No signal in the config.
-  - Runtime switching goes through a theme service. It holds a signal seeded from the config and switches every editor injected at that level, by flipping an attribute such as `data-ngx-cm-theme`, with no CodeMirror reconfiguration.
-- One feature, `withThemeTokens()`. The separate `withCssStyle()` / `withTailwindCssStyles()` were merged: once both take variable names only, their input is identical. The CSS vs Tailwind difference lives in the presets.
-- Tokens are CSS custom properties (`--ngx-cm-*`). The library ships one base `EditorView.theme` that reads them, so there's no fight with CodeMirror's built-in styles and no `!` needed.
-- Every token has a built-in default: `var(--ngx-cm-bg, <built-in>)`.
-- Theme object: `{ default, light, dark }`, each a partial of the token keys. Precedence: active theme, then `default`, then built-in.
-- Theme keys are fixed to `light` / `dark` (plus `default`). Any-name keys (high-contrast, brand themes) are deferred: they can be added later without breaking anyone.
-- Values are variable **names** only, never raw values. Typed as `` `--${string}` ``, so `'#abc'` fails to compile. Users write `'--color-zinc-900'`, and the library emits `--ngx-cm-bg: var(--color-zinc-900)`.
-- Presets, like spartan's:
-  - plain CSS (`ngx-codemirror-preset.css`) and Tailwind preset files define every token for light and dark;
-  - single-theme apps import one and are done;
-  - `withThemeTokens()` is only needed for custom tokens, at any provider level, and overrides the preset (editor element beats `:root`).
-- Preset precedence: light values on `:root` (inherited); the dark block is wrapped in `:where(.cm-editor[data-ngx-cm-theme="dark"])` (zero specificity). A preset must never beat `withThemeTokens()`, which sets variables on the editor element.
-- Per-language syntax colours are part of the theme object: `languages: { sql: { syntaxComment: '--…' } }` inside `default` / `light` / `dark`.
-  - The language lib marks each editor with `data-ngx-cm-language`.
-  - The theme emits `[data-ngx-cm-language=sql] { … }` overrides.
-  - Mixed-language documents (e.g. JavaScript inside HTML) use `HighlightStyle.define(…, { scope })`.
-  - Precedence: active theme + language, then active theme, then default + language, then default, then built-in.
-- Token naming: CodeMirror `.cm-*` class + property, in camelCase (full list in `design/theme-tokens.md`). Built-in defaults = CodeMirror's own values.
-- Lint severity colours (squiggles, markers, diagnostic borders) are not themeable: they keep CodeMirror's stock colours in every theme.
-- Dark defaults only fill gaps where CodeMirror has none (proposed: one-dark palette). Every token stays overridable.
-- Syntax tokens: all 20, CodeMirror's 14 `defaultHighlightStyle` groups plus function, property, operator, punctuation, tag and attribute (default: inherit).
-- Dark flag: kept in sync. CodeMirror's `EditorView.darkTheme` follows the active theme, together with the `data-ngx-cm-theme` attribute (set through `EditorView.editorAttributes`, not by touching the DOM).
+- Function name: `provideCodeMirrorTheme()`. Package: `@obsidiancodes/ngx-codemirror-theme`. Core has no `theme` field.
+- **No token system (option A).** The theme lib takes plain CodeMirror `Extension`s, the common API every CodeMirror theme package exports (`EditorView.theme(...)`, optionally `syntaxHighlighting(...)` and `EditorView.darkTheme.of(true)`). `oneDark`, `@uiw` and `thememirror` themes all work as is.
+  - Tailwind / design-system users write a small TS theme that points at CSS variables: `EditorView.theme({ '&': { backgroundColor: 'var(--color-zinc-900)' } })`.
+  - Theming from CSS alone (stylesheet rules or Tailwind classes against `.cm-*`) is not supported: CodeMirror's injected styles win over the app's CSS. Accepted trade-off.
+- Signature: `provideCodeMirrorTheme({ initial }, withThemes({ light?, dark? }))`.
+  - The config holds only the **initial** theme, never a signal. (The exact config shape is still open, see below.)
+  - `withThemes()` takes one `Extension` per mode. A mode not given uses stock CodeMirror for that mode.
+  - Feature pattern: Angular-style `withX()` functions, kind-tagged (`ɵkind` + `ɵproviders`); kinds are an `as const` object, not an `enum`. Duplicate features throw in dev mode.
+- Theme keys are fixed to `light` / `dark`. Any-name keys are deferred: they can be added later without breaking anyone.
+- Core token `CODEMIRROR_THEME_EXTENSIONS: InjectionToken<Partial<Record<CodeMirrorTheme, Extension>>>` (root default `{}`), provided by `withThemes()`.
+  - The editor reuses its theme compartment and effect, reconfiguring to `[dark flag, theme attribute, extensions[theme] ?? []]`. A theme's own dark flag and highlight style switch with it.
+- Dark flag: CodeMirror's `EditorView.darkTheme` follows the active theme, together with the `data-ngx-cm-theme` attribute (set through `EditorView.editorAttributes`, not by touching the DOM).
+- Syntax colours come from each theme's own highlight style. The language lib installs `defaultHighlightStyle` with `{ fallback: true }`, so any theme's highlight style wins, and editors without one still look stock.
 - `CodeMirrorThemeService`: a thin injectable, provided by `provideCodeMirrorTheme()`.
   - One instance at app level is the norm; users provide more at lower levels if needed. DI resolves the instance for each editor.
-  - API: `theme: Signal<Theme>` (read-only), `setLight()`, `setDark()`, `set(theme)`, `toggle()`, `bind(source)`.
-  - `Theme = 'light' | 'dark'`. No `'system'`: detecting the operating-system setting is the app's job, which then calls `set()` / `bind()`.
+  - API: `theme: Signal<CodeMirrorTheme>` (read-only), `setLight()`, `setDark()`, `set(theme)`, `toggle()`, `bind(source)`.
+  - `CodeMirrorTheme = 'light' | 'dark'`. No `'system'`: detecting the operating-system setting is the app's job, which then calls `set()` / `bind()`.
+  - A signal plus setters, with no editor list and no plugin. Its only effect is the one `bind()` creates.
 - `bind()` overloads (not part of the config; the app's own service calls it):
-  - `bind(source: Signal<Theme>): EffectRef`: the caller owns the effect and destroys it.
-  - `bind(source: Signal<Theme>, injector: Injector): void`: the effect is tied to the caller's injector.
-  - The service keeps no reference to bindings. Each call creates an independent binding; not binding twice is the caller's responsibility.
+  - `bind(source: Signal<CodeMirrorTheme>): EffectRef`: the caller owns the effect and destroys it.
+  - `bind(source: Signal<CodeMirrorTheme>, injector: Injector): void`: the effect is tied to the caller's injector.
+  - The service keeps no reference to bindings; not binding twice is the caller's responsibility.
 - Applying a theme change: each editor reacts by itself, with no registry and no list of editors.
-  - Core owns `type CodeMirrorTheme = 'light' | 'dark'` and the token `CODEMIRROR_ACTIVE_THEME: InjectionToken<Signal<CodeMirrorTheme>>`. Core never imports the theme lib.
-  - `CodeMirrorEditorService` (one per editor) injects the token. It holds a theme compartment and has one `effect()` in its constructor that reconfigures it: `EditorView.darkTheme` plus the `data-ngx-cm-theme` attribute through `EditorView.editorAttributes`. Same pattern as `editable` / `readOnly`.
+  - Core owns `type CodeMirrorTheme` and `CODEMIRROR_ACTIVE_THEME: InjectionToken<Signal<CodeMirrorTheme>>`, root default a constant `'light'` signal. Core never imports the theme lib.
+  - `CodeMirrorEditorService` (one per editor) injects both core theme tokens. One `effect()` in its constructor reconfigures the theme compartment. Same pattern as `editable` / `readOnly`.
   - `mount()` seeds the compartment from the current value (`untracked`), so editors created after a theme change start correct.
-  - The token has a root default: a constant `'light'` signal, like the other core tokens. Without the theme lib, editors get `data-ngx-cm-theme="light"` and CodeMirror's light mode: stock look, no null checks.
-- Theme lib: `CodeMirrorThemeService` is a signal plus setters, with no editor list and no plugin. Its only effect is the one `bind()` creates.
-  - `provideCodeMirrorTheme()` is wiring only: config token, service, `{ provide: CODEMIRROR_ACTIVE_THEME, useFactory: () => inject(CodeMirrorThemeService).theme }`, the features' providers, and the fixed CSS-variable base theme registered as feature `'theme'`.
-  - DI resolves the token at the nearest level, which is the same level as the service.
+  - `provideCodeMirrorTheme()` is wiring only: config token, service, `{ provide: CODEMIRROR_ACTIVE_THEME, useFactory: () => inject(CodeMirrorThemeService).theme }`, and the features' providers. DI resolves the tokens at the nearest level.
 - Pattern for future runtime concerns (e.g. language switching): one specific typed token in core per concern. No generic reactive feature contract.
-- Adapter for `@uiw/codemirror-themes` settings: out of core, post-v1 roadmap. Tracked in #8.
-- Tailwind v4 may drop variables that are referenced only from TS config: tracked in #7, to resolve before v1.
+- Tailwind v4 may not emit theme variables referenced only from TS (now: from a user's `EditorView.theme` with `var(--color-…)`): tracked in #7, to check before v1.
+
+### Superseded (kept for context)
+
+Replaced by option A (no token system): the `--ngx-cm-*` token catalogue (80 tokens named after `.cm-*` classes, list in `design/theme-tokens.md`), `withThemeTokens({ default, light, dark })` and its precedence chain, variable-name-only values, the CSS / Tailwind presets and their generator, per-language overrides through `data-ngx-cm-language`, the syntax-colours contract (`CODEMIRROR_SYNTAX_COLORS`, option D), the separate `withThemeExtension()` mode and its exclusivity rule, and the `@uiw` settings adapter (#8: `@uiw` themes are plain extensions, so no adapter is needed).
 
 ### Open
 
-- **Compile-time incompatibility.** Deferred: the maintainer will show the ngrx-toolkit (angular-architects) approach. Each feature function carries its own type, and the provider combines those types: strict overloads on the public signature, loose types in the implementation.
-- **Syntax colours.** Need `HighlightStyle` and `syntaxHighlighting` from `@codemirror/language`. Place them in `ngx-codemirror-language`, or in a `ngx-codemirror-theme/highlight` sub-path with `@codemirror/language` as an optional peer dependency? Colours themselves are `--ngx-cm-syntax-*` tokens (see the decided items), so no Tailwind-specific highlighter is needed.
-- **Escape hatch.** Keep a `withThemeExtension(ext)` feature for a raw CodeMirror theme (e.g. `oneDark`)? Does it compose with `withThemeTokens()`, or replace it?
+- **Compile-time incompatibility.** Deferred: the maintainer will show the ngrx-toolkit (angular-architects) approach. Each feature function carries its own type, and the provider combines those types: strict overloads on the public signature, loose types in the implementation. (With a single `withThemes()` feature there's nothing incompatible yet; it matters once more features exist.)
+- **Config shape.** Keep `{ initial }` required, or default `initial` to `'light'` and make the config optional?
 
 ## Core / feature contract
 
@@ -82,7 +67,7 @@ Decided:
 
 - Map signal-forms validation `errors` to lint diagnostics? Needs each error to carry a text range.
 - One lint source, or several at once (e.g. syntax plus business rules)?
-- Lint colours: covered by the theme token list (see the token list above).
+- Lint colours: severity colours stay CodeMirror stock; anything else comes from the active theme extension.
 
 ## Diff
 

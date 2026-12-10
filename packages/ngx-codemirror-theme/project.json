@@ -13,15 +13,6 @@
   },
   "tags": [],
   "targets": {
-    "generate-preset": {
-      "command": "node tools/scripts/generate-theme-preset.mts",
-      "cache": true,
-      "inputs": [
-        "{projectRoot}/src/lib/tokens/token-specs.ts",
-        "{workspaceRoot}/tools/scripts/generate-theme-preset.mts"
-      ],
-      "outputs": ["{projectRoot}/presets/ngx-codemirror-preset.css"]
-    },
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
@@ -35,8 +26,7 @@
           "tsConfig": "packages/ngx-codemirror-theme/tsconfig.lib.prod.json"
         },
         "development": {}
-      },
-      "dependsOn": ["^build", "generate-preset"]
+      }
     },
     "nx-release-publish": {
       "options": {

@@ -3,16 +3,25 @@ import { Annotation, Compartment, EditorState, Transaction, type Extension } fro
 import { EditorView } from "@codemirror/view";
 import { CODEMIRROR_CONFIG } from "../config/provide-config";
 import { CODEMIRROR_FEATURES } from "../feature/feature";
-import { CODEMIRROR_ACTIVE_THEME, CODEMIRROR_THEME_ATTRIBUTE, type CodeMirrorTheme } from "../theme/active-theme";
+import {
+  CODEMIRROR_ACTIVE_THEME,
+  CODEMIRROR_THEME_ATTRIBUTE,
+  CODEMIRROR_THEME_EXTENSIONS,
+  type CodeMirrorTheme,
+} from "../theme/active-theme";
 
 /** Marks transactions that came from Angular (not the user), so they don't echo back. */
 const External = Annotation.define<boolean>();
 
-/** What the active theme changes inside CodeMirror: its dark flag and the theme attribute. */
-function themeState(theme: CodeMirrorTheme): Extension {
+/**
+ * What the active theme puts inside CodeMirror: its dark flag, the theme attribute,
+ * and that mode's theme extension (none = stock CodeMirror).
+ */
+function themeState(theme: CodeMirrorTheme, extensions: Partial<Record<CodeMirrorTheme, Extension>>): Extension {
   return [
     EditorView.darkTheme.of(theme === "dark"),
     EditorView.editorAttributes.of({ [CODEMIRROR_THEME_ATTRIBUTE]: theme }),
+    extensions[theme] ?? [],
   ];
 }
 
@@ -55,6 +64,8 @@ export class CodeMirrorEditorService {
 
   /** Nearest theme: `provideCodeMirrorTheme()`'s service, or the constant `'light'` default. */
   private readonly activeTheme = inject(CODEMIRROR_ACTIVE_THEME);
+  /** Theme extension per mode: `withThemes()`'s value, or `{}` (stock) by default. */
+  private readonly themeExtensions = inject(CODEMIRROR_THEME_EXTENSIONS);
 
   protected readonly onDestroy$ = inject(DestroyRef).onDestroy(() => this.view()?.destroy());
 
@@ -62,7 +73,7 @@ export class CodeMirrorEditorService {
     const theme = this.activeTheme();
     const view = this.view();
     if (!view) return;
-    view.dispatch({ effects: this.theme.reconfigure(themeState(theme)) });
+    view.dispatch({ effects: this.theme.reconfigure(themeState(theme, this.themeExtensions)) });
   });
 
   /**
@@ -104,7 +115,7 @@ export class CodeMirrorEditorService {
         ...this.features.map((f) => f.extensions),
         ...this.config.extensions,
         // Current value, not the initial one: editors created after a theme change start right.
-        this.theme.of(themeState(untracked(this.activeTheme))),
+        this.theme.of(themeState(untracked(this.activeTheme), this.themeExtensions)),
         this.editable.of([]),
         this.readOnly.of([]),
         EditorView.updateListener.of((update) => {

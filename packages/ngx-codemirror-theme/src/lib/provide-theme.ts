@@ -1,18 +1,16 @@
 import { inject, type Provider } from '@angular/core';
-import { EditorView } from '@codemirror/view';
-import { CODEMIRROR_ACTIVE_THEME, provideCodeMirrorFeature } from '@obsidiancodes/ngx-codemirror';
-import { buildBaseThemeSpec, buildTokensThemeSpec } from './theme/theme-specs';
+import type { Extension } from '@codemirror/state';
 import {
-  CODEMIRROR_THEME_CONFIG,
-  CODEMIRROR_THEME_TOKENS,
-  type CodeMirrorThemeConfig,
-} from './theme/theme-config';
+  CODEMIRROR_ACTIVE_THEME,
+  CODEMIRROR_THEME_EXTENSIONS,
+  type CodeMirrorTheme,
+} from '@obsidiancodes/ngx-codemirror';
+import { CODEMIRROR_THEME_CONFIG, type CodeMirrorThemeConfig } from './theme/theme-config';
 import { CodeMirrorThemeService } from './theme/theme.service';
-import type { CodeMirrorThemeTokens } from './tokens/tokens';
 
 /** Kinds of `provideCodeMirrorTheme()` features. A const object, not an `enum`: erasable syntax only. */
 export const CodeMirrorThemeFeatureKind = {
-  Tokens: 'tokens',
+  Themes: 'themes',
 } as const;
 
 export type CodeMirrorThemeFeatureKind =
@@ -24,27 +22,31 @@ export interface CodeMirrorThemeFeature<KindT extends CodeMirrorThemeFeatureKind
   readonly ɵproviders: Provider[];
 }
 
+/** One CodeMirror theme extension per mode. A missing mode uses stock CodeMirror. */
+export type CodeMirrorThemes = Readonly<Partial<Record<CodeMirrorTheme, Extension>>>;
+
 /**
- * Your token values, per theme. Values are names of CSS variables you define in your CSS
- * (or that Tailwind defines): `{ default: { guttersBackground: '--color-zinc-100' } }`.
- * Only needed for custom tokens: without it the editor uses the preset / built-in values.
+ * The CodeMirror theme to use in each mode. Takes any CodeMirror theme: the plain `Extension`
+ * every theme package exports (`oneDark`, `@uiw/codemirror-theme-*`, thememirror, or your own
+ * `EditorView.theme(...)`). The editor swaps them when the theme service switches mode.
+ *
+ * @example
+ * ```ts
+ * provideCodeMirrorTheme({ initial: 'light' }, withThemes({ light: myLight, dark: oneDark }))
+ * ```
  */
-export function withThemeTokens(
-  tokens: CodeMirrorThemeTokens,
-): CodeMirrorThemeFeature<typeof CodeMirrorThemeFeatureKind.Tokens> {
+export function withThemes(
+  themes: CodeMirrorThemes,
+): CodeMirrorThemeFeature<typeof CodeMirrorThemeFeatureKind.Themes> {
   return {
-    ɵkind: CodeMirrorThemeFeatureKind.Tokens,
-    ɵproviders: [{ provide: CODEMIRROR_THEME_TOKENS, useValue: tokens }],
+    ɵkind: CodeMirrorThemeFeatureKind.Themes,
+    ɵproviders: [{ provide: CODEMIRROR_THEME_EXTENSIONS, useValue: themes }],
   };
 }
 
-// Built once, shared by every level: it only depends on the token catalogue.
-let baseTheme: ReturnType<typeof EditorView.theme> | undefined;
-const getBaseTheme = () => (baseTheme ??= EditorView.theme(buildBaseThemeSpec()));
-
 /**
  * Theme for every editor below this injector: a `CodeMirrorThemeService` for this level,
- * the CSS-variable base theme, and the features' providers.
+ * exposed to core as the active theme, plus the features' providers.
  *
  * Usually once in `app.config.ts`; again at a lower level for a separate theme there.
  * Wiring only: the logic lives in `CodeMirrorThemeService` and in each editor.
@@ -52,7 +54,7 @@ const getBaseTheme = () => (baseTheme ??= EditorView.theme(buildBaseThemeSpec())
  * TODO(api): compile-time check of incompatible features (pending, ngrx-toolkit approach).
  */
 export function provideCodeMirrorTheme(
-  config: CodeMirrorThemeConfig,
+  config: CodeMirrorThemeConfig = {},
   ...features: CodeMirrorThemeFeature<CodeMirrorThemeFeatureKind>[]
 ): Provider[] {
   if (typeof ngDevMode === 'undefined' || ngDevMode) {
@@ -63,10 +65,6 @@ export function provideCodeMirrorTheme(
     CodeMirrorThemeService,
     { provide: CODEMIRROR_ACTIVE_THEME, useFactory: () => inject(CodeMirrorThemeService).theme },
     ...features.flatMap((feature) => feature.ɵproviders),
-    provideCodeMirrorFeature('theme', () => [
-      getBaseTheme(),
-      EditorView.theme(buildTokensThemeSpec(inject(CODEMIRROR_THEME_TOKENS, { optional: true }))),
-    ]),
   ];
 }
 
