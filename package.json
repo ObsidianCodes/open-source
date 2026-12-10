@@ -4,14 +4,41 @@
   "private": true,
   "license": "MIT",
   "scripts": {},
-  "dependencies": {},
+  "dependencies": {
+    "@angular/common": "~22.2.0",
+    "@angular/compiler": "~22.2.0",
+    "@angular/core": "~22.2.0",
+    "@angular/forms": "~22.2.0",
+    "@angular/platform-browser": "~22.2.0",
+    "@angular/router": "~22.2.0",
+    "rxjs": "~7.8.0"
+  },
   "devDependencies": {
+    "@angular-devkit/core": "~22.2.0",
+    "@angular-devkit/schematics": "~22.2.0",
+    "@angular/build": "~22.2.0",
+    "@angular/cli": "~22.2.0",
+    "@angular/compiler-cli": "~22.2.0",
+    "@angular/language-service": "~22.2.0",
+    "@nx/angular": "24.1.1",
     "@nx/js": "24.1.1",
+    "@nx/oxlint": "24.1.1",
+    "@schematics/angular": "~22.2.0",
     "@swc/helpers": "~0.5.18",
+    "autoprefixer": "^10.4.0",
+    "jsdom": "^27.1.0",
+    "ng-packagr": "~22.2.0",
     "nx": "24.1.1",
     "oxfmt": "^0.72.0",
+    "oxlint": "^1.75.0",
+    "postcss": "^8.4.5",
     "tslib": "^2.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "verdaccio": "^6.3.2",
+    "vitest": "^4.0.8"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.28.0",
+  "nx": {
+    "includedScripts": []
+  }
 }
