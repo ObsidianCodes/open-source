@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+/* Demo palette. demoLight (codemirror/demo-codemirror.ts) reads these with var(...),
+   the same way a Tailwind app would point a CodeMirror theme at --color-* variables. */
+:root {
+  --demo-mono: ui-monospace, SFMono-Regular, monospace;
+  --demo-surface: #fbfbfd;
+  --demo-gutter: #eef0f4;
+  --demo-gutter-text: #8b8f99;
+  --demo-active-line: #eef3ff;
+}

@@ -28,7 +28,8 @@
       "@obsidiancodes/ngx-codemirror-search": ["./packages/ngx-codemirror-search/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-lint": ["./packages/ngx-codemirror-lint/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-collab": ["./packages/ngx-codemirror-collab/src/index.ts"],
-      "@obsidiancodes/ngx-codemirror-diff": ["./packages/ngx-codemirror-diff/src/index.ts"]
+      "@obsidiancodes/ngx-codemirror-diff": ["./packages/ngx-codemirror-diff/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-theme": ["./packages/ngx-codemirror-theme/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

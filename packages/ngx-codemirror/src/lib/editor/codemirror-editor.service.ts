@@ -1,11 +1,29 @@
-import { DestroyRef, Injectable, inject, signal } from "@angular/core";
-import { Annotation, Compartment, EditorState, Transaction } from "@codemirror/state";
+import { DestroyRef, Injectable, effect, inject, signal, untracked } from "@angular/core";
+import { Annotation, Compartment, EditorState, Transaction, type Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { CODEMIRROR_CONFIG } from "../config/provide-config";
 import { CODEMIRROR_FEATURES } from "../feature/feature";
+import {
+  CODEMIRROR_ACTIVE_THEME,
+  CODEMIRROR_THEME_ATTRIBUTE,
+  CODEMIRROR_THEME_EXTENSIONS,
+  type CodeMirrorTheme,
+} from "../theme/active-theme";
 
 /** Marks transactions that came from Angular (not the user), so they don't echo back. */
 const External = Annotation.define<boolean>();
+
+/**
+ * What the active theme puts inside CodeMirror: its dark flag, the theme attribute,
+ * and that mode's theme extension (none = stock CodeMirror).
+ */
+function themeState(theme: CodeMirrorTheme, extensions: Partial<Record<CodeMirrorTheme, Extension>>): Extension {
+  return [
+    EditorView.darkTheme.of(theme === "dark"),
+    EditorView.editorAttributes.of({ [CODEMIRROR_THEME_ATTRIBUTE]: theme }),
+    extensions[theme] ?? [],
+  ];
+}
 
 /** Options for {@link CodeMirrorEditorService.mount}. */
 export interface CodeMirrorMountOptions {
@@ -37,23 +55,40 @@ export class CodeMirrorEditorService {
   private readonly config = inject(CODEMIRROR_CONFIG);
   private readonly features = inject(CODEMIRROR_FEATURES);
   private readonly view = signal<EditorView | null>(null);
+  /** One service owns one editor: `mount()` may run only once. */
+  private mounted = false;
 
   private readonly editable = new Compartment();
   private readonly readOnly = new Compartment();
+  private readonly theme = new Compartment();
+
+  /** Nearest theme: `provideCodeMirrorTheme()`'s service, or the constant `'light'` default. */
+  private readonly activeTheme = inject(CODEMIRROR_ACTIVE_THEME);
+  /** Theme extension per mode: `withThemes()`'s value, or `{}` (stock) by default. */
+  private readonly themeExtensions = inject(CODEMIRROR_THEME_EXTENSIONS);
 
   protected readonly onDestroy$ = inject(DestroyRef).onDestroy(() => this.view()?.destroy());
+
+  protected readonly themeSync = effect(() => {
+    const theme = this.activeTheme();
+    const view = this.view();
+    if (!view) return;
+    view.dispatch({ effects: this.theme.reconfigure(themeState(theme, this.themeExtensions)) });
+  });
 
   /**
    * Creates the CodeMirror `EditorView` and attaches it to `parent`.
    *
-   * Extensions are assembled in this order: config theme, registered features
-   * (from `provideCodeMirror<Feature>Config()`), config `extensions`, then the
-   * internal editable/read-only compartments and change/blur listeners.
+   * Extensions are assembled in this order: registered features
+   * (from `provideCodeMirror<Feature>Config()`, theme included), config `extensions`,
+   * then the internal theme/editable/read-only compartments and change/blur listeners.
    * Config and features are read once here; later config changes don't reconfigure the view.
+   * The active theme is the exception: it is read now (current value) and followed afterwards.
    *
    * Call it once per service instance, in the browser, after the host renders
-   * (e.g. inside `afterNextRender`). Calling it again creates a second view
-   * without destroying the first. The view is destroyed with the owning injector.
+   * (e.g. inside `afterNextRender`). The view is destroyed with the owning injector.
+   *
+   * @throws Error if called more than once on the same service instance.
    *
    * @param options Host element and callbacks. See {@link CodeMirrorMountOptions}.
    *
@@ -69,11 +104,18 @@ export class CodeMirrorEditorService {
    * ```
    */
   mount({ parent, onDocChange, onBlur }: CodeMirrorMountOptions): void {
+    if (this.mounted) {
+      throw new Error(
+        "CodeMirrorEditorService.mount() called twice. One service instance owns one editor.",
+      );
+    }
+    this.mounted = true;
     const state = EditorState.create({
       extensions: [
-        this.config.theme,
         ...this.features.map((f) => f.extensions),
         ...this.config.extensions,
+        // Current value, not the initial one: editors created after a theme change start right.
+        this.theme.of(themeState(untracked(this.activeTheme), this.themeExtensions)),
         this.editable.of([]),
         this.readOnly.of([]),
         EditorView.updateListener.of((update) => {
