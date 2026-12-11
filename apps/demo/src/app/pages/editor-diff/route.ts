@@ -3,8 +3,8 @@ import { provideCodeMirrorConfig } from "@obsidiancodes/ngx-codemirror";
 import { acceptChunk, goToNextChunk, goToPreviousChunk, rejectChunk } from "@codemirror/merge";
 import { useDiffMergeControls, withDiffConfig } from "@obsidiancodes/ngx-codemirror-diff";
 import { useCustomDiffKeyMap } from "@obsidiancodes/ngx-codemirror-diff/commands";
-import { EditorDiffPage } from "./editor-diff-page";
 import { MergeButton } from "./merge-button";
+import { SplitDiffPage } from "./split-diff-page";
 import { UnifiedDiffPage } from "./unified-diff-page";
 
 /** One route per diff mode. Each mode is its own entry point, so each page only loads its own code. */
@@ -17,7 +17,7 @@ export default [
     title: "Diff editor: Unified",
     data: {
       description:
-        "ngxUnifiedDiff on <ngx-codemirror-field>. Route: withDiffConfig (collapse, accept/reject as an Angular component (MergeButton), keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via runWithView().",
+        "ngxUnifiedDiff on <ngx-codemirror-field>. Route: withDiffConfig (collapse, accept/reject as an Angular component (MergeButton), keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via run().",
     },
     component: UnifiedDiffPage,
     providers: [
@@ -40,5 +40,26 @@ export default [
   },
 
   // Split: placeholder until <ngx-codemirror-diff> (MergeView) exists.
-  { path: "split", title: "Diff editor: Split", component: EditorDiffPage },
+  // Split: <ngx-codemirror-split-diff>, a MergeView. Same withDiffConfig: shared + split-only flags, keys in both editors.
+  {
+    path: "split",
+    title: "Diff editor: Split",
+    data: {
+      description:
+        "<ngx-codemirror-split-diff>: two editors (MergeView), each with its own editor service. Route: withDiffConfig (collapse, revertControls a-to-b, keys Alt-↓/↑). Controls: per-instance options, applied with MergeView.reconfigure() (editors stay).",
+    },
+    component: SplitDiffPage,
+    providers: [
+      provideCodeMirrorConfig(
+        { tabSize: 2 },
+        withDiffConfig(
+          { collapseUnchanged: { margin: 2, minSize: 4 }, revertControls: "a-to-b" },
+          useCustomDiffKeyMap([
+            { key: "Alt-ArrowDown", run: goToNextChunk },
+            { key: "Alt-ArrowUp", run: goToPreviousChunk },
+          ]),
+        ),
+      ),
+    ],
+  },
 ] satisfies Routes;
