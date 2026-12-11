@@ -204,7 +204,7 @@ export const jsTypeCheckLinter: CodeMirrorLinterFn = () => ({
 });
 
 // ---------------------------------------------------------------------------
-// Policy as a class (`usePolicy` variant). Same behaviour as the functional one in route.ts.
+// Policy as a class (`usePolicy` variant). Same behavior as the functional one in route.ts.
 // ---------------------------------------------------------------------------
 
 @Injectable({ providedIn: 'root' })

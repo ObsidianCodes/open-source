@@ -2,7 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { goToNextChunk, goToPreviousChunk, type MergeConfig } from '@codemirror/merge';
 import type { EditorView } from '@codemirror/view';
-import { NgxSplitDiff } from '@obsidiancodes/ngx-codemirror-diff/split';
+import { NgxSplitDiff, NgxSplitDiffRevert, NgxSplitDiffValue } from '@obsidiancodes/ngx-codemirror-diff/split';
+import { LineNumbers } from '../../codemirror/line-numbers.directive';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
 
 const ORIGINAL = `function total(items) {
@@ -45,7 +46,7 @@ export { total, a };
 
 @Component({
   selector: 'app-split-diff-page',
-  imports: [NgxSplitDiff, RouterLink, RouterLinkActive],
+  imports: [NgxSplitDiff, NgxSplitDiffRevert, NgxSplitDiffValue, LineNumbers, RouterLink, RouterLinkActive],
   template: `
     <h2>Diff editor</h2>
     <nav class="variants">
@@ -68,34 +69,50 @@ export { total, a };
         </select>
       </label>
       <label><input type="checkbox" [checked]="highlightChanges()" (change)="highlightChanges.set(!highlightChanges())" /> highlight changes</label>
+      <label><input type="checkbox" [checked]="valueLineNumbers()" (change)="valueLineNumbers.set(!valueLineNumbers())" /> line numbers on the value only (per-side directive)</label>
+      <label><input type="checkbox" [checked]="customRevert()" (change)="customRevert.set(!customRevert())" /> custom revert arrow (template)</label>
       <label><input type="checkbox" [checked]="originalReadonly()" (change)="originalReadonly.set(!originalReadonly())" /> original read-only</label>
     </div>
 
     <ngx-codemirror-split-diff-editor
       #split="ngxSplitDiff"
       class="split"
-      [(original)]="original"
-      [(value)]="code"
+      [original]="original"
+      [value]="code"
       [options]="options()"
       [originalReadonly]="originalReadonly()"
-    />
+    >
+      <!-- Per-side features: this side is CODEMIRROR_EDITOR, so any feature directive targets it alone. -->
+      @if (valueLineNumbers()) {
+        <ngx-codemirror-split-value appLineNumbers />
+      }
+      @if (customRevert()) {
+        <button type="button" class="revert" [title]="direction === 'a-to-b' ? 'Copy original over' : 'Copy value over'" *ngxSplitDiffRevert="let direction">
+          {{ direction === 'a-to-b' ? '»' : '«' }}
+        </button>
+      }
+    </ngx-codemirror-split-diff-editor>
 
     <div class="controls">
       <span>{{ split.chunks().length }} changes</span>
       <button type="button" (click)="split.run(previous)">↑ Previous change</button>
       <button type="button" (click)="split.run(next)">↓ Next change</button>
-      <button type="button" (click)="reset()">Reset</button>
+      <button type="button" (click)="split.setDoc(original, 'a'); split.setDoc(code)">Reset</button>
       <button type="button" (click)="theme.toggle()">Theme: {{ theme.theme() }}</button>
     </div>
 
+    <div class="controls">
+      <span>No string per keystroke: original {{ split.docA()?.length ?? 0 }} chars, value {{ split.docB()?.length ?? 0 }} chars.</span>
+      <button type="button" (click)="read.set({ original: split.getText('a'), value: split.getText('b') })">Read texts</button>
+    </div>
     <div class="sides">
       <section>
-        <h3>original (two-way)</h3>
-        <pre>{{ original() }}</pre>
+        <h3>original (<code>getText('a')</code>)</h3>
+        <pre>{{ read().original }}</pre>
       </section>
       <section>
-        <h3>value (two-way)</h3>
-        <pre>{{ code() }}</pre>
+        <h3>value (<code>getText('b')</code>)</h3>
+        <pre>{{ read().value }}</pre>
       </section>
     </div>
   `,
@@ -114,6 +131,10 @@ export { total, a };
       gap: 8px 16px;
       align-items: center;
       margin: 12px 0;
+    }
+    .revert {
+      color: #0969da;
+      font-weight: 700;
     }
     .split {
       height: 420px;
@@ -141,11 +162,16 @@ export class SplitDiffPage {
   /** This variant's description, from its route `data`. */
   protected readonly description: string = inject(ActivatedRoute).snapshot.data['description'] ?? '';
 
-  protected readonly original = signal(ORIGINAL);
-  protected readonly code = signal(MODIFIED);
+  /** Loaded once by the inputs. Later loads (reset) are imperative: `setDoc()`. */
+  protected readonly original = ORIGINAL;
+  protected readonly code = MODIFIED;
+  protected readonly customRevert = signal(true);
+  protected readonly valueLineNumbers = signal(true);
+  /** Last read of both texts: strings built on click, not per keystroke. */
+  protected readonly read = signal({ original: '', value: '' });
 
-  protected readonly orientation = signal<'a-b' | 'b-a'>('a-b');
-  protected readonly revert = signal<'a-to-b' | 'b-to-a' | ''>('a-to-b');
+  protected readonly orientation = signal<NonNullable<MergeConfig['orientation']>>('a-b');
+  protected readonly revert = signal<NonNullable<MergeConfig['revertControls']> | ''>('a-to-b');
   protected readonly highlightChanges = signal(true);
   protected readonly originalReadonly = signal(true);
 
@@ -164,10 +190,5 @@ export class SplitDiffPage {
 
   protected flipOrientation(): void {
     this.orientation.update((o) => (o === 'a-b' ? 'b-a' : 'a-b'));
-  }
-
-  protected reset(): void {
-    this.original.set(ORIGINAL);
-    this.code.set(MODIFIED);
   }
 }

@@ -2,9 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { acceptChunk, goToNextChunk, goToPreviousChunk, rejectChunk } from '@codemirror/merge';
 import type { EditorView } from '@codemirror/view';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
-import { NgxUnifiedDiff } from '@obsidiancodes/ngx-codemirror-diff/unified';
+import { NgxUnifiedDiff, NgxUnifiedDiffAccept, NgxUnifiedDiffReject } from '@obsidiancodes/ngx-codemirror-diff/unified';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
-import { NgxCodemirrorField } from '@obsidiancodes/ngx-codemirror-view/field';
+import { NgxCodemirrorEditor } from '@obsidiancodes/ngx-codemirror-view';
 
 const ORIGINAL = `function total(items) {
   var sum = 0;
@@ -49,7 +49,7 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
 
 @Component({
   selector: 'app-unified-diff-page',
-  imports: [NgxCodemirrorField, NgxUnifiedDiff, RouterLink, RouterLinkActive],
+  imports: [NgxCodemirrorEditor, NgxUnifiedDiff, NgxUnifiedDiffAccept, NgxUnifiedDiffReject, RouterLink, RouterLinkActive],
   template: `
     <h2>Diff editor</h2>
     <nav class="variants">
@@ -58,14 +58,18 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
     </nav>
     <p>{{ description }} Config: <code>route.ts</code>.</p>
 
-    <ngx-codemirror-field
-      [(value)]="code"
-      [(ngxUnifiedDiff)]="original"
+    <ngx-codemirror-editor
+      [content]="code"
+      [ngxUnifiedDiff]="original"
       [ngxUnifiedDiffOptions]="options()"
       [ngxUnifiedDiffEnabled]="diffEnabled()"
       #diff="ngxUnifiedDiff"
       #editor="ngxCodemirror"
-    />
+    >
+      <!-- Accept/reject: plain buttons, stamped per chunk. The diff runs on their mousedown: no handler here. Styles: styles.css. -->
+      <button type="button" class="demo-merge" [title]="'Keep this change (' + diff.chunks().length + ' left)'" *ngxUnifiedDiffAccept>✓ Keep</button>
+      <button type="button" class="demo-merge reject" [title]="'Undo this change (' + diff.chunks().length + ' left)'" *ngxUnifiedDiffReject>↺ Undo</button>
+    </ngx-codemirror-editor>
 
     <div class="controls">
       <span>CodeMirror commands via <code>run()</code>:</span>
@@ -83,9 +87,9 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
       <label><input type="checkbox" [checked]="gutter()" (change)="gutter.set(!gutter())" /> gutter</label>
     </div>
     <div class="controls">
-      <button type="button" (click)="reset()">Reset</button>
-      <button type="button" (click)="original.set(otherOriginal)">Push new original</button>
-      <button type="button" (click)="code.set(original())">Value = original (no changes)</button>
+      <button type="button" (click)="editor.setDoc(code); diff.setOriginal(original)">Reset</button>
+      <button type="button" (click)="diff.setOriginal(otherOriginal)">Push new original</button>
+      <button type="button" (click)="editor.setDoc(diff.original())">Value = original (no changes)</button>
       <button type="button" (click)="theme.toggle()">Theme: {{ theme.theme() }}</button>
     </div>
 
@@ -98,14 +102,18 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
       }
     </ul>
 
+    <div class="controls">
+      <span>No string per keystroke: value {{ editor.doc()?.length ?? 0 }} chars.</span>
+      <button type="button" (click)="read.set({ original: diff.getOriginal(), value: editor.getText() })">Read texts</button>
+    </div>
     <div class="sides">
       <section>
-        <h3>original (two-way: accept updates it)</h3>
-        <pre>{{ original() }}</pre>
+        <h3>original (accept changes it: <code>getOriginal()</code>)</h3>
+        <pre>{{ read().original }}</pre>
       </section>
       <section>
-        <h3>value (two-way: reject updates it)</h3>
-        <pre>{{ code() }}</pre>
+        <h3>value (reject changes it: <code>getText()</code>)</h3>
+        <pre>{{ read().value }}</pre>
       </section>
     </div>
   `,
@@ -154,8 +162,11 @@ export class UnifiedDiffPage {
   protected readonly accept = (view: EditorView) => acceptChunk(view);
   protected readonly reject = (view: EditorView) => rejectChunk(view);
 
-  protected readonly code = signal(MODIFIED);
-  protected readonly original = signal(ORIGINAL);
+  /** Loaded once by the inputs. Later loads (reset, push) are imperative: `setDoc()`, `setOriginal()`. */
+  protected readonly code = MODIFIED;
+  protected readonly original = ORIGINAL;
+  /** Last read of both texts: strings built on click, not per keystroke. */
+  protected readonly read = signal({ original: '', value: '' });
 
   protected readonly diffEnabled = signal(true);
   protected readonly mergeControls = signal(true);
@@ -170,9 +181,4 @@ export class UnifiedDiffPage {
     highlightChanges: this.highlightChanges(),
     gutter: this.gutter(),
   }));
-
-  protected reset(): void {
-    this.code.set(MODIFIED);
-    this.original.set(ORIGINAL);
-  }
 }

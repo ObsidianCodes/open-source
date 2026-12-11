@@ -1,9 +1,8 @@
 import type { Routes } from "@angular/router";
 import { provideCodeMirrorConfig } from "@obsidiancodes/ngx-codemirror";
 import { acceptChunk, goToNextChunk, goToPreviousChunk, rejectChunk } from "@codemirror/merge";
-import { useDiffMergeControls, withDiffConfig } from "@obsidiancodes/ngx-codemirror-diff";
+import { withDiffConfig } from "@obsidiancodes/ngx-codemirror-diff";
 import { useCustomDiffKeyMap } from "@obsidiancodes/ngx-codemirror-diff/commands";
-import { MergeButton } from "./merge-button";
 import { SplitDiffPage } from "./split-diff-page";
 import { UnifiedDiffPage } from "./unified-diff-page";
 
@@ -11,13 +10,13 @@ import { UnifiedDiffPage } from "./unified-diff-page";
 export default [
   { path: "", pathMatch: "full", redirectTo: "unified" },
 
-  // Unified: one editor, `ngxUnifiedDiff` directive on <ngx-codemirror-field>.
+  // Unified: one editor, `ngxUnifiedDiff` directive on <ngx-codemirror-editor>.
   {
     path: "unified",
     title: "Diff editor: Unified",
     data: {
       description:
-        "ngxUnifiedDiff on <ngx-codemirror-field>. Route: withDiffConfig (collapse, accept/reject as an Angular component (MergeButton), keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via run().",
+        "ngxUnifiedDiff on <ngx-codemirror-editor> (one-way original, no string per keystroke). Route: withDiffConfig (collapse, keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Accept/reject look: ngxUnifiedDiffAccept / ngxUnifiedDiffReject templates (plain buttons). Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via run().",
     },
     component: UnifiedDiffPage,
     providers: [
@@ -25,8 +24,6 @@ export default [
         { tabSize: 2 },
         withDiffConfig(
           { collapseUnchanged: { margin: 2, minSize: 4 }, syntaxHighlightDeletions: true, deletedChunkMaxLines: 500 },
-          // Accept/reject controls: an Angular component, rendered per chunk with the editor's injectors.
-          useDiffMergeControls(MergeButton),
           // CodeMirror's own commands, bound as they are: no wrappers.
           useCustomDiffKeyMap([
             { key: "Alt-ArrowDown", run: goToNextChunk },

@@ -7,3 +7,49 @@
   --demo-gutter-text: #8b8f99;
   --demo-active-line: #eef3ff;
 }
+
+/*
+ * Unified diff accept/reject buttons (*ngxUnifiedDiffAccept / *ngxUnifiedDiffReject).
+ * Global: they live inside CodeMirror's DOM, and the dark rules match the editor's theme attribute.
+ * Selector beats @codemirror/merge's `.ͼ1 .cm-deletedChunk button` (no border, white text).
+ */
+.cm-editor .cm-chunkButtons > button.demo-merge {
+  --tone: #1a7f37;
+  --tint: #dafbe1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 2px 4px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--tone);
+  font: 500 11px/18px system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.cm-editor .cm-chunkButtons > button.demo-merge.reject {
+  --tone: #cf222e;
+  --tint: #ffebe9;
+}
+.cm-editor .cm-chunkButtons > button.demo-merge:hover {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: #fff;
+}
+.cm-editor .cm-chunkButtons > button.demo-merge:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 1px;
+}
+.cm-editor[data-ngx-cm-theme='dark'] .cm-chunkButtons > button.demo-merge {
+  --tone: #3fb950;
+  --tint: #12261e;
+}
+.cm-editor[data-ngx-cm-theme='dark'] .cm-chunkButtons > button.demo-merge.reject {
+  --tone: #f85149;
+  --tint: #2d1214;
+}
+.cm-editor[data-ngx-cm-theme='dark'] .cm-chunkButtons > button.demo-merge:hover {
+  color: #0d1117;
+}
