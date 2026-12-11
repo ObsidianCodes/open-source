@@ -38,6 +38,9 @@
       "@obsidiancodes/ngx-codemirror-theme": ["./packages/ngx-codemirror-theme/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-view/field": [
         "./packages/ngx-codemirror-view/field/src/index.ts"
+      ],
+      "@obsidiancodes/ngx-codemirror-diff/commands": [
+        "./packages/ngx-codemirror-diff/commands/src/index.ts"
       ]
     }
   },

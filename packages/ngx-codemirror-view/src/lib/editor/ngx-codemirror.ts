@@ -8,6 +8,7 @@ import {
   untracked,
 } from "@angular/core";
 import type { Text } from "@codemirror/state";
+import type { EditorView } from "@codemirror/view";
 import { CodeMirrorEditorService } from "@obsidiancodes/ngx-codemirror";
 import { ɵsetupEditor } from "./setup-editor";
 
@@ -65,6 +66,15 @@ export class NgxCodemirror {
   /** The whole text as a string: one `toString()`, O(n). Call it when you need it (save), not per keystroke. */
   getText(): string {
     return untracked(this.doc)?.toString() ?? "";
+  }
+
+  /**
+   * Runs `fn` with the CodeMirror `EditorView`, for CodeMirror's own functions and commands:
+   * `editor.runWithView((view) => acceptChunk(view))`. `undefined` before mount.
+   * Don't keep the view, `destroy()` it or `setState()` it (checked in dev mode).
+   */
+  runWithView<R>(fn: (view: EditorView) => R): R | undefined {
+    return this.editor.runWithView(fn);
   }
 
   protected readonly writeDoc = effect(() => {

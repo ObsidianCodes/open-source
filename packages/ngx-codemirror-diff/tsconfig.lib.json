@@ -7,6 +7,12 @@
     "inlineSources": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "unified/src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "unified/src/**/*.spec.ts"]
+  "include": ["src/**/*.ts", "unified/src/**/*.ts", "commands/src/**/*.ts"],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "unified/src/**/*.spec.ts",
+    "commands/src/**/*.spec.ts",
+    "commands/src/**/*.test.ts"
+  ]
 }

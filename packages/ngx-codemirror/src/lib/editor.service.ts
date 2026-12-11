@@ -42,6 +42,20 @@ function themeExtensions(theme: CodeMirrorTheme, { extensions }: CodeMirrorTheme
   ];
 }
 
+/**
+ * Dev-mode check after `runWithView`: the service still owns a live view, on its own state.
+ * Destroyed: CodeMirror removes `view.dom`. `setState`: skips the update listener, so the
+ * state signal no longer matches (every dispatch goes through the listener).
+ */
+function assertViewIntact(view: EditorView, state: EditorState | null): void {
+  if (!view.dom.parentNode) {
+    throw new Error("CodeMirrorEditorService.runWithView: fn destroyed the view. The service owns its lifecycle.");
+  }
+  if (view.state !== state) {
+    throw new Error("CodeMirrorEditorService.runWithView: fn replaced the state (setState). Use view.dispatch().");
+  }
+}
+
 /** Dev-mode check: the `current` a caller passed to `setDoc` must be the editor's text. */
 function assertCurrent(current: string, view: EditorView): void {
   if (current !== view.state.doc.toString()) {
@@ -261,6 +275,33 @@ export class CodeMirrorEditorService {
       },
       { equal: (a, b) => (a === undefined || b === undefined ? a === b : equal(a, b)) },
     );
+  }
+
+  /**
+   * Runs `fn` with the `EditorView`: the escape hatch for CodeMirror's own functions and commands
+   * (`undo(view)`, `acceptChunk(view)`, `openSearchPanel(view)`). Returns its result;
+   * `undefined` before mount and after destroy.
+   *
+   * The service owns the view. `fn` must not keep it, call `destroy()` or `setState()`:
+   * changes go through `view.dispatch()`. Checked in dev mode (destroy, `setState`).
+   *
+   * Reactive like {@link dispatch}: in an effect it reruns once mounted. `fn` itself runs
+   * untracked, so signals it reads don't subscribe the caller.
+   *
+   * @example
+   * ```ts
+   * editor.runWithView((view) => acceptChunk(view));
+   * const moved = editor.runWithView(goToNextChunk) ?? false;
+   * ```
+   */
+  runWithView<R>(fn: (view: EditorView) => R): R | undefined {
+    const view = this.view();
+    if (!view) return undefined;
+    const result = untracked(() => fn(view));
+    if (typeof ngDevMode === "undefined" || ngDevMode) {
+      assertViewIntact(view, untracked(this.state));
+    }
+    return result;
   }
 
   /**

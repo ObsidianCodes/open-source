@@ -1,4 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { acceptChunk, goToNextChunk, goToPreviousChunk, rejectChunk } from '@codemirror/merge';
+import type { EditorView } from '@codemirror/view';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgxUnifiedDiff } from '@obsidiancodes/ngx-codemirror-diff/unified';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
@@ -62,7 +64,16 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
       [ngxUnifiedDiffOptions]="options()"
       [ngxUnifiedDiffEnabled]="diffEnabled()"
       #diff="ngxUnifiedDiff"
+      #editor="ngxCodemirrorField"
     />
+
+    <div class="controls">
+      <span>CodeMirror commands via <code>runWithView()</code>:</span>
+      <button type="button" (click)="editor.runWithView(previous)">↑ Previous change</button>
+      <button type="button" (click)="editor.runWithView(next)">↓ Next change</button>
+      <button type="button" (click)="editor.runWithView(accept)">Accept at cursor</button>
+      <button type="button" (click)="editor.runWithView(reject)">Reject at cursor</button>
+    </div>
 
     <div class="controls">
       <label><input type="checkbox" [checked]="diffEnabled()" (change)="diffEnabled.set(!diffEnabled())" /> <strong>diff</strong> (off: plain editor, same instance)</label>
@@ -136,6 +147,12 @@ export class UnifiedDiffPage {
   /** This variant's description, from its route `data`. */
   protected readonly description: string = inject(ActivatedRoute).snapshot.data['description'] ?? '';
   protected readonly otherOriginal = OTHER_ORIGINAL;
+
+  // @codemirror/merge commands as they are, run through runWithView(). Focus first: commands act at the cursor.
+  protected readonly previous = (view: EditorView) => (view.focus(), goToPreviousChunk(view));
+  protected readonly next = (view: EditorView) => (view.focus(), goToNextChunk(view));
+  protected readonly accept = (view: EditorView) => acceptChunk(view);
+  protected readonly reject = (view: EditorView) => rejectChunk(view);
 
   protected readonly code = signal(MODIFIED);
   protected readonly original = signal(ORIGINAL);

@@ -134,6 +134,15 @@ export class NgxCodemirrorField implements FormValueControl<string> {
     this.value.set(this.lastDoc);
   }
 
+  /**
+   * Runs `fn` with the CodeMirror `EditorView`, for CodeMirror's own functions and commands:
+   * `editor.runWithView((view) => acceptChunk(view))`. `undefined` before mount.
+   * Don't keep the view, `destroy()` it or `setState()` it (checked in dev mode).
+   */
+  runWithView<R>(fn: (view: EditorView) => R): R | undefined {
+    return this.editor.runWithView(fn);
+  }
+
   private onUserEdit(doc: Text): void {
     this.unemitted = doc;
     const updateOn = untracked(this.updateOn);
@@ -161,4 +170,5 @@ export class NgxCodemirrorField implements FormValueControl<string> {
     }
     this.lastDoc = value;
   }
+
 }
