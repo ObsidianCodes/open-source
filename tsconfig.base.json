@@ -41,6 +41,9 @@
       ],
       "@obsidiancodes/ngx-codemirror-diff/commands": [
         "./packages/ngx-codemirror-diff/commands/src/index.ts"
+      ],
+      "@obsidiancodes/ngx-codemirror-diff/split": [
+        "./packages/ngx-codemirror-diff/split/src/index.ts"
       ]
     }
   },

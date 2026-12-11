@@ -1,2 +1,2 @@
-export * from './lib/editor/ngx-codemirror';
-export { ɵsetupEditor, type ɵEditorSetup } from './lib/editor/setup-editor';
+export * from './lib/editor/ngx-codemirror.directive';
+export * from './lib/editor/ngx-codemirror-editor';
