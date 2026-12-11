@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { NgxCodemirror } from './ngx-codemirror';
+import { NgxCodemirrorEditor } from './ngx-codemirror-editor';
 
-describe('NgxCodemirror', () => {
+describe('NgxCodemirrorEditor', () => {
   async function setup(content: string) {
-    const fixture = TestBed.createComponent(NgxCodemirror);
+    const fixture = TestBed.createComponent(NgxCodemirrorEditor);
     fixture.componentRef.setInput('content', content);
     await fixture.whenStable();
     return fixture;

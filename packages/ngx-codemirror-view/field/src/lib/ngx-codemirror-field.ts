@@ -3,7 +3,6 @@ import {
   Component,
   DestroyRef,
   ViewEncapsulation,
-  booleanAttribute,
   computed,
   effect,
   inject,
@@ -15,8 +14,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import type { Text } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import { CodeMirrorEditorService } from '@obsidiancodes/ngx-codemirror';
-import { ɵsetupEditor } from '@obsidiancodes/ngx-codemirror-view';
+import { NgxCodemirrorDirective } from '@obsidiancodes/ngx-codemirror-view';
 
 /**
  * When user edits reach `value`. Each emit builds the whole text once (`toString()`, O(n)).
@@ -33,7 +31,8 @@ function toUpdateOn(value: CodeMirrorUpdateOn | `${number}`): CodeMirrorUpdateOn
 
 /**
  * CodeMirror editor with a string `value`: two-way `[(value)]` and signal forms (`[formField]`).
- * For forms and small texts. Large documents: `<ngx-codemirror>` (no string per keystroke).
+ * For forms and small texts. Large documents: `<ngx-codemirror-editor>` (no string per keystroke).
+ * The editor is its host directive `NgxCodemirrorDirective` (`#editor="ngxCodemirror"`: `view`, `run()`...).
  *
  * Usage:
  *   <ngx-codemirror-field [(value)]="code" />
@@ -45,6 +44,7 @@ function toUpdateOn(value: CodeMirrorUpdateOn | `${number}`): CodeMirrorUpdateOn
  */
 @Component({
   selector: 'ngx-codemirror-field',
+  hostDirectives: [{ directive: NgxCodemirrorDirective, inputs: ['disabled', 'readonly', 'class'] }],
   exportAs: 'ngxCodemirrorField',
   template: '',
   // CodeMirror builds its DOM outside Angular, so emulated styles can't reach it.
@@ -58,30 +58,21 @@ function toUpdateOn(value: CodeMirrorUpdateOn | `${number}`): CodeMirrorUpdateOn
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [CodeMirrorEditorService],
-  host: { '[class]': 'hostClass()' },
 })
 export class NgxCodemirrorField implements FormValueControl<string> {
+  private readonly editor = inject(NgxCodemirrorDirective);
+
   // Before `value`: DestroyRef callbacks run in registration order, and model() stops emitting
   // once its own runs. Registered first, the last edits still reach `value` on destroy.
   protected readonly flushOnDestroy = inject(DestroyRef).onDestroy(() => this.flush());
 
   readonly value = model('');
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly readonly = input(false, { transform: booleanAttribute });
   /** When user edits reach `value`. Default `'change'`. See {@link CodeMirrorUpdateOn}. */
   readonly updateOn = input<CodeMirrorUpdateOn, CodeMirrorUpdateOn | `${number}`>('change', {
     transform: toUpdateOn,
   });
-  /** Classes for the host element. */
-  readonly hostClass = input('', { alias: 'class' });
   /** The editor lost focus. Signal forms mark the field touched. */
   readonly touch = output<void>();
-
-  private readonly editor = ɵsetupEditor(this);
-
-  /** The document as CodeMirror's `Text`, O(1) per read, ahead of `value` while edits are pending. */
-  readonly doc = this.editor.doc;
 
   /** The text last emitted or written. Is the editor's text whenever nothing is pending. */
   private lastDoc = '';
@@ -132,15 +123,6 @@ export class NgxCodemirrorField implements FormValueControl<string> {
     this.unemitted = null;
     this.lastDoc = doc.toString();
     this.value.set(this.lastDoc);
-  }
-
-  /**
-   * Runs `fn` with the CodeMirror `EditorView`, for CodeMirror's own functions and commands:
-   * `editor.runWithView((view) => acceptChunk(view))`. `undefined` before mount.
-   * Don't keep the view, `destroy()` it or `setState()` it (checked in dev mode).
-   */
-  runWithView<R>(fn: (view: EditorView) => R): R | undefined {
-    return this.editor.runWithView(fn);
   }
 
   private onUserEdit(doc: Text): void {

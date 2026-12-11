@@ -7,12 +7,14 @@
     "inlineSources": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "unified/src/**/*.ts", "commands/src/**/*.ts"],
+  "include": ["src/**/*.ts", "unified/src/**/*.ts", "commands/src/**/*.ts", "split/src/**/*.ts"],
   "exclude": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
     "unified/src/**/*.spec.ts",
     "commands/src/**/*.spec.ts",
-    "commands/src/**/*.test.ts"
+    "commands/src/**/*.test.ts",
+    "split/src/**/*.spec.ts",
+    "split/src/**/*.test.ts"
   ]
 }

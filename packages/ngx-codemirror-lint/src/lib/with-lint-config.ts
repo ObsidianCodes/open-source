@@ -23,7 +23,7 @@ export type CodeMirrorLinterFn = () => CodeMirrorLinter;
 export type CodeMirrorDiagnosticFilter = (diagnostics: readonly Diagnostic[], state: EditorState) => Diagnostic[];
 
 /**
- * Lint behaviour: callbacks CodeMirror calls later, outside any injection context.
+ * Lint behavior: callbacks CodeMirror calls later, outside any injection context.
  * Editor-wide: each applies to the diagnostics of every linter together. Every member is optional.
  */
 export interface CodeMirrorLintPolicy {

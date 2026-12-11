@@ -1,9 +1,25 @@
 import { InjectionToken, type InputSignal, type Type } from '@angular/core';
-import type { DiffConfig } from '@codemirror/merge';
+import type { MergeConfig, unifiedMergeView } from '@codemirror/merge';
 import type { KeyBinding } from '@codemirror/view';
 import { createCodeMirrorFeature, type CodeMirrorFeature } from '@obsidiancodes/ngx-codemirror';
 
 // Type-only imports of `@codemirror/*`: this entry point pulls in no merge code.
+
+// ---------------------------------------------------------------------------
+// CodeMirror's types: derived, never copied, so a `@codemirror/merge` change breaks the build here.
+// ---------------------------------------------------------------------------
+
+/** `unifiedMergeView()`'s config. `@codemirror/merge` doesn't export its type. */
+type UnifiedMergeConfig = Parameters<typeof unifiedMergeView>[0];
+
+/** CodeMirror's `mergeControls` function form. Internal (`ɵ`): for `/unified`. Not public API. */
+export type ɵMergeControlsRenderer = Exclude<UnifiedMergeConfig['mergeControls'], boolean | undefined>;
+
+/** Which merge control: CodeMirror's `mergeControls` first argument (`'accept' | 'reject'`). */
+export type CodeMirrorMergeControlType = Parameters<ɵMergeControlsRenderer>[0];
+
+/** CodeMirror's handler for one control: its `mergeControls` second argument. */
+export type CodeMirrorMergeControlAction = Parameters<ɵMergeControlsRenderer>[1];
 
 // ---------------------------------------------------------------------------
 // Config values
@@ -12,33 +28,43 @@ import { createCodeMirrorFeature, type CodeMirrorFeature } from '@obsidiancodes/
 /**
  * Diff config: values only. Defaults for every diff below the injector; each editor may
  * override them (`ngxUnifiedDiffOptions`). Unset: CodeMirror's default.
- * Behaviour (control component, key map): `use*()` features.
+ * Behavior (control component, key map): `use*()` features.
  */
 export interface CodeMirrorDiffConfig {
   /** Diff algorithm options. CodeMirror default `{ scanLimit: 500 }`. */
-  readonly diffConfig?: DiffConfig;
+  readonly diffConfig?: MergeConfig['diffConfig'];
   /** Mark inserted and deleted text inside changed chunks. CodeMirror default `true`. */
-  readonly highlightChanges?: boolean;
+  readonly highlightChanges?: MergeConfig['highlightChanges'];
   /** Gutter marker next to changed lines. CodeMirror default `true`. */
-  readonly gutter?: boolean;
+  readonly gutter?: MergeConfig['gutter'];
   /**
    * Collapse long unchanged stretches. `margin`: lines kept around a change (default 3).
    * `minSize`: fewest lines worth collapsing (default 4). Unset: nothing collapses.
    */
-  readonly collapseUnchanged?: { readonly margin?: number; readonly minSize?: number };
+  readonly collapseUnchanged?: MergeConfig['collapseUnchanged'];
+
+  // Split only.
+
+  /** Which editor comes first: `'a-b'` (original left, in a left-to-right page) or `'b-a'`. CodeMirror default `'a-b'`. */
+  readonly orientation?: MergeConfig['orientation'];
+  /** Revert arrows between the editors: `'a-to-b'` copies the original's chunk over, `'b-to-a'` the other way. Default: none. */
+  readonly revertControls?: MergeConfig['revertControls'];
 
   // Unified only.
 
-  /** Accept/reject buttons on each chunk. CodeMirror default `true`. Your own component: `useDiffMergeControls()`. */
-  readonly mergeControls?: boolean;
+  /**
+   * Accept/reject buttons on each chunk. CodeMirror default `true`. Values only: CodeMirror's
+   * function form is `useDiffMergeControls()` (your own component).
+   */
+  readonly mergeControls?: Extract<UnifiedMergeConfig['mergeControls'], boolean>;
   /** Changes that look inline are shown inline, not as deleted/inserted lines. CodeMirror default `false`. */
-  readonly allowInlineDiffs?: boolean;
+  readonly allowInlineDiffs?: UnifiedMergeConfig['allowInlineDiffs'];
   /** Syntax-highlight deleted chunks with the editor's language. CodeMirror default `true`. */
-  readonly syntaxHighlightDeletions?: boolean;
+  readonly syntaxHighlightDeletions?: UnifiedMergeConfig['syntaxHighlightDeletions'];
   /** Deleted chunks longer than this (characters) are not highlighted. CodeMirror default `3000`. */
-  readonly syntaxHighlightDeletionsMaxLength?: number;
+  readonly syntaxHighlightDeletionsMaxLength?: UnifiedMergeConfig['syntaxHighlightDeletionsMaxLength'];
   /** Most lines rendered for one deleted chunk. CodeMirror default `2000`. */
-  readonly deletedChunkMaxLines?: number;
+  readonly deletedChunkMaxLines?: UnifiedMergeConfig['deletedChunkMaxLines'];
 }
 
 /**
@@ -62,14 +88,14 @@ export interface CodeMirrorDiffConfig {
  *   template: `<button type="button" (mousedown)="action()($event)">{{ type() === 'accept' ? 'Keep' : 'Undo' }}</button>`,
  * })
  * export class MergeButton implements CodeMirrorMergeControl {
- *   readonly type = input.required<'accept' | 'reject'>();
- *   readonly action = input.required<(event: MouseEvent) => void>();
+ *   readonly type = input.required<CodeMirrorMergeControlType>();
+ *   readonly action = input.required<CodeMirrorMergeControlAction>();
  * }
  * ```
  */
 export interface CodeMirrorMergeControl {
-  readonly type: InputSignal<'accept' | 'reject'>;
-  readonly action: InputSignal<(event: MouseEvent) => void>;
+  readonly type: InputSignal<CodeMirrorMergeControlType>;
+  readonly action: InputSignal<CodeMirrorMergeControlAction>;
 }
 
 // ---------------------------------------------------------------------------
