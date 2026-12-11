@@ -1,4 +1,4 @@
-import { InjectionToken, type InputSignal, type Type } from '@angular/core';
+import { InjectionToken, type InputSignal, type OutputEmitterRef, type Type } from '@angular/core';
 import type { MergeConfig, unifiedMergeView } from '@codemirror/merge';
 import type { KeyBinding } from '@codemirror/view';
 import { createCodeMirrorFeature, type CodeMirrorFeature } from '@obsidiancodes/ngx-codemirror';
@@ -18,8 +18,11 @@ export type ɵMergeControlsRenderer = Exclude<UnifiedMergeConfig['mergeControls'
 /** Which merge control: CodeMirror's `mergeControls` first argument (`'accept' | 'reject'`). */
 export type CodeMirrorMergeControlType = Parameters<ɵMergeControlsRenderer>[0];
 
-/** CodeMirror's handler for one control: its `mergeControls` second argument. */
-export type CodeMirrorMergeControlAction = Parameters<ɵMergeControlsRenderer>[1];
+/** CodeMirror's handler for one control: its `mergeControls` second argument. Internal (`ɵ`): for `/unified`. */
+export type ɵMergeControlAction = Parameters<ɵMergeControlsRenderer>[1];
+
+/** The event a merge control passes to CodeMirror's handler (`MouseEvent`). */
+export type CodeMirrorMergeControlEvent = Parameters<ɵMergeControlAction>[0];
 
 // ---------------------------------------------------------------------------
 // Config values
@@ -71,9 +74,9 @@ export interface CodeMirrorDiffConfig {
  * A component rendered as one accept or reject control, in each changed chunk.
  * Angular creates it: DI, template, styles and change detection as usual.
  *
- * - `type`: which control this instance is.
- * - `action`: CodeMirror's handler for this chunk. Call it from the template, on `mousedown`
- *   (a click would first move the editor's selection).
+ * - `type` (input): which control this instance is.
+ * - `triggered` (output): emit it to accept / reject this chunk. Emit on `mousedown`
+ *   (a click would first move the editor's selection); the diff runs CodeMirror's handler.
  *
  * Injected from the editor's element: it can inject `NgxUnifiedDiff` (chunk count) or what's provided around the editor.
  *
@@ -85,17 +88,17 @@ export interface CodeMirrorDiffConfig {
  * ```ts
  * @Component({
  *   selector: 'app-merge-button',
- *   template: `<button type="button" (mousedown)="action()($event)">{{ type() === 'accept' ? 'Keep' : 'Undo' }}</button>`,
+ *   template: `<button type="button" (mousedown)="triggered.emit($event)">{{ type() === 'accept' ? 'Keep' : 'Undo' }}</button>`,
  * })
  * export class MergeButton implements CodeMirrorMergeControl {
  *   readonly type = input.required<CodeMirrorMergeControlType>();
- *   readonly action = input.required<CodeMirrorMergeControlAction>();
+ *   readonly triggered = output<CodeMirrorMergeControlEvent>();
  * }
  * ```
  */
 export interface CodeMirrorMergeControl {
   readonly type: InputSignal<CodeMirrorMergeControlType>;
-  readonly action: InputSignal<CodeMirrorMergeControlAction>;
+  readonly triggered: OutputEmitterRef<CodeMirrorMergeControlEvent>;
 }
 
 // ---------------------------------------------------------------------------
