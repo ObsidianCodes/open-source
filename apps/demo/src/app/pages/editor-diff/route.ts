@@ -46,7 +46,7 @@ export default [
     title: "Diff editor: Split",
     data: {
       description:
-        "<ngx-codemirror-split-diff-editor>: two editors (MergeView), each with its own editor service. Route: withDiffConfig (collapse, revertControls a-to-b, keys Alt-↓/↑). Controls: per-instance options, applied with MergeView.reconfigure() (editors stay).",
+        "<ngx-codemirror-split-diff-editor>: two editors (MergeView), shared config, features and live theme. Route: withDiffConfig (collapse, revertControls a-to-b, keys Alt-↓/↑). Controls: per-instance options, applied with MergeView.reconfigure() (editors stay).",
     },
     component: SplitDiffPage,
     providers: [

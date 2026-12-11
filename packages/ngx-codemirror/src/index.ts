@@ -9,4 +9,4 @@ export {
   type CodeMirrorExtensionOptions,
   type CodeMirrorSelectOptions,
 } from './lib/editor';
-export { CodeMirrorEditorCore, createCodeMirrorEditor } from './lib/editor-core';
+export { ɵinjectCodeMirrorSetup, ɵsetDoc } from './lib/editor-setup';

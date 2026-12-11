@@ -16,7 +16,7 @@ const EMPTY: CodeMirrorResolvedConfig = { config: {}, features: [] };
 
 /**
  * Resolved config visible from an injector: the nearest `provideCodeMirrorConfig()`, over its
- * parents. Read by editor components (through `CodeMirrorEditorService`). Default: stock CodeMirror.
+ * parents. Read by every editor. Default: stock CodeMirror.
  */
 export const CODEMIRROR_CONFIG = new InjectionToken<CodeMirrorResolvedConfig>("CODEMIRROR_CONFIG", {
   providedIn: "root",
