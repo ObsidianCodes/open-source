@@ -1,1 +1,1 @@
-export { NgxUnifiedDiff, type CodeMirrorUnifiedDiffOptions } from './unified-diff';
+export { NgxUnifiedDiff, type CodeMirrorUnifiedDiffOptions } from './unified-diff.directive';
