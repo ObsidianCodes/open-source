@@ -402,6 +402,9 @@ importers:
       '@codemirror/state':
         specifier: ^6.7.0
         version: 6.7.6
+      '@codemirror/view':
+        specifier: ^6.44.0
+        version: 6.44.2
       '@obsidiancodes/ngx-codemirror':
         specifier: workspace:^
         version: link:../ngx-codemirror
@@ -438,6 +441,9 @@ importers:
       '@codemirror/state':
         specifier: ^6.7.0
         version: 6.7.6
+      '@codemirror/view':
+        specifier: ^6.44.0
+        version: 6.44.2
       '@obsidiancodes/ngx-codemirror':
         specifier: workspace:^
         version: link:../ngx-codemirror
