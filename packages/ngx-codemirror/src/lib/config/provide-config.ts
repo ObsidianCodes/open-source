@@ -11,12 +11,36 @@ export const CODEMIRROR_CONFIG = new InjectionToken<CodeMirrorConfig>('CODEMIRRO
 });
 
 /**
- * Provide root editor config. Works in `bootstrapApplication`, route `providers`,
- * or a component's `providers`. Each level merges on top of its parent.
+ * An extension passed to `provideCodeMirrorConfig()`, Angular-style (`provideRouter`, `provideHttpClient`).
+ * Extension libs build one through a `with<Name>Extension()` function, e.g. `withThemeExtension()`.
+ */
+export interface CodeMirrorConfigExtension {
+  /** Unique per extension, e.g. 'theme'. Passing the same kind twice throws in dev mode. */
+  readonly ɵkind: string;
+  readonly ɵproviders: Provider[];
+}
+
+/**
+ * Provide root editor config, plus any `with<Name>Extension()`. Works in `bootstrapApplication`,
+ * route `providers`, or a component's `providers`. Each level merges on top of its parent.
  *
  * Returns `Provider[]` (not `EnvironmentProviders`) on purpose, so component-level use stays legal.
+ *
+ * @example
+ * ```ts
+ * provideCodeMirrorConfig(
+ *   { extensions: [myLayout] },
+ *   withThemeExtension({ initial: 'light', light: myLight, dark: oneDark }),
+ * )
+ * ```
  */
-export function provideCodeMirrorConfig(config: Partial<CodeMirrorConfig> = {}): Provider[] {
+export function provideCodeMirrorConfig(
+  config: Partial<CodeMirrorConfig> = {},
+  ...extensions: CodeMirrorConfigExtension[]
+): Provider[] {
+  if (typeof ngDevMode === 'undefined' || ngDevMode) {
+    assertNoDuplicateExtensions(extensions);
+  }
   return [
     {
       provide: CODEMIRROR_CONFIG,
@@ -27,5 +51,16 @@ export function provideCodeMirrorConfig(config: Partial<CodeMirrorConfig> = {}):
         return mergeCodeMirrorConfig(parent, config);
       },
     },
+    ...extensions.flatMap((extension) => extension.ɵproviders),
   ];
+}
+
+function assertNoDuplicateExtensions(extensions: CodeMirrorConfigExtension[]): void {
+  const seen = new Set<string>();
+  for (const { ɵkind } of extensions) {
+    if (seen.has(ɵkind)) {
+      throw new Error(`provideCodeMirrorConfig: "${ɵkind}" extension passed more than once.`);
+    }
+    seen.add(ɵkind);
+  }
 }

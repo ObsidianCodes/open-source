@@ -11,7 +11,7 @@ import type { CodeMirrorTheme } from '@obsidiancodes/ngx-codemirror';
 import { CODEMIRROR_THEME_CONFIG } from './theme-config';
 
 /**
- * Active theme for the editors at its level. Provided by `provideCodeMirrorTheme()`:
+ * Active theme for the editors at its level. Provided by `withThemeExtension()`:
  * usually once at app level; provide it again at a lower level for a separate theme there.
  *
  * Thin on purpose: a signal plus setters. Editors follow it by themselves

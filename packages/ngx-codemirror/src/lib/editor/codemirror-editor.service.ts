@@ -62,9 +62,9 @@ export class CodeMirrorEditorService {
   private readonly readOnly = new Compartment();
   private readonly theme = new Compartment();
 
-  /** Nearest theme: `provideCodeMirrorTheme()`'s service, or the constant `'light'` default. */
+  /** Nearest theme: `withThemeExtension()`'s service, or the constant `'light'` default. */
   private readonly activeTheme = inject(CODEMIRROR_ACTIVE_THEME);
-  /** Theme extension per mode: `withThemes()`'s value, or `{}` (stock) by default. */
+  /** Theme extension per mode: `withThemeExtension()`'s light/dark, or `{}` (stock) by default. */
   private readonly themeExtensions = inject(CODEMIRROR_THEME_EXTENSIONS);
 
   protected readonly onDestroy$ = inject(DestroyRef).onDestroy(() => this.view()?.destroy());

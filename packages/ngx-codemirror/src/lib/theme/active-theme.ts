@@ -8,7 +8,7 @@ export type CodeMirrorTheme = 'light' | 'dark';
  * Active theme for every editor below the providing injector.
  *
  * Core only declares it: `@obsidiancodes/ngx-codemirror-theme` provides it, through
- * `provideCodeMirrorTheme()`. DI picks the nearest one, so each editor follows
+ * `withThemeExtension()`. DI picks the nearest one, so each editor follows
  * the theme service of its own level. Default (no theme lib): a constant `'light'`,
  * CodeMirror's own default, so editors look stock.
  */
@@ -24,7 +24,7 @@ export const CODEMIRROR_THEME_ATTRIBUTE = 'data-ngx-cm-theme';
  * CodeMirror theme extension per mode, e.g. `{ light: myLight, dark: oneDark }`.
  * Any CodeMirror theme works: it's the common `Extension` API every theme package exports.
  *
- * Core only declares it: `withThemes()` in `@obsidiancodes/ngx-codemirror-theme` provides it.
+ * Core only declares it: `withThemeExtension()` in `@obsidiancodes/ngx-codemirror-theme` provides it.
  * The editor swaps in the active mode's extension; a missing mode means stock CodeMirror.
  */
 export const CODEMIRROR_THEME_EXTENSIONS = new InjectionToken<
