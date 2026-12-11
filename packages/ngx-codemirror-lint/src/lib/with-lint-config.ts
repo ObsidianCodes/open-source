@@ -61,6 +61,7 @@ export const CodeMirrorLintFeatureKind = {
   Policy: "policy",
   PolicyFn: "policyFn",
   KeyMap: "keyMap",
+  KeyMapFn: "keyMapFn",
 } as const;
 
 export type CodeMirrorLintFeatureKind = (typeof CodeMirrorLintFeatureKind)[keyof typeof CodeMirrorLintFeatureKind];
@@ -72,8 +73,19 @@ export interface CodeMirrorLintFeature<Kind extends CodeMirrorLintFeatureKind = 
   readonly linters?: () => readonly CodeMirrorLinter[];
   /** Internal: runs in `withLintConfig()`'s injection context. */
   readonly policy?: () => CodeMirrorLintPolicy;
-  /** Internal: replaces the default `lintKeymap`. `false`: no lint keys. */
-  readonly keyMap?: false | readonly KeyBinding[];
+  /** Internal: runs in `withLintConfig()`'s injection context. Replaces `lintKeymap`; `false`: no lint keys. See `/commands`. */
+  readonly keyMap?: () => false | readonly KeyBinding[];
+}
+
+/**
+ * Internal: builds a lint feature. Exported (`ɵ`) only for this package's secondary entry points,
+ * such as `@obsidiancodes/ngx-codemirror-lint/commands`. Not public API.
+ */
+export function ɵcreateLintFeature<const Kind extends CodeMirrorLintFeatureKind>(
+  kind: Kind,
+  parts: Omit<CodeMirrorLintFeature<Kind>, typeof LINT_FEATURE>,
+): CodeMirrorLintFeature<Kind> {
+  return { [LINT_FEATURE]: kind, ...parts };
 }
 
 /**
@@ -84,49 +96,58 @@ export interface CodeMirrorLintFeature<Kind extends CodeMirrorLintFeatureKind = 
 export function useLinters(
   ...linters: readonly ProviderToken<CodeMirrorLinter>[]
 ): CodeMirrorLintFeature<typeof CodeMirrorLintFeatureKind.Linters> {
-  return { [LINT_FEATURE]: CodeMirrorLintFeatureKind.Linters, linters: () => linters.map((token) => inject(token)) };
+  return ɵcreateLintFeature(CodeMirrorLintFeatureKind.Linters, { linters: () => linters.map((token) => inject(token)) });
 }
 
 /** Functional linters, each run in an injection context. Combines with `useLinters()`. */
 export function useLintersFn(
   ...linters: readonly CodeMirrorLinterFn[]
 ): CodeMirrorLintFeature<typeof CodeMirrorLintFeatureKind.LintersFn> {
-  return { [LINT_FEATURE]: CodeMirrorLintFeatureKind.LintersFn, linters: () => linters.map((create) => create()) };
+  return ɵcreateLintFeature(CodeMirrorLintFeatureKind.LintersFn, { linters: () => linters.map((create) => create()) });
 }
 
 /** Class (or token) policy: injected, never provided here, like `useLinters()`. Not with `usePolicyFn()`. */
 export function usePolicy(
   policy: ProviderToken<CodeMirrorLintPolicy>,
 ): CodeMirrorLintFeature<typeof CodeMirrorLintFeatureKind.Policy> {
-  return { [LINT_FEATURE]: CodeMirrorLintFeatureKind.Policy, policy: () => inject(policy) };
+  return ɵcreateLintFeature(CodeMirrorLintFeatureKind.Policy, { policy: () => inject(policy) });
 }
 
 /** Functional policy, run in an injection context. Not with `usePolicy()`. */
 export function usePolicyFn(
   policy: CodeMirrorLintPolicyFn,
 ): CodeMirrorLintFeature<typeof CodeMirrorLintFeatureKind.PolicyFn> {
-  return { [LINT_FEATURE]: CodeMirrorLintFeatureKind.PolicyFn, policy };
-}
-
-/**
- * Replaces the lint key bindings. Not declared: CodeMirror's `lintKeymap` (Mod-Shift-m panel, F8 next).
- * `false`: no lint keys. An array: these bindings only (spread `lintKeymap` to keep the defaults).
- */
-export function useCustomLintKeyMap(
-  keyMap: false | readonly KeyBinding[],
-): CodeMirrorLintFeature<typeof CodeMirrorLintFeatureKind.KeyMap> {
-  return { [LINT_FEATURE]: CodeMirrorLintFeatureKind.KeyMap, keyMap };
+  return ɵcreateLintFeature(CodeMirrorLintFeatureKind.PolicyFn, { policy });
 }
 
 type KindOf<Feature> = Feature extends CodeMirrorLintFeature<infer Kind> ? Kind : never;
 
-/** Compile-time check: `usePolicy()` and `usePolicyFn()` are exclusive. */
-type CheckLintFeatures<Features extends readonly CodeMirrorLintFeature[]> =
-  typeof CodeMirrorLintFeatureKind.Policy extends KindOf<Features[number]>
-    ? typeof CodeMirrorLintFeatureKind.PolicyFn extends KindOf<Features[number]>
-      ? { "withLintConfig: usePolicy() and usePolicyFn() cannot be combined": never }
-      : unknown
-    : unknown;
+/** Error type when both kinds of an exclusive pair are present. */
+type Exclusive<Kinds, A, B, Message extends string> = A extends Kinds
+  ? B extends Kinds
+    ? { [K in Message]: never }
+    : unknown
+  : unknown;
+
+/** Compile-time check of the exclusive pairs: one policy, one key map. */
+type CheckLintFeatures<Features extends readonly CodeMirrorLintFeature[]> = Exclusive<
+  KindOf<Features[number]>,
+  typeof CodeMirrorLintFeatureKind.Policy,
+  typeof CodeMirrorLintFeatureKind.PolicyFn,
+  "withLintConfig: usePolicy() and usePolicyFn() cannot be combined"
+> &
+  Exclusive<
+    KindOf<Features[number]>,
+    typeof CodeMirrorLintFeatureKind.KeyMap,
+    typeof CodeMirrorLintFeatureKind.KeyMapFn,
+    "withLintConfig: useCustomLintKeyMap() and useCustomLintKeyMapFn() cannot be combined"
+  >;
+
+/** Runtime twin of `CheckLintFeatures`. */
+const EXCLUSIVE_PAIRS = [
+  [CodeMirrorLintFeatureKind.Policy, CodeMirrorLintFeatureKind.PolicyFn, "usePolicy() and usePolicyFn()"],
+  [CodeMirrorLintFeatureKind.KeyMap, CodeMirrorLintFeatureKind.KeyMapFn, "useCustomLintKeyMap() and useCustomLintKeyMapFn()"],
+] as const;
 
 // ---------------------------------------------------------------------------
 // withLintConfig()
@@ -148,8 +169,8 @@ const LINT_EXTENSIONS = new InjectionToken<Extension>("CODEMIRROR_LINT_EXTENSION
 
 /**
  * Lint for every editor below this injector. Pass it to `provideCodeMirrorConfig()`.
- * A lower level replaces the parent's lint. Each `use*()` at most once;
- * `usePolicy()` and `usePolicyFn()` are exclusive (compile error).
+ * A lower level replaces the parent's lint. Each `use*()` at most once; exclusive pairs
+ * (compile error): `usePolicy()` / `usePolicyFn()`, `useCustomLintKeyMap()` / `useCustomLintKeyMapFn()`.
  *
  * @example
  * ```ts
@@ -181,7 +202,7 @@ export function withLintConfig<const Features extends readonly CodeMirrorLintFea
             config,
             features.flatMap((feature) => feature.linters?.() ?? []),
             features.find((feature) => feature.policy)?.policy?.() ?? {},
-            features.find((feature) => feature.keyMap !== undefined)?.keyMap ?? lintKeymap,
+            features.find((feature) => feature.keyMap)?.keyMap?.() ?? lintKeymap,
           ),
       },
     ],
@@ -199,8 +220,10 @@ function assertLintFeatures(features: readonly CodeMirrorLintFeature[]): void {
     }
     kinds.add(kind);
   }
-  if (kinds.has(CodeMirrorLintFeatureKind.Policy) && kinds.has(CodeMirrorLintFeatureKind.PolicyFn)) {
-    throw new Error("withLintConfig: usePolicy() and usePolicyFn() cannot be combined.");
+  for (const [a, b, names] of EXCLUSIVE_PAIRS) {
+    if (kinds.has(a) && kinds.has(b)) {
+      throw new Error(`withLintConfig: ${names} cannot be combined.`);
+    }
   }
 }
 
