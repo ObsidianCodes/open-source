@@ -3,9 +3,10 @@ export { type CodeMirrorConfig } from './lib/model';
 export { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from './lib/theme-contract';
 export { createCodeMirrorFeature, withExtensions, type CodeMirrorFeature } from './lib/feature/factory';
 export {
-  CodeMirrorEditorService,
+  CODEMIRROR_EDITOR,
+  type CodeMirrorEditor,
   type CodeMirrorExtensionHandle,
   type CodeMirrorExtensionOptions,
-  type CodeMirrorMountOptions,
   type CodeMirrorSelectOptions,
-} from './lib/editor.service';
+} from './lib/editor';
+export { CodeMirrorEditorCore, createCodeMirrorEditor } from './lib/editor-core';
