@@ -4,4 +4,4 @@
 
 - `updateOn`: `'change'` (default) | `'blur'` | ms debounce (`updateOn="300"`). Each emit = one `toString()` of doc.
 - Pending edits emit on blur, `flush()`, destroy. Outside `value` wins over pending edits.
-- Large docs / no forms: use `<ngx-codemirror>` from main entry. No string per keystroke; read `doc()` when needed.
+- Large docs / no forms: use `<ngx-codemirror-editor>` from main entry. No string per keystroke; read `doc()` when needed.
