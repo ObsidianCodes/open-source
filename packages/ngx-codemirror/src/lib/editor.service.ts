@@ -1,26 +1,23 @@
 import { DestroyRef, Injectable, effect, inject, signal, untracked } from "@angular/core";
 import { Annotation, Compartment, EditorState, Transaction, type Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import { CODEMIRROR_CONFIG } from "../config/provide-config";
-import { CODEMIRROR_FEATURES } from "../feature/feature";
-import {
-  CODEMIRROR_ACTIVE_THEME,
-  CODEMIRROR_THEME_ATTRIBUTE,
-  CODEMIRROR_THEME_EXTENSIONS,
-  type CodeMirrorTheme,
-} from "../theme/active-theme";
+import { CODEMIRROR_CONFIG } from "./provider";
+import { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from "./theme-contract";
 
 /** Marks transactions that came from Angular (not the user), so they don't echo back. */
 const External = Annotation.define<boolean>();
+
+/** Attribute set on `.cm-editor` with the active theme. */
+const THEME_ATTRIBUTE = "data-ngx-cm-theme";
 
 /**
  * What the active theme puts inside CodeMirror: its dark flag, the theme attribute,
  * and that mode's theme extension (none = stock CodeMirror).
  */
-function themeState(theme: CodeMirrorTheme, extensions: Partial<Record<CodeMirrorTheme, Extension>>): Extension {
+function themeExtensions(theme: CodeMirrorTheme, { extensions }: CodeMirrorThemeState): Extension {
   return [
     EditorView.darkTheme.of(theme === "dark"),
-    EditorView.editorAttributes.of({ [CODEMIRROR_THEME_ATTRIBUTE]: theme }),
+    EditorView.editorAttributes.of({ [THEME_ATTRIBUTE]: theme }),
     extensions[theme] ?? [],
   ];
 }
@@ -53,7 +50,8 @@ export interface CodeMirrorMountOptions {
 @Injectable()
 export class CodeMirrorEditorService {
   private readonly config = inject(CODEMIRROR_CONFIG);
-  private readonly features = inject(CODEMIRROR_FEATURES);
+  /** Nearest theme: `withThemeExtension()`'s, or the constant `'light'` default. */
+  private readonly themeState = inject(CODEMIRROR_THEME);
   private readonly view = signal<EditorView | null>(null);
   /** One service owns one editor: `mount()` may run only once. */
   private mounted = false;
@@ -62,27 +60,22 @@ export class CodeMirrorEditorService {
   private readonly readOnly = new Compartment();
   private readonly theme = new Compartment();
 
-  /** Nearest theme: `withThemeExtension()`'s service, or the constant `'light'` default. */
-  private readonly activeTheme = inject(CODEMIRROR_ACTIVE_THEME);
-  /** Theme extension per mode: `withThemeExtension()`'s light/dark, or `{}` (stock) by default. */
-  private readonly themeExtensions = inject(CODEMIRROR_THEME_EXTENSIONS);
-
   protected readonly onDestroy$ = inject(DestroyRef).onDestroy(() => this.view()?.destroy());
 
   protected readonly themeSync = effect(() => {
-    const theme = this.activeTheme();
+    const theme = this.themeState.active();
     const view = this.view();
     if (!view) return;
-    view.dispatch({ effects: this.theme.reconfigure(themeState(theme, this.themeExtensions)) });
+    view.dispatch({ effects: this.theme.reconfigure(themeExtensions(theme, this.themeState)) });
   });
 
   /**
    * Creates the CodeMirror `EditorView` and attaches it to `parent`.
    *
    * Extensions are assembled in this order: registered features
-   * (from `provideCodeMirror<Feature>Config()`, theme included), config `extensions`,
+   * (core config facets and every `with*()`),
    * then the internal theme/editable/read-only compartments and change/blur listeners.
-   * Config and features are read once here; later config changes don't reconfigure the view.
+   * Features are read once here; later config changes don't reconfigure the view.
    * The active theme is the exception: it is read now (current value) and followed afterwards.
    *
    * Call it once per service instance, in the browser, after the host renders
@@ -112,10 +105,9 @@ export class CodeMirrorEditorService {
     this.mounted = true;
     const state = EditorState.create({
       extensions: [
-        ...this.features.map((f) => f.extensions),
-        ...this.config.extensions,
+        ...this.config.features.map((f) => f.extensions),
         // Current value, not the initial one: editors created after a theme change start right.
-        this.theme.of(themeState(untracked(this.activeTheme), this.themeExtensions)),
+        this.theme.of(themeExtensions(untracked(this.themeState.active), this.themeState)),
         this.editable.of([]),
         this.readOnly.of([]),
         EditorView.updateListener.of((update) => {

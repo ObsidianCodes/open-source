@@ -1,9 +1,5 @@
 import { inject } from '@angular/core';
-import {
-  CODEMIRROR_ACTIVE_THEME,
-  CODEMIRROR_THEME_EXTENSIONS,
-  type CodeMirrorConfigExtension,
-} from '@obsidiancodes/ngx-codemirror';
+import { CODEMIRROR_THEME, createCodeMirrorFeature, type CodeMirrorFeature } from '@obsidiancodes/ngx-codemirror';
 import { CODEMIRROR_THEME_CONFIG, type CodeMirrorThemeConfig } from './theme/theme-config';
 import { CodeMirrorThemeService } from './theme/theme.service';
 
@@ -22,20 +18,22 @@ import { CodeMirrorThemeService } from './theme/theme.service';
  * @example
  * ```ts
  * provideCodeMirrorConfig(
- *   { extensions: [myLayout] },
+ *   { tabSize: 2 },
  *   withThemeExtension({ initial: 'light', light: myLight, dark: oneDark }),
  * )
  * ```
  */
-export function withThemeExtension(config: CodeMirrorThemeConfig = {}): CodeMirrorConfigExtension {
+export function withThemeExtension(config: CodeMirrorThemeConfig = {}): CodeMirrorFeature<'theme'> {
   const { light, dark } = config;
-  return {
-    ɵkind: 'theme',
-    ɵproviders: [
+  // No extensions of its own: core's editor follows `CODEMIRROR_THEME` (swaps on mode change).
+  return createCodeMirrorFeature('theme', {
+    providers: [
       { provide: CODEMIRROR_THEME_CONFIG, useValue: config },
       CodeMirrorThemeService,
-      { provide: CODEMIRROR_ACTIVE_THEME, useFactory: () => inject(CodeMirrorThemeService).theme },
-      { provide: CODEMIRROR_THEME_EXTENSIONS, useValue: { light, dark } },
+      {
+        provide: CODEMIRROR_THEME,
+        useFactory: () => ({ active: inject(CodeMirrorThemeService).theme, extensions: { light, dark } }),
+      },
     ],
-  };
+  });
 }

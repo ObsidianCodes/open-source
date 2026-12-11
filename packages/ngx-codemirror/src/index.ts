@@ -1,5 +1,5 @@
-export * from './lib/config/config';
-export * from './lib/config/provide-config';
-export * from './lib/feature/feature';
-export * from './lib/editor/codemirror-editor.service';
-export * from './lib/theme/active-theme';
+export { CODEMIRROR_CONFIG, provideCodeMirrorConfig } from './lib/provider';
+export { type CodeMirrorConfig } from './lib/model';
+export { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from './lib/theme-contract';
+export { createCodeMirrorFeature, withExtensions, type CodeMirrorFeature } from './lib/feature/factory';
+export { CodeMirrorEditorService, type CodeMirrorMountOptions } from './lib/editor.service';

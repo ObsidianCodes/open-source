@@ -1,1 +1,1 @@
-export * from './lib/provide-collab-config';
+export * from './lib/with-collab-config';

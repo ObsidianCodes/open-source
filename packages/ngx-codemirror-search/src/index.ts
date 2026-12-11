@@ -1,1 +1,1 @@
-export * from './lib/provide-search-config';
+export * from './lib/with-search-config';

@@ -1,1 +1,1 @@
-export * from './lib/provide-lint-config';
+export * from './lib/with-lint-config';

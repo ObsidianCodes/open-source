@@ -1,1 +1,1 @@
-export * from './lib/provide-language-config';
+export * from './lib/with-language-config';

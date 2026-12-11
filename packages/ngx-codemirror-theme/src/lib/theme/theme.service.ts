@@ -15,7 +15,7 @@ import { CODEMIRROR_THEME_CONFIG } from './theme-config';
  * usually once at app level; provide it again at a lower level for a separate theme there.
  *
  * Thin on purpose: a signal plus setters. Editors follow it by themselves
- * (core's `CODEMIRROR_ACTIVE_THEME`), so it keeps no list of editors.
+ * (core's `CODEMIRROR_THEME`), so it keeps no list of editors.
  */
 @Injectable()
 export class CodeMirrorThemeService {

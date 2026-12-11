@@ -1,1 +1,1 @@
-export * from './lib/provide-autocomplete-config';
+export * from './lib/with-autocomplete-config';

@@ -1,1 +1,1 @@
-export * from './lib/provide-commands-config';
+export * from './lib/with-commands-config';
