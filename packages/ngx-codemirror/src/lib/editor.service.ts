@@ -16,6 +16,7 @@ import {
   StateEffect,
   Transaction,
   type Extension,
+  type Text,
   type TransactionSpec,
 } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
@@ -23,7 +24,7 @@ import { CODEMIRROR_CONFIG } from "./provider";
 import { minimalChange } from "./utils";
 import { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from "./theme-contract";
 
-/** Marks transactions that came from Angular (not the user), so they don't echo back. */
+/** Marks transactions from {@link CodeMirrorEditorService.setDoc}: the change came from outside the editor. */
 const External = Annotation.define<boolean>();
 
 /** Attribute set on `.cm-editor` with the active theme. */
@@ -41,10 +42,10 @@ function themeExtensions(theme: CodeMirrorTheme, { extensions }: CodeMirrorTheme
   ];
 }
 
-/** Dev-mode check: `lastDoc` must match the editor. Breaks if the view's state was replaced (`setState`). */
-function assertLastDoc(lastDoc: string, view: EditorView): void {
-  if (lastDoc !== view.state.doc.toString()) {
-    throw new Error("CodeMirrorEditorService: the editor's text changed without a transaction (setState?).");
+/** Dev-mode check: the `current` a caller passed to `setDoc` must be the editor's text. */
+function assertCurrent(current: string, view: EditorView): void {
+  if (current !== view.state.doc.toString()) {
+    throw new Error("CodeMirrorEditorService.setDoc: `current` is not the editor's text (stale, or the state was replaced).");
   }
 }
 
@@ -52,13 +53,6 @@ function assertLastDoc(lastDoc: string, view: EditorView): void {
 export interface CodeMirrorMountOptions {
   /** Host element the editor DOM is appended to. Usually the component's own element. */
   parent: HTMLElement;
-  /**
-   * Called with the full document text after every user edit.
-   * Not called for changes made through {@link CodeMirrorEditorService.setDoc}.
-   */
-  onDocChange: (doc: string) => void;
-  /** Called when the editor's content element loses focus. Use it to mark a form control as touched. */
-  onBlur: () => void;
 }
 
 /** Returned by {@link CodeMirrorEditorService["extension"]}: controls one per-editor extension. */
@@ -83,6 +77,9 @@ export interface CodeMirrorSelectOptions<T> {
  * Owns one EditorView. Components (in ngx-codemirror-view, ngx-codemirror-diff)
  * provide it per instance, so all CodeMirror complexity lives here.
  *
+ * Never turns the document into a string by itself: {@link doc} is CodeMirror's `Text`.
+ * Who needs a string (a `value` binding, a form) builds it, when it needs it.
+ *
  * This is a service, not a component, so it can be injected and reused.
  *
  * Public only because sibling packages need it. Not meant for app code.
@@ -99,17 +96,19 @@ export class CodeMirrorEditorService {
   private readonly view = signal<EditorView | null>(null);
   /** Latest editor state. Set at mount and on every update; `null` before mount and after destroy. */
   private readonly state = signal<EditorState | null>(null);
+  /**
+   * The document as CodeMirror's `Text`: a tree of lines, immutable, shared between versions.
+   * Reading it is O(1) and builds no string; notifies on doc changes only (not selection or scroll).
+   * `undefined` before mount and after destroy.
+   *
+   * Cheap reads: `length`, `lines`, `line(n)`, `sliceString(from, to)`, `iter()`.
+   * The whole text: `toString()`, O(n): call it when you need it (save), not per keystroke.
+   */
+  readonly doc: Signal<Text | undefined> = this.select((state) => state.doc);
   /** Per-editor extensions from {@link extension}, read at mount. */
   private readonly instanceExtensions = new Map<Compartment, Extension>();
   /** One service owns one editor: `mount()` may run only once. */
   private mounted = false;
-  /**
-   * The editor's text, kept in step by the update listener and {@link setDoc}, so they never
-   * rebuild it with `doc.toString()` just to compare. Same string object `onDocChange` emitted:
-   * the two-way echo (`value` back into `setDoc`) is caught by `===` in O(1).
-   * The initial state is empty.
-   */
-  private lastDoc = "";
 
   private readonly editable = new Compartment();
   private readonly readOnly = new Compartment();
@@ -134,7 +133,8 @@ export class CodeMirrorEditorService {
    *
    * Extensions are assembled in this order: registered features
    * (core config facets and every `with*()`),
-   * then the internal theme/editable/read-only compartments and change/blur listeners.
+   * then the internal theme/editable/read-only compartments and the state listener,
+   * then per-editor extensions from {@link extension}.
    * Features are read once here; later config changes don't reconfigure the view.
    * The active theme is the exception: it is read now (current value) and followed afterwards.
    *
@@ -143,20 +143,14 @@ export class CodeMirrorEditorService {
    *
    * @throws Error if called more than once on the same service instance.
    *
-   * @param options Host element and callbacks. See {@link CodeMirrorMountOptions}.
+   * @param options Host element. See {@link CodeMirrorMountOptions}.
    *
    * @example
    * ```ts
-   * afterNextRender(() =>
-   *   editor.mount({
-   *     parent: host.nativeElement,
-   *     onDocChange: (doc) => value.set(doc),
-   *     onBlur: () => touch.emit(),
-   *   }),
-   * );
+   * afterNextRender(() => editor.mount({ parent: host.nativeElement }));
    * ```
    */
-  mount({ parent, onDocChange, onBlur }: CodeMirrorMountOptions): void {
+  mount({ parent }: CodeMirrorMountOptions): void {
     if (this.mounted) {
       throw new Error(
         "CodeMirrorEditorService.mount() called twice. One service instance owns one editor.",
@@ -170,15 +164,7 @@ export class CodeMirrorEditorService {
         this.theme.of(themeExtensions(untracked(this.themeState.active), this.themeState)),
         this.editable.of([]),
         this.readOnly.of([]),
-        EditorView.updateListener.of((update) => {
-          this.state.set(update.state);
-          if (!update.docChanged) return;
-          // Only setDoc's changes: it already set lastDoc, and the change came from Angular.
-          if (update.transactions.every((tr) => !tr.docChanged || tr.annotation(External))) return;
-          this.lastDoc = update.state.doc.toString();
-          onDocChange(this.lastDoc);
-        }),
-        EditorView.domEventHandlers({ blur: () => onBlur() }),
+        EditorView.updateListener.of((update) => this.state.set(update.state)),
         // Last, like extensions appended after mount: same precedence either way.
         [...this.instanceExtensions].map(([compartment, extension]) => compartment.of(extension)),
       ],
@@ -278,26 +264,36 @@ export class CodeMirrorEditorService {
   }
 
   /**
-   * Sets the document to `doc`, for changes coming from outside the editor.
+   * Sets the document to `doc`, for changes coming from outside the editor (loading a file, a bound value).
    *
-   * - Does not trigger `onDocChange`, so a two-way binding doesn't echo back.
-   * - Is not added to undo history: the user can't undo past an external value.
-   * - Does nothing if `doc` matches the current text. The echo of the last emitted value is caught in O(1).
-   * - Changes only the part that differs, so cursor, decorations and incremental state survive.
+   * - Not added to undo history: the user can't undo past an outside value.
+   * - Marked as outside (internal `External` annotation), not a user edit.
+   * - Does nothing if `doc` matches the current text.
+   * - A string changes only the part that differs, so cursor, decorations and incremental
+   *   state survive. Comparing costs one `toString()` of the current doc, unless `current` is given.
+   * - A `Text` compares structurally (`eq`, fast when it shares parts with the current doc)
+   *   and replaces the whole document when different. No string built.
    *
    * Reactive: reads the internal view signal. Called inside an `effect()`, it is
    * a no-op before {@link mount}, then runs again once the view exists.
    *
-   * @param doc Full new document text.
+   * @param doc Full new document.
+   * @param current The editor's text, if the caller already has it as a string: skips the
+   *   `toString()`. Must be exact (checked in dev mode). Ignored for a `Text` `doc`.
    */
-  setDoc(doc: string): void {
+  setDoc(doc: string | Text, current?: string): void {
     const view = this.view();
-    if (!view || doc === this.lastDoc) return;
-    if (typeof ngDevMode === "undefined" || ngDevMode) {
-      assertLastDoc(this.lastDoc, view);
+    if (!view) return;
+    const state = view.state;
+    let changes: { from: number; to: number; insert: string | Text } | null;
+    if (typeof doc === "string") {
+      if (current !== undefined && (typeof ngDevMode === "undefined" || ngDevMode)) {
+        assertCurrent(current, view);
+      }
+      changes = minimalChange(current ?? state.doc.toString(), doc);
+    } else {
+      changes = doc.eq(state.doc) ? null : { from: 0, to: state.doc.length, insert: doc };
     }
-    const changes = minimalChange(this.lastDoc, doc);
-    this.lastDoc = doc;
     if (!changes) return;
     view.dispatch({
       changes,

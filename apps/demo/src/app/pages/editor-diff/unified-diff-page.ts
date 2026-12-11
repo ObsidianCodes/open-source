@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgxUnifiedDiff } from '@obsidiancodes/ngx-codemirror-diff/unified';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
-import { NgxCodemirror } from '@obsidiancodes/ngx-codemirror-view';
+import { NgxCodemirrorField } from '@obsidiancodes/ngx-codemirror-view/field';
 
 const ORIGINAL = `function total(items) {
   var sum = 0;
@@ -47,7 +47,7 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
 
 @Component({
   selector: 'app-unified-diff-page',
-  imports: [NgxCodemirror, NgxUnifiedDiff, RouterLink, RouterLinkActive],
+  imports: [NgxCodemirrorField, NgxUnifiedDiff, RouterLink, RouterLinkActive],
   template: `
     <h2>Diff editor</h2>
     <nav class="variants">
@@ -56,7 +56,7 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
     </nav>
     <p>{{ description }} Config: <code>route.ts</code>.</p>
 
-    <ngx-codemirror
+    <ngx-codemirror-field
       [(value)]="code"
       [(ngxUnifiedDiff)]="original"
       [ngxUnifiedDiffOptions]="options()"

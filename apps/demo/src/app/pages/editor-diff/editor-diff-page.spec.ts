@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { EditorDiffPage } from './editor-diff-page';
 
 describe('EditorDiffPage', () => {
@@ -8,6 +9,7 @@ describe('EditorDiffPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditorDiffPage],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EditorDiffPage);

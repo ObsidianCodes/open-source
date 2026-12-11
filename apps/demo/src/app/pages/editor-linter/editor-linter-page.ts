@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
-import { NgxCodemirror } from '@obsidiancodes/ngx-codemirror-view';
+import { NgxCodemirrorField } from '@obsidiancodes/ngx-codemirror-view/field';
 import { JsLintDemo } from './js-lint';
 
 const SAMPLE = `// Mock JS lint: var = warning, == = error, console.log = info, TODO = hint
@@ -13,7 +13,7 @@ undefinedThing();
 
 @Component({
   selector: 'app-editor-linter-page',
-  imports: [NgxCodemirror, RouterLink, RouterLinkActive],
+  imports: [NgxCodemirrorField, RouterLink, RouterLinkActive],
   template: `
     <h2>Editor linter</h2>
     <nav class="variants">
@@ -26,7 +26,7 @@ undefinedThing();
     </nav>
     <p>{{ description }} Config: <code>route.ts</code>.</p>
 
-    <ngx-codemirror [(value)]="code" />
+    <ngx-codemirror-field [(value)]="code" />
 
     <div class="controls">
       <button type="button" (click)="code.set(sample)">Reset</button>

@@ -8,13 +8,13 @@ import { UnifiedDiffPage } from './unified-diff-page';
 export default [
   { path: '', pathMatch: 'full', redirectTo: 'unified' },
 
-  // Unified: one editor, `ngxUnifiedDiff` directive on <ngx-codemirror>.
+  // Unified: one editor, `ngxUnifiedDiff` directive on <ngx-codemirror-field>.
   {
     path: 'unified',
     title: 'Diff editor: Unified',
     data: {
       description:
-        'ngxUnifiedDiff on <ngx-codemirror>. Route defaults: withDiffConfig({ collapseUnchanged: { margin: 2, minSize: 4 } }). Checkboxes: per-instance ngxUnifiedDiffOptions.',
+        'ngxUnifiedDiff on <ngx-codemirror-field>. Route defaults: withDiffConfig({ collapseUnchanged: { margin: 2, minSize: 4 } }). Checkboxes: per-instance ngxUnifiedDiffOptions.',
     },
     component: UnifiedDiffPage,
     providers: [
