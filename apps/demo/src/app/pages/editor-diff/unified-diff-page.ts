@@ -60,10 +60,12 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
       [(value)]="code"
       [(ngxUnifiedDiff)]="original"
       [ngxUnifiedDiffOptions]="options()"
+      [ngxUnifiedDiffEnabled]="diffEnabled()"
       #diff="ngxUnifiedDiff"
     />
 
     <div class="controls">
+      <label><input type="checkbox" [checked]="diffEnabled()" (change)="diffEnabled.set(!diffEnabled())" /> <strong>diff</strong> (off: plain editor, same instance)</label>
       <label><input type="checkbox" [checked]="mergeControls()" (change)="mergeControls.set(!mergeControls())" /> accept/reject buttons</label>
       <label><input type="checkbox" [checked]="allowInlineDiffs()" (change)="allowInlineDiffs.set(!allowInlineDiffs())" /> inline diffs</label>
       <label><input type="checkbox" [checked]="highlightChanges()" (change)="highlightChanges.set(!highlightChanges())" /> highlight changes</label>
@@ -138,6 +140,7 @@ export class UnifiedDiffPage {
   protected readonly code = signal(MODIFIED);
   protected readonly original = signal(ORIGINAL);
 
+  protected readonly diffEnabled = signal(true);
   protected readonly mergeControls = signal(true);
   protected readonly allowInlineDiffs = signal(false);
   protected readonly highlightChanges = signal(false);
