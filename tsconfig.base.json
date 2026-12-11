@@ -30,6 +30,7 @@
       "@obsidiancodes/ngx-codemirror-lint/commands": ["./packages/ngx-codemirror-lint/commands/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-collab": ["./packages/ngx-codemirror-collab/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-diff": ["./packages/ngx-codemirror-diff/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror-diff/unified": ["./packages/ngx-codemirror-diff/unified/src/index.ts"],
       "@obsidiancodes/ngx-codemirror-theme": ["./packages/ngx-codemirror-theme/src/index.ts"]
     }
   },

@@ -1,5 +1,23 @@
-import { DestroyRef, Injectable, effect, inject, signal, untracked } from "@angular/core";
-import { Annotation, Compartment, EditorState, Transaction, type Extension } from "@codemirror/state";
+import {
+  DestroyRef,
+  Injectable,
+  assertInInjectionContext,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  type Signal,
+} from "@angular/core";
+import {
+  Annotation,
+  Compartment,
+  EditorState,
+  StateEffect,
+  Transaction,
+  type Extension,
+  type TransactionSpec,
+} from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { CODEMIRROR_CONFIG } from "./provider";
 import { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from "./theme-contract";
@@ -33,6 +51,24 @@ export interface CodeMirrorMountOptions {
   onDocChange: (doc: string) => void;
   /** Called when the editor's content element loses focus. Use it to mark a form control as touched. */
   onBlur: () => void;
+}
+
+/** Returned by {@link CodeMirrorEditorService["extension"]}: controls one per-editor extension. */
+export interface CodeMirrorExtensionHandle {
+  /** Replaces the extension. Before mount: the new one is used at mount. */
+  reconfigure(extension: Extension): void;
+}
+
+/** Options for {@link CodeMirrorEditorService.extension}. */
+export interface CodeMirrorExtensionOptions {
+  /** When it fires, the extension is removed. Default: the caller's, from its injection context. */
+  destroyRef?: DestroyRef;
+}
+
+/** Options for {@link CodeMirrorEditorService.select}. */
+export interface CodeMirrorSelectOptions<T> {
+  /** Equality of two results. Equal: the signal doesn't notify. Default `Object.is`. */
+  equal?: (a: T, b: T) => boolean;
 }
 
 /**
