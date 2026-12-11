@@ -21,6 +21,7 @@ import { CodeMirrorEditorService } from '@obsidiancodes/ngx-codemirror';
  * Usage:
  *   <ngx-codemirror [(value)]="code" />
  *   <ngx-codemirror [formField]="form.code" />   (signal forms)
+ *   <ngx-codemirror class="h-64" />              (host class)
  */
 @Component({
   selector: 'ngx-codemirror',
@@ -37,11 +38,14 @@ import { CodeMirrorEditorService } from '@obsidiancodes/ngx-codemirror';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CodeMirrorEditorService],
+  host: { '[class]': 'hostClass()' },
 })
 export class NgxCodemirror implements FormValueControl<string> {
   readonly value = model('');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Classes for the host element. */
+  readonly hostClass = input('', { alias: 'class' });
   readonly touch = output<void>();
 
   private readonly editor = inject(CodeMirrorEditorService);
