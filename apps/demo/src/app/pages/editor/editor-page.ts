@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from "@angular/core";
 import { CodeMirrorThemeService } from "@obsidiancodes/ngx-codemirror-theme";
-import { NgxCodemirror } from "@obsidiancodes/ngx-codemirror-view";
+import { NgxCodemirrorDirective, NgxCodemirrorEditor } from "@obsidiancodes/ngx-codemirror-view";
 import { NgxCodemirrorField, type CodeMirrorUpdateOn } from "@obsidiancodes/ngx-codemirror-view/field";
 
 const SAMPLE = `// Lint demo: debugger = error, var = warning, TODO = info
@@ -14,7 +14,7 @@ function greet(name) {
 
 @Component({
   selector: "app-editor-page",
-  imports: [NgxCodemirror, NgxCodemirrorField],
+  imports: [NgxCodemirrorEditor, NgxCodemirrorField],
   template: `
     <h2>Editor</h2>
     <p>Config comes from <code>app.config.ts</code> (theme + lint).</p>
@@ -48,13 +48,13 @@ function greet(name) {
     <h4>Value (out): {{ emits() }} emits</h4>
     <pre>{{ code() }}</pre>
 
-    <h3><code>&lt;ngx-codemirror&gt;</code>: no value, no string per keystroke</h3>
+    <h3><code>&lt;ngx-codemirror-editor&gt;</code>: no value, no string per keystroke</h3>
     <p>
       Content in once (<code>[content]</code>). Live stats read <code>doc()</code> (a <code>Text</code>): no string.
       The text is built only on "Read text".
     </p>
 
-    <ngx-codemirror #plain="ngxCodemirror" [content]="sample" [readonly]="readonly()" [disabled]="disabled()" />
+    <ngx-codemirror-editor #plain="ngxCodemirror" [content]="sample" [readonly]="readonly()" [disabled]="disabled()" />
 
     <div class="controls">
       <span>{{ plain.doc()?.lines ?? 0 }} lines · {{ plain.doc()?.length ?? 0 }} chars</span>
@@ -96,7 +96,7 @@ export class EditorPage {
 
   protected readonly read = signal("");
 
-  protected readText(editor: NgxCodemirror): void {
+  protected readText(editor: NgxCodemirrorDirective): void {
     this.read.set(editor.getText());
   }
 }
