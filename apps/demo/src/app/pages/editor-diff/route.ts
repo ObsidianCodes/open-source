@@ -40,13 +40,13 @@ export default [
   },
 
   // Split: placeholder until <ngx-codemirror-diff> (MergeView) exists.
-  // Split: <ngx-codemirror-split-diff>, a MergeView. Same withDiffConfig: shared + split-only flags, keys in both editors.
+  // Split: <ngx-codemirror-split-diff-editor>, a MergeView. Same withDiffConfig: shared + split-only flags, keys in both editors.
   {
     path: "split",
     title: "Diff editor: Split",
     data: {
       description:
-        "<ngx-codemirror-split-diff>: two editors (MergeView), each with its own editor service. Route: withDiffConfig (collapse, revertControls a-to-b, keys Alt-↓/↑). Controls: per-instance options, applied with MergeView.reconfigure() (editors stay).",
+        "<ngx-codemirror-split-diff-editor>: two editors (MergeView), each with its own editor service. Route: withDiffConfig (collapse, revertControls a-to-b, keys Alt-↓/↑). Controls: per-instance options, applied with MergeView.reconfigure() (editors stay).",
     },
     component: SplitDiffPage,
     providers: [

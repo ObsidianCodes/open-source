@@ -64,15 +64,15 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
       [ngxUnifiedDiffOptions]="options()"
       [ngxUnifiedDiffEnabled]="diffEnabled()"
       #diff="ngxUnifiedDiff"
-      #editor="ngxCodemirrorField"
+      #editor="ngxCodemirror"
     />
 
     <div class="controls">
-      <span>CodeMirror commands via <code>runWithView()</code>:</span>
-      <button type="button" (click)="editor.runWithView(previous)">↑ Previous change</button>
-      <button type="button" (click)="editor.runWithView(next)">↓ Next change</button>
-      <button type="button" (click)="editor.runWithView(accept)">Accept at cursor</button>
-      <button type="button" (click)="editor.runWithView(reject)">Reject at cursor</button>
+      <span>CodeMirror commands via <code>run()</code>:</span>
+      <button type="button" (click)="editor.run(previous)">↑ Previous change</button>
+      <button type="button" (click)="editor.run(next)">↓ Next change</button>
+      <button type="button" (click)="editor.run(accept)">Accept at cursor</button>
+      <button type="button" (click)="editor.run(reject)">Reject at cursor</button>
     </div>
 
     <div class="controls">
@@ -148,7 +148,7 @@ export class UnifiedDiffPage {
   protected readonly description: string = inject(ActivatedRoute).snapshot.data['description'] ?? '';
   protected readonly otherOriginal = OTHER_ORIGINAL;
 
-  // @codemirror/merge commands as they are, run through runWithView(). Focus first: commands act at the cursor.
+  // @codemirror/merge commands as they are, run through run(). Focus first: commands act at the cursor.
   protected readonly previous = (view: EditorView) => (view.focus(), goToPreviousChunk(view));
   protected readonly next = (view: EditorView) => (view.focus(), goToNextChunk(view));
   protected readonly accept = (view: EditorView) => acceptChunk(view);

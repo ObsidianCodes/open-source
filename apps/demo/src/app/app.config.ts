@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes),
-    // App-level CodeMirror config: every <ngx-codemirror> below inherits it.
+    // App-level CodeMirror config: every <ngx-codemirror-editor> below inherits it.
     provideCodeMirrorConfig(
       {},
       withExtensions([demoLayout]),
