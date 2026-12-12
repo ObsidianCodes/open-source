@@ -36,7 +36,6 @@ export default [
     ],
   },
 
-  // Split: placeholder until <ngx-codemirror-diff> (MergeView) exists.
   // Split: <ngx-codemirror-split-diff-editor>, a MergeView. Same withDiffConfig: shared + split-only flags, keys in both editors.
   {
     path: "split",

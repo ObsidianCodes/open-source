@@ -3,7 +3,24 @@
  * `collapseUnchanged`). Exported (`ɵ`) for this package's entry points (`/unified`, `/split`). Not public API.
  */
 export function ɵsameOptions(a: object, b: object): boolean {
-  return shallowEqual(a, b, (x, y) => Object.is(x, y) || (isPlainObject(x) && isPlainObject(y) && shallowEqual(x, y)));
+  return shallowEqual(a, b, sameValue);
+}
+
+/**
+ * Internal: the options of `next` that differ from `previous`, compared as {@link ɵsameOptions} does.
+ * One that is gone is there as `undefined`. Exported (`ɵ`) for `/split`. Not public API.
+ */
+export function ɵchangedOptions<T extends object>(previous: T, next: T): Partial<T> {
+  const changed: Partial<T> = {};
+  for (const key of Object.keys({ ...previous, ...next }) as (keyof T)[]) {
+    if (!sameValue(previous[key], next[key])) changed[key] = next[key];
+  }
+  return changed;
+}
+
+/** `Object.is`, or plain objects with the same entries. */
+function sameValue(x: unknown, y: unknown): boolean {
+  return Object.is(x, y) || (isPlainObject(x) && isPlainObject(y) && shallowEqual(x, y));
 }
 
 /** Same own keys, values equal by `eq`. */

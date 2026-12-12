@@ -23,7 +23,7 @@ import { MergeView, getChunks, type MergeConfig } from '@codemirror/merge';
 import { Compartment, EditorState, Prec, type Extension, type Text } from '@codemirror/state';
 import { keymap, type Command } from '@codemirror/view';
 import { ɵCodeMirrorEditorBinding, ɵinjectCodeMirrorSetup, type CodeMirrorEditor } from '@obsidiancodes/ngx-codemirror';
-import { ɵCODEMIRROR_DIFF_CONFIG, ɵsameOptions, type ɵCodeMirrorDiffDefaults } from '@obsidiancodes/ngx-codemirror-diff';
+import { ɵCODEMIRROR_DIFF_CONFIG, ɵchangedOptions, ɵsameOptions, type ɵCodeMirrorDiffDefaults } from '@obsidiancodes/ngx-codemirror-diff';
 import { CODEMIRROR_SPLIT_DIFF, type CodeMirrorSplitDiff } from './split-diff-container';
 import { NgxSplitDiffRevert, type CodeMirrorRevertContext } from './split-diff-revert.directive';
 
@@ -158,12 +158,11 @@ export class NgxSplitDiffEditor implements CodeMirrorSplitDiff {
   private readonly merged = computed(
     (): MergeConfig => {
       const options = this.options();
-      // Always the key, `undefined` included: reconfigure() only resets the arrow when the key is there.
       return { ...this.defaults, ...options, renderRevertControl: this.renderRevert() ?? options.renderRevertControl };
     },
     { equal: ɵsameOptions },
   );
-  /** The options the MergeView was built with: the reconfigure effect skips them. */
+  /** The options the MergeView has now: the reconfigure effect sends only what differs. */
   private built: MergeConfig | undefined;
 
   /** Changed chunks: `fromA`/`toA` in the original, `fromB`/`toB` in the value. Empty before mount. */
@@ -257,13 +256,20 @@ export class NgxSplitDiffEditor implements CodeMirrorSplitDiff {
     this.mergeView()?.b.dispatch({ effects: this.readOnly.reconfigure(EditorState.readOnly.of(readOnly)) });
   });
 
-  /** Options changed after mount: `MergeView.reconfigure()`. The editors, their docs and cursors stay. */
+  /**
+   * Options changed after mount: `MergeView.reconfigure()`. The editors, their docs and cursors stay.
+   * Only the changed ones: `collapseUnchanged` sent again collapses the lines the user expanded.
+   * Removed ones as `undefined` (CodeMirror's default): a missing key keeps its old value.
+   */
   protected readonly reconfigure = effect(() => {
     const options = this.merged();
     const view = this.mergeView();
-    if (!view || options === this.built) return;
+    if (!view || !this.built || options === this.built) return;
+    const changed = ɵchangedOptions(this.built, options);
     this.built = options;
-    view.reconfigure(options);
+    // Only the MergeView constructor falls back to this default: `undefined` here would mean no limit.
+    if ('diffConfig' in changed) changed.diffConfig ??= { scanLimit: 500 };
+    view.reconfigure(changed);
   });
 }
 

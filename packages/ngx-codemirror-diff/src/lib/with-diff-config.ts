@@ -153,7 +153,7 @@ export const ɵCODEMIRROR_DIFF_CONFIG = new InjectionToken<ɵCodeMirrorDiffDefau
  *   {},
  *   withDiffConfig(
  *     { gutter: false, allowInlineDiffs: true, collapseUnchanged: { margin: 2 } },
- * *     useCustomDiffKeyMap([{ key: 'Alt-ArrowDown', run: goToNextChunk }]),
+ *     useCustomDiffKeyMap([{ key: 'Alt-ArrowDown', run: goToNextChunk }]),
  *   ),
  * )
  * ```

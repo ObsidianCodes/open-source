@@ -1,2 +1,2 @@
 export * from './lib/with-diff-config';
-export { ɵsameOptions } from './lib/utils';
+export { ɵchangedOptions, ɵsameOptions } from './lib/utils';
