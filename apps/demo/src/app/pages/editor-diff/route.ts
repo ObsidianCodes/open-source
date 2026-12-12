@@ -16,7 +16,7 @@ export default [
     title: "Diff editor: Unified",
     data: {
       description:
-        "ngxUnifiedDiff on <ngx-codemirror-editor> (one-way original, no string per keystroke). Route: withDiffConfig (collapse, keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Accept/reject look: ngxUnifiedDiffAccept / ngxUnifiedDiffReject templates (plain buttons). Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via run().",
+        "ngxUnifiedDiff on <ngx-codemirror-editor> (one-way original, no string per keystroke). Route: withDiffConfig (collapse, keys Alt-↓/↑ next/previous, Mod-Alt-y/n accept/reject). Accept/reject: <button *ngxUnifiedDiffAccept> / *ngxUnifiedDiffReject. Checkboxes: per-instance ngxUnifiedDiffOptions. Buttons below: @codemirror/merge commands via run().",
     },
     component: UnifiedDiffPage,
     providers: [

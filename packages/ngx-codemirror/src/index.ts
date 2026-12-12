@@ -10,3 +10,4 @@ export {
   type CodeMirrorSelectOptions,
 } from './lib/editor';
 export { ɵinjectCodeMirrorSetup, ɵsetDoc } from './lib/editor-setup';
+export { ɵCodeMirrorEditorBinding } from './lib/editor-binding';
