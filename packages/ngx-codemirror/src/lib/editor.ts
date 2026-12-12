@@ -23,7 +23,7 @@ export interface CodeMirrorSelectOptions<T> {
 /**
  * One CodeMirror editor, as Angular code sees it. Implemented by the `ngxCodemirror` directive
  * (host directive of `<ngx-codemirror-editor>`, `<ngx-codemirror-field>`), which provides itself as {@link CODEMIRROR_EDITOR}.
- * Directives on the element inject that token to add behaviour (a diff, a collab session...).
+ * Directives on the element inject that token to add behavior (a diff, a collab session...).
  *
  * Everything reactive reads the view signal: called in an effect, it reruns once the view exists.
  */
