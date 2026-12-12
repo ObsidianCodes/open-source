@@ -3,24 +3,20 @@ import {
   Directive,
   ElementRef,
   afterNextRender,
-  assertInInjectionContext,
   booleanAttribute,
-  computed,
   effect,
   forwardRef,
   inject,
   input,
-  linkedSignal,
-  signal,
   untracked,
   type Signal,
 } from '@angular/core';
-import { Compartment, EditorState, StateEffect, type Extension, type Text, type TransactionSpec } from '@codemirror/state';
+import { Compartment, EditorState, type Extension, type Text, type TransactionSpec } from '@codemirror/state';
 import { EditorView, type Command } from '@codemirror/view';
 import {
   CODEMIRROR_EDITOR,
+  ɵCodeMirrorEditorBinding,
   ɵinjectCodeMirrorSetup,
-  ɵsetDoc,
   type CodeMirrorEditor,
   type CodeMirrorExtensionHandle,
   type CodeMirrorExtensionOptions,
@@ -57,7 +53,8 @@ export class NgxCodemirrorDirective implements CodeMirrorEditor {
   readonly hostClass = input('', { alias: 'class' });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly currentView = signal<EditorView | null>(null);
+  /** The editor contract over the view this directive creates. */
+  private readonly editor = new ɵCodeMirrorEditorBinding();
 
   /**
    * The CodeMirror view in the host. `null` before it renders and after destroy.
@@ -66,16 +63,13 @@ export class NgxCodemirrorDirective implements CodeMirrorEditor {
    * Unsafe if misused: the directive owns its lifecycle. Don't `destroy()` it or `setState()` it,
    * and don't keep it past the host. Changes go through `view.dispatch()`.
    */
-  readonly view: Signal<EditorView | null> = this.currentView.asReadonly();
-
-  /** Latest editor state: the view's when it changes, then every update's. `null` without a view. */
-  private readonly state = linkedSignal(() => this.view()?.state ?? null);
+  readonly view: Signal<EditorView | null> = this.editor.view;
 
   /**
    * The document as CodeMirror's `Text`, O(1) per read. `undefined` before render.
    * Cheap: `length`, `lines`, `line(n)`, `sliceString()`. The whole text: `toString()`, when you need it.
    */
-  readonly doc: Signal<Text | undefined> = this.select((state) => state.doc);
+  readonly doc: Signal<Text | undefined> = this.editor.doc;
 
   /** Config, features and live theme for this view. */
   private readonly setup = ɵinjectCodeMirrorSetup(() => {
@@ -84,70 +78,33 @@ export class NgxCodemirrorDirective implements CodeMirrorEditor {
   });
   private readonly editable = new Compartment();
   private readonly readOnly = new Compartment();
-  /** Per-editor extensions from {@link extension} added before the view exists: part of its first state. */
-  private readonly instanceExtensions = new Map<Compartment, Extension>();
 
   /** See {@link CodeMirrorEditor.select}. */
-  select<T>(fn: (state: EditorState) => T, { equal = Object.is }: CodeMirrorSelectOptions<T> = {}): Signal<T | undefined> {
-    return computed(
-      () => {
-        const state = this.state();
-        return state ? fn(state) : undefined;
-      },
-      { equal: (a, b) => (a === undefined || b === undefined ? a === b : equal(a, b)) },
-    );
+  select<T>(fn: (state: EditorState) => T, options?: CodeMirrorSelectOptions<T>): Signal<T | undefined> {
+    return this.editor.select(fn, options);
   }
 
   /** See {@link CodeMirrorEditor.dispatch}. */
   dispatch(spec: TransactionSpec | ((state: EditorState) => TransactionSpec)): void {
-    const view = this.view();
-    if (!view) return;
-    view.dispatch(typeof spec === 'function' ? spec(view.state) : spec);
+    this.editor.dispatch(spec);
   }
 
   /** See {@link CodeMirrorEditor.extension}. Called by directives on this element, in their injection context. */
-  extension(extension: Extension, options: CodeMirrorExtensionOptions = {}): CodeMirrorExtensionHandle {
-    if (!options.destroyRef) {
-      assertInInjectionContext(this.extension);
-    }
-    const destroyRef = options.destroyRef ?? inject(DestroyRef);
-    const compartment = new Compartment();
-    const view = untracked(this.view);
-    if (view) {
-      view.dispatch({ effects: StateEffect.appendConfig.of(compartment.of(extension)) });
-    } else {
-      this.instanceExtensions.set(compartment, extension);
-    }
-
-    const reconfigure = (next: Extension): void => {
-      const current = untracked(this.view);
-      if (current) {
-        current.dispatch({ effects: compartment.reconfigure(next) });
-      } else if (this.instanceExtensions.has(compartment)) {
-        this.instanceExtensions.set(compartment, next);
-      }
-    };
-    destroyRef.onDestroy(() => {
-      this.instanceExtensions.delete(compartment);
-      reconfigure([]);
-    });
-    return { reconfigure };
+  extension(extension: Extension, options?: CodeMirrorExtensionOptions): CodeMirrorExtensionHandle {
+    return this.editor.extension(extension, options);
   }
 
-  /** See {@link CodeMirrorEditor.setDoc}. Reactive: in an effect, a no-op without a view, then reruns once there is one. */
+  /** See {@link CodeMirrorEditor.setDoc}. */
   setDoc(doc: string | Text, current?: string): void {
-    const view = this.view();
-    if (view) ɵsetDoc(view, doc, current);
+    this.editor.setDoc(doc, current);
   }
 
   /**
    * Runs a CodeMirror command: `editor.run(undo)`, `editor.run(acceptChunk)`. Commands come from
    * `@codemirror/*` as they are. The command's result; `false` before the view exists.
-   * Runs untracked: signals the command reads don't subscribe the caller.
    */
   run(command: Command): boolean {
-    const view = this.view();
-    return view ? untracked(() => command(view)) : false;
+    return this.editor.run(command);
   }
 
   /** The whole text as a string: one `toString()`, O(n). Call it when you need it (save), not per keystroke. */
@@ -157,26 +114,19 @@ export class NgxCodemirrorDirective implements CodeMirrorEditor {
 
   /**
    * Creates the view, after the host renders. Extensions, in order: features and theme, the
-   * editable / read-only compartments and the state listener, then per-editor extensions
-   * ({@link extension}; ones added later are appended, same precedence).
+   * editable / read-only compartments, then per-editor extensions ({@link extension}; ones added
+   * later are appended, same precedence).
    */
   protected readonly mountView = afterNextRender(() => {
     const state = EditorState.create({
-      extensions: [
-        this.setup(),
-        this.editable.of([]),
-        this.readOnly.of([]),
-        EditorView.updateListener.of((update) => this.state.set(update.state)),
-        [...this.instanceExtensions].map(([compartment, extension]) => compartment.of(extension)),
-      ],
+      extensions: [this.setup(), this.editable.of([]), this.readOnly.of([]), this.editor.extensions()],
     });
-    this.instanceExtensions.clear();
-    this.currentView.set(new EditorView({ state, parent: this.host }));
+    this.editor.attach(new EditorView({ state, parent: this.host }));
   });
 
   protected readonly destroyView = inject(DestroyRef).onDestroy(() => {
-    untracked(this.currentView)?.destroy();
-    this.currentView.set(null);
+    untracked(this.view)?.destroy();
+    this.editor.detach();
   });
 
   // Each also tracks the view, so it reruns once there is one.

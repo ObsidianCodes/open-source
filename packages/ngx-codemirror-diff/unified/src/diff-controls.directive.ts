@@ -1,105 +1,141 @@
-import { DestroyRef, Directive, ViewContainerRef, inject, inputBinding, type ComponentRef } from '@angular/core';
+import {
+  DestroyRef,
+  Directive,
+  ViewContainerRef,
+  computed,
+  contentChild,
+  inject,
+  untracked,
+  type EmbeddedViewRef,
+  type Signal,
+  type TemplateRef,
+} from '@angular/core';
 import type { Extension } from '@codemirror/state';
 import { EditorView, ViewPlugin } from '@codemirror/view';
-import { ɵCODEMIRROR_DIFF_CONFIG, type CodeMirrorMergeControl } from '@obsidiancodes/ngx-codemirror-diff';
+import type { CodeMirrorMergeControlType, ɵMergeControlsRenderer as MergeControlsRenderer } from '@obsidiancodes/ngx-codemirror-diff';
+import { NgxUnifiedDiffAccept } from './diff-accept.directive';
+import { NgxUnifiedDiffReject } from './diff-reject.directive';
 
-/** CodeMirror's `mergeControls` function shape. */
-type MergeControlsRenderer = (type: 'accept' | 'reject', action: (event: MouseEvent) => void) => HTMLElement;
+/** CodeMirror's accept / reject handler for one chunk. */
+type MergeControlAction = Parameters<MergeControlsRenderer>[1];
 
-/** What one control needs to be created again. Keyed by its placeholder, weakly. */
-interface ControlParams {
-  readonly type: 'accept' | 'reject';
-  readonly action: (event: MouseEvent) => void;
-}
+type ControlTemplates = Readonly<Record<CodeMirrorMergeControlType, TemplateRef<void>>>;
 
-/** One control. The placeholder is held weakly: when CodeMirror drops it, the slot goes. */
+/**
+ * One control. `node`: what the chunk's DOM holds now, the template's button (on the page) or a
+ * comment standing in for it (off the page). Weak: when CodeMirror drops the chunk, the slot goes.
+ */
 interface Slot {
-  readonly placeholder: WeakRef<HTMLElement>;
-  ref: ComponentRef<CodeMirrorMergeControl> | null;
+  node: WeakRef<ChildNode>;
+  /** The template the renderer was built from (this control's type): a rebuild brings a new renderer. */
+  readonly template: TemplateRef<void>;
+  /** CodeMirror's accept / reject for this chunk. */
+  readonly action: MergeControlAction;
+  view: EmbeddedViewRef<void> | null;
 }
 
 /**
- * Host directive of `NgxUnifiedDiff`: renders the `useDiffMergeControls()` component as
- * CodeMirror's merge controls. Without one: no renderer, no extension (CodeMirror's own buttons).
+ * Host directive of `NgxUnifiedDiff`: renders the `*ngxUnifiedDiffAccept` / `*ngxUnifiedDiffReject`
+ * buttons (inside the editor element) as CodeMirror's merge controls. Without them: no renderer
+ * (CodeMirror's own buttons).
  *
- * Created in this element's `ViewContainerRef`: part of the editor's view hierarchy, so it is
- * change-detected with it, and destroyed with it. Injector: the editor element's (it can inject
- * `NgxUnifiedDiff`, or what's provided around the editor). The container inserts it next to
- * the editor; its host element is then moved into CodeMirror (as Angular CDK portals do).
+ * The button itself goes into the chunk (no wrapper), with CodeMirror's action on `mousedown`, as
+ * CodeMirror does for its own buttons. Views are created in this element's `ViewContainerRef`:
+ * change-detected with the editor, destroyed with it at the latest (nodes moved, as CDK portals do).
  *
- * CodeMirror wants an element right away and caches it: a chunk scrolled out of view loses
- * its DOM, and gets the same element back when it returns. So the renderer returns a placeholder,
- * and the component lives while the placeholder is on the page:
- * - on the page, no component: created (inputs `type`, `action`);
- * - off the page, with a component: destroyed. Back on the page later: created again.
- * Checked after each editor update (scroll included) and once at start.
+ * CodeMirror caches each chunk's DOM: a chunk scrolled out of view leaves the page, and the same DOM
+ * comes back with it. So a view lives while its chunk is on the page:
+ * - on the page: the button (created from the template in place of the comment);
+ * - off the page: the view is destroyed, an empty comment holds its place in the cached DOM.
+ * The renderer starts each control as that comment. Checked after each editor update (scroll
+ * included) and once at start.
  */
 @Directive()
 export class DiffControls {
-  private readonly component = inject(ɵCODEMIRROR_DIFF_CONFIG).mergeControlsComponent;
+  private readonly accept = contentChild(NgxUnifiedDiffAccept);
+  private readonly reject = contentChild(NgxUnifiedDiffReject);
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly slots = new Set<Slot>();
-  private readonly params = new WeakMap<HTMLElement, ControlParams>();
 
-  /** For `unifiedMergeView({ mergeControls })`. Stable. `undefined` without `useDiffMergeControls()`. */
-  readonly renderer: MergeControlsRenderer | undefined = this.component
-    ? (type, action) => {
-        const placeholder = document.createElement('span');
-        placeholder.className = 'ngx-cm-merge-control';
-        placeholder.style.display = 'contents';
-        this.params.set(placeholder, { type, action });
-        this.slots.add({ placeholder: new WeakRef(placeholder), ref: null });
-        return placeholder;
-      }
-    : undefined;
+  /**
+   * For `unifiedMergeView({ mergeControls })`. Stable while the templates are the same. `undefined`
+   * without them. Both or neither: CodeMirror's renderer draws both controls.
+   */
+  readonly renderer: Signal<MergeControlsRenderer | undefined> = computed(() => {
+    const accept = this.accept()?.template;
+    const reject = this.reject()?.template;
+    if (!accept && !reject) return undefined;
+    if (!accept || !reject) {
+      throw new Error('ngxUnifiedDiff: give both `*ngxUnifiedDiffAccept` and `*ngxUnifiedDiffReject` buttons, or neither.');
+    }
+    return this.createRenderer({ accept, reject });
+  });
 
-  /** Keeps components in step with the DOM. Goes next to `unifiedMergeView()`. */
-  readonly extension: Extension = this.component
-    ? [
-        // After each update: CodeMirror has synced its DOM (doc change, new chunk, scroll).
-        EditorView.updateListener.of(() => this.sync()),
-        // At start (and after a reconfigure): no update yet, the first controls are already drawn.
-        ViewPlugin.define(() => {
-          queueMicrotask(() => this.sync());
-          return {};
-        }),
-      ]
-    : [];
+  /** Keeps views in step with the DOM. Goes with every build; no slots, nothing to do. */
+  readonly extension: Extension = [
+    // After each update: CodeMirror has synced its DOM (doc change, new chunk, scroll).
+    EditorView.updateListener.of(() => this.sync()),
+    // At start (and after a reconfigure): no update yet, the first controls are already drawn.
+    ViewPlugin.define(() => {
+      queueMicrotask(() => this.sync());
+      return {};
+    }),
+  ];
 
-  protected readonly destroyComponents = inject(DestroyRef).onDestroy(() => this.destroyAll());
+  protected readonly destroyViews = inject(DestroyRef).onDestroy(() => this.destroyAll());
 
-  /** Destroys every component: a rebuild draws every chunk again. */
+  /** Destroys every view: a rebuild draws every chunk again. */
   destroyAll(): void {
-    for (const slot of this.slots) slot.ref?.destroy();
+    for (const slot of this.slots) slot.view?.destroy();
     this.slots.clear();
   }
 
+  private createRenderer(templates: ControlTemplates): MergeControlsRenderer {
+    return (type, action) => {
+      const placeholder = document.createComment('');
+      this.slots.add({ node: new WeakRef(placeholder), template: templates[type], action, view: null });
+      // CodeMirror's signature wants an element; a comment is a valid child where it goes.
+      return placeholder as unknown as HTMLElement;
+    };
+  }
+
+  /** Untracked: CodeMirror may run it inside an effect's dispatch (a rebuild); views read signals. */
   private sync(): void {
+    untracked(() => this.syncSlots());
+  }
+
+  private syncSlots(): void {
     for (const slot of this.slots) {
-      const placeholder = slot.placeholder.deref();
-      if (!placeholder) {
-        // Collected: CodeMirror dropped the chunk. Its component was destroyed when it left the page.
+      const node = slot.node.deref();
+      if (!node) {
+        // Collected: CodeMirror dropped the chunk. Its view was destroyed when it left the page.
         this.slots.delete(slot);
-      } else if (placeholder.isConnected && !slot.ref) {
-        slot.ref = this.create(placeholder);
-      } else if (!placeholder.isConnected && slot.ref) {
-        slot.ref.destroy();
-        slot.ref = null;
+      } else if (node.isConnected && !slot.view) {
+        const view = this.viewContainer.createEmbeddedView(slot.template);
+        const button = controlButton(view);
+        button.addEventListener('mousedown', slot.action);
+        node.replaceWith(button);
+        // Rendered now, not on the next change detection: CodeMirror has already drawn the chunk.
+        view.detectChanges();
+        slot.node = new WeakRef(button);
+        slot.view = view;
+      } else if (!node.isConnected && slot.view) {
+        const placeholder = document.createComment('');
+        node.replaceWith(placeholder);
+        slot.view.destroy();
+        slot.node = new WeakRef(placeholder);
+        slot.view = null;
       }
     }
   }
+}
 
-  private create(placeholder: HTMLElement): ComponentRef<CodeMirrorMergeControl> {
-    const { type, action } = this.params.get(placeholder)!;
-    // `injector`: the editor element's own. The default is the container's parent injector (the element
-    // around the editor), where the diff directive and the editor's providers are not visible.
-    const ref = this.viewContainer.createComponent(this.component!, {
-      injector: this.viewContainer.injector,
-      bindings: [inputBinding('type', () => type), inputBinding('action', () => action)],
-    });
-    placeholder.appendChild(ref.location.nativeElement);
-    // Rendered now, not on the next change detection: CodeMirror has already drawn the chunk.
-    ref.changeDetectorRef.detectChanges();
-    return ref;
+/** The template's one root node, a `<button>`: what CodeMirror puts in the chunk. */
+function controlButton(view: EmbeddedViewRef<void>): HTMLButtonElement {
+  const [root, ...rest] = view.rootNodes;
+  if (rest.length > 0 || !(root instanceof HTMLButtonElement)) {
+    view.destroy();
+    throw new Error('ngxUnifiedDiff: `*ngxUnifiedDiffAccept` / `*ngxUnifiedDiffReject` go on a `<button>` (one root element).');
   }
+  return root;
 }

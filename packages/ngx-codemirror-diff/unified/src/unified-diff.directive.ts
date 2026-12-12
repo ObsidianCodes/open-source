@@ -1,42 +1,41 @@
-import { Directive, booleanAttribute, computed, effect, inject, input } from "@angular/core";
+import { Directive, booleanAttribute, computed, effect, inject, input, untracked, type Signal } from "@angular/core";
 import { getChunks, unifiedMergeView } from "@codemirror/merge";
-import { CodeMirrorEditorService } from "@obsidiancodes/ngx-codemirror";
+import type { Text } from "@codemirror/state";
+import { CODEMIRROR_EDITOR } from "@obsidiancodes/ngx-codemirror";
 import { DiffControls } from "./diff-controls.directive";
 import { DiffOptions } from "./diff-options.directive";
 import { DiffOriginal } from "./diff-original.directive";
 
 /**
- * Unified diff on `<ngx-codemirror>` or `<ngx-codemirror-field>`: the editor shows its doc against `original`,
- * with deleted chunks as read-only widgets above the new text.
+ * Unified diff on `<ngx-codemirror-editor>`: the editor shows its doc against `original`,
+ * with deleted chunks as read-only widgets above the new text. Not on `<ngx-codemirror-field>`:
+ * diffs are editors, not form fields. No string built by itself.
  *
- * - The editor's doc is the new side: rejecting a chunk changes it (and `value`, on the field).
- * - `[(ngxUnifiedDiff)]`: the original, two-way. Accepting a chunk changes it.
+ * - The editor's doc is the new side: rejecting a chunk changes it. Read it with the editor's `doc()`.
+ * - `[ngxUnifiedDiff]`: the original, one-way (`string | Text`). Accepting a chunk changes the
+ *   editor's copy: read {@link original}, or {@link getOriginal} on save. Load one again: {@link setOriginal}.
  * - `ngxUnifiedDiffOptions`: this editor's options, over `withDiffConfig()`'s.
  * - `ngxUnifiedDiffEnabled`: the diff off and on in the same editor: doc, cursor, undo and scroll stay.
  *
  * Composed (directive composition API): each concern is a host directive, this one builds the diff.
- * - `DiffOriginal`: the two-way original.
+ * - `DiffOriginal`: the original, in and out.
  * - `DiffOptions`: config + per-editor options, compared by value; diff keys.
- * - `DiffControls`: the `useDiffMergeControls()` component, rendered by Angular.
+ * - `DiffControls`: the `ngxUnifiedDiffAccept` / `ngxUnifiedDiffReject` templates, rendered as the controls.
  *
  * @example
  * ```html
- * <ngx-codemirror-field [(value)]="code" [(ngxUnifiedDiff)]="original" #diff="ngxUnifiedDiff" />
+ * <ngx-codemirror-editor [content]="code" [ngxUnifiedDiff]="original" #diff="ngxUnifiedDiff" />
  * <span>{{ diff.chunks().length }} changes</span>
+ * save() { api.save(this.diff().getOriginal()); }
  * ```
  */
 @Directive({
-  // Both editors provide the service this uses; `value`-bound or not.
-  selector: "ngx-codemirror[ngxUnifiedDiff], ngx-codemirror-field[ngxUnifiedDiff]",
+  selector: "ngx-codemirror-editor[ngxUnifiedDiff]",
   exportAs: "ngxUnifiedDiff",
   hostDirectives: [
     DiffControls,
     { directive: DiffOptions, inputs: ["options: ngxUnifiedDiffOptions"] },
-    {
-      directive: DiffOriginal,
-      inputs: ["original: ngxUnifiedDiff"],
-      outputs: ["originalChange: ngxUnifiedDiffChange"],
-    },
+    { directive: DiffOriginal, inputs: ["original: ngxUnifiedDiff"] },
   ],
 })
 export class NgxUnifiedDiff {
@@ -46,11 +45,30 @@ export class NgxUnifiedDiff {
    */
   readonly enabled = input(true, { alias: "ngxUnifiedDiffEnabled", transform: booleanAttribute });
 
-  // Same element injector as the component: this is the editor's own service.
-  private readonly editor = inject(CodeMirrorEditorService);
+  // The editor on this element: `ngxCodemirror`, host directive of the editor components.
+  private readonly editor = inject(CODEMIRROR_EDITOR);
   private readonly controls = inject(DiffControls);
   private readonly options = inject(DiffOptions);
-  private readonly original = inject(DiffOriginal);
+  private readonly diffOriginal = inject(DiffOriginal);
+
+  /**
+   * The original now: the input's, then the editor's after each accept (a `Text`: no string built).
+   * Kept while the diff is off.
+   */
+  readonly original: Signal<string | Text> = this.diffOriginal.latest;
+
+  /**
+   * Loads an original from outside: a reset, a reload. Unlike the input, it applies even when it
+   * equals the last input (the editor's copy may hold accepts). Chunks are recomputed.
+   */
+  setOriginal(doc: string | Text): void {
+    this.diffOriginal.replace(doc);
+  }
+
+  /** The original as a string: one `toString()` when a `Text`, O(n). Call it when you need it (save). */
+  getOriginal(): string {
+    return untracked(this.original).toString();
+  }
 
   private readonly editorChunks = this.editor.select((state) => getChunks(state)?.chunks);
 
@@ -73,6 +91,6 @@ export class NgxUnifiedDiff {
       return;
     }
     const options = this.options.merged();
-    this.extension.reconfigure([unifiedMergeView({ ...options, original: this.original.current() }), this.options.companions]);
+    this.extension.reconfigure([unifiedMergeView({ ...options, original: untracked(this.original) }), this.options.companions]);
   });
 }

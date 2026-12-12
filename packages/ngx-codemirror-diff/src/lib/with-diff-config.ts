@@ -1,4 +1,4 @@
-import { InjectionToken, type InputSignal, type OutputEmitterRef, type Type } from '@angular/core';
+import { InjectionToken } from '@angular/core';
 import type { MergeConfig, unifiedMergeView } from '@codemirror/merge';
 import type { KeyBinding } from '@codemirror/view';
 import { createCodeMirrorFeature, type CodeMirrorFeature } from '@obsidiancodes/ngx-codemirror';
@@ -18,11 +18,6 @@ export type ɵMergeControlsRenderer = Exclude<UnifiedMergeConfig['mergeControls'
 /** Which merge control: CodeMirror's `mergeControls` first argument (`'accept' | 'reject'`). */
 export type CodeMirrorMergeControlType = Parameters<ɵMergeControlsRenderer>[0];
 
-/** CodeMirror's handler for one control: its `mergeControls` second argument. Internal (`ɵ`): for `/unified`. */
-export type ɵMergeControlAction = Parameters<ɵMergeControlsRenderer>[1];
-
-/** The event a merge control passes to CodeMirror's handler (`MouseEvent`). */
-export type CodeMirrorMergeControlEvent = Parameters<ɵMergeControlAction>[0];
 
 // ---------------------------------------------------------------------------
 // Config values
@@ -57,7 +52,7 @@ export interface CodeMirrorDiffConfig {
 
   /**
    * Accept/reject buttons on each chunk. CodeMirror default `true`. Values only: CodeMirror's
-   * function form is `useDiffMergeControls()` (your own component).
+   * function form is the `ngxUnifiedDiffAccept` / `ngxUnifiedDiffReject` templates (your own look).
    */
   readonly mergeControls?: Extract<UnifiedMergeConfig['mergeControls'], boolean>;
   /** Changes that look inline are shown inline, not as deleted/inserted lines. CodeMirror default `false`. */
@@ -70,37 +65,6 @@ export interface CodeMirrorDiffConfig {
   readonly deletedChunkMaxLines?: UnifiedMergeConfig['deletedChunkMaxLines'];
 }
 
-/**
- * A component rendered as one accept or reject control, in each changed chunk.
- * Angular creates it: DI, template, styles and change detection as usual.
- *
- * - `type` (input): which control this instance is.
- * - `triggered` (output): emit it to accept / reject this chunk. Emit on `mousedown`
- *   (a click would first move the editor's selection); the diff runs CodeMirror's handler.
- *
- * Injected from the editor's element: it can inject `NgxUnifiedDiff` (chunk count) or what's provided around the editor.
- *
- * Styling: `@codemirror/merge` styles every button in a deleted chunk (`.ͼ1 .cm-deletedChunk button`:
- * no border, white text), yours included. Scope your rules above that, e.g. `:host .my-button`.
- * Dark theme: the editor has `data-ngx-cm-theme="dark"`, so `:host-context([data-ngx-cm-theme='dark'])`.
- *
- * @example
- * ```ts
- * @Component({
- *   selector: 'app-merge-button',
- *   template: `<button type="button" (mousedown)="triggered.emit($event)">{{ type() === 'accept' ? 'Keep' : 'Undo' }}</button>`,
- * })
- * export class MergeButton implements CodeMirrorMergeControl {
- *   readonly type = input.required<CodeMirrorMergeControlType>();
- *   readonly triggered = output<CodeMirrorMergeControlEvent>();
- * }
- * ```
- */
-export interface CodeMirrorMergeControl {
-  readonly type: InputSignal<CodeMirrorMergeControlType>;
-  readonly triggered: OutputEmitterRef<CodeMirrorMergeControlEvent>;
-}
-
 // ---------------------------------------------------------------------------
 // use*() features of withDiffConfig()
 // ---------------------------------------------------------------------------
@@ -110,7 +74,6 @@ const DIFF_FEATURE = Symbol('CODEMIRROR_DIFF_FEATURE');
 
 /** Kinds of `use*()` diff features. A const object, not an `enum`: erasable syntax only. */
 export const CodeMirrorDiffFeatureKind = {
-  MergeControls: 'mergeControls',
   KeyMap: 'keyMap',
   KeyMapFn: 'keyMapFn',
 } as const;
@@ -120,8 +83,6 @@ export type CodeMirrorDiffFeatureKind = (typeof CodeMirrorDiffFeatureKind)[keyof
 /** What a `use*()` function returns, passed to `withDiffConfig()` after the config. */
 export interface CodeMirrorDiffFeature<Kind extends CodeMirrorDiffFeatureKind = CodeMirrorDiffFeatureKind> {
   readonly [DIFF_FEATURE]: Kind;
-  /** Internal: the control component. */
-  readonly mergeControls?: Type<CodeMirrorMergeControl>;
   /** Internal: runs in `withDiffConfig()`'s injection context. See `/commands`. */
   readonly keyMap?: () => readonly KeyBinding[];
 }
@@ -135,23 +96,6 @@ export function ɵcreateDiffFeature<const Kind extends CodeMirrorDiffFeatureKind
   parts: Omit<CodeMirrorDiffFeature<Kind>, typeof DIFF_FEATURE>,
 ): CodeMirrorDiffFeature<Kind> {
   return { [DIFF_FEATURE]: kind, ...parts };
-}
-
-/**
- * Your own accept/reject controls: a component, rendered by Angular in each changed chunk
- * (twice: `type` `'accept'` and `'reject'`). Unless `mergeControls: false`.
- * Without it: CodeMirror's plain buttons. Their labels: `EditorState.phrases` ("Accept", "Reject");
- * their style: `.cm-chunkButtons button[name=accept]`.
- *
- * @example
- * ```ts
- * withDiffConfig({}, useDiffMergeControls(MergeButton))
- * ```
- */
-export function useDiffMergeControls(
-  component: Type<CodeMirrorMergeControl>,
-): CodeMirrorDiffFeature<typeof CodeMirrorDiffFeatureKind.MergeControls> {
-  return ɵcreateDiffFeature(CodeMirrorDiffFeatureKind.MergeControls, { mergeControls: component });
 }
 
 type KindOf<Feature> = Feature extends CodeMirrorDiffFeature<infer Kind> ? Kind : never;
@@ -185,8 +129,6 @@ const EXCLUSIVE_PAIRS = [
  * resolved to, in `withDiffConfig()`'s injection context.
  */
 export interface ɵCodeMirrorDiffDefaults extends CodeMirrorDiffConfig {
-  /** From `useDiffMergeControls()`. Each editor turns it into CodeMirror controls, with its own injectors. */
-  readonly mergeControlsComponent?: Type<CodeMirrorMergeControl>;
   /** Diff key bindings, active only while a diff is on. None: no diff keys. */
   readonly keyMap?: readonly KeyBinding[];
 }
@@ -211,8 +153,7 @@ export const ɵCODEMIRROR_DIFF_CONFIG = new InjectionToken<ɵCodeMirrorDiffDefau
  *   {},
  *   withDiffConfig(
  *     { gutter: false, allowInlineDiffs: true, collapseUnchanged: { margin: 2 } },
- *     useDiffMergeControls(MergeButton),
- *     useCustomDiffKeyMap([{ key: 'Alt-ArrowDown', run: goToNextChunk }]),
+ * *     useCustomDiffKeyMap([{ key: 'Alt-ArrowDown', run: goToNextChunk }]),
  *   ),
  * )
  * ```
@@ -230,13 +171,8 @@ export function withDiffConfig<const Features extends readonly CodeMirrorDiffFea
         provide: ɵCODEMIRROR_DIFF_CONFIG,
         // Injection context: every use*() resolves here.
         useFactory: (): ɵCodeMirrorDiffDefaults => {
-          const mergeControlsComponent = features.find((feature) => feature.mergeControls)?.mergeControls;
           const keyMap = features.find((feature) => feature.keyMap)?.keyMap?.();
-          return {
-            ...config,
-            ...(mergeControlsComponent ? { mergeControlsComponent } : {}),
-            ...(keyMap ? { keyMap } : {}),
-          };
+          return { ...config, ...(keyMap ? { keyMap } : {}) };
         },
       },
     ],
