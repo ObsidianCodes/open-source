@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { goToNextChunk, goToPreviousChunk, type MergeConfig } from '@codemirror/merge';
 import type { EditorView } from '@codemirror/view';
-import { NgxSplitDiff, NgxSplitDiffRevert, NgxSplitDiffValue } from '@obsidiancodes/ngx-codemirror-diff/split';
+import { NgxSplitDiffEditor, NgxSplitDiffRevert, NgxSplitDiffValue } from '@obsidiancodes/ngx-codemirror-diff/split';
 import { LineNumbers } from '../../codemirror/line-numbers.directive';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
 
@@ -46,7 +46,7 @@ export { total, a };
 
 @Component({
   selector: 'app-split-diff-page',
-  imports: [NgxSplitDiff, NgxSplitDiffRevert, NgxSplitDiffValue, LineNumbers, RouterLink, RouterLinkActive],
+  imports: [NgxSplitDiffEditor, NgxSplitDiffRevert, NgxSplitDiffValue, LineNumbers, RouterLink, RouterLinkActive],
   template: `
     <h2>Diff editor</h2>
     <nav class="variants">

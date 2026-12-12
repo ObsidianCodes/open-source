@@ -4,7 +4,7 @@ import { ChangeSet, type Text } from '@codemirror/state';
 import { CODEMIRROR_EDITOR } from '@obsidiancodes/ngx-codemirror';
 
 /**
- * Host directive of `NgxUnifiedDiff`: the original. In: one-way input (`[ngxUnifiedDiff]`), pushed
+ * Host directive of `NgxUnifiedDiffEditor`: the original. In: one-way input (`[ngxUnifiedDiff]`), pushed
  * into the editor when it changes. Out: {@link latest}, the editor's after each accept. No string
  * built by itself.
  */

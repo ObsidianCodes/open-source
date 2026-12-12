@@ -38,7 +38,7 @@ import { DiffOriginal } from "./diff-original.directive";
     { directive: DiffOriginal, inputs: ["original: ngxUnifiedDiff"] },
   ],
 })
-export class NgxUnifiedDiff {
+export class NgxUnifiedDiffEditor {
   /**
    * `false`: no diff, a plain editor. Default `true`. The original keeps its value meanwhile;
    * turning it back on rebuilds the diff from it (unchanged lines collapse again).

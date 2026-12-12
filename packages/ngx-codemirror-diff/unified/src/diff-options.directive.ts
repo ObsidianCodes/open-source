@@ -13,7 +13,7 @@ import { DiffControls } from './diff-controls.directive';
 export type CodeMirrorUnifiedDiffOptions = Omit<Parameters<typeof unifiedMergeView>[0], 'original'>;
 
 /**
- * Host directive of `NgxUnifiedDiff`: what a build uses besides the original.
+ * Host directive of `NgxUnifiedDiffEditor`: what a build uses besides the original.
  * `withDiffConfig()` values, this editor's `ngxUnifiedDiffOptions` over them, and the extensions
  * that go with every build (diff keys, control templates' sync).
  */

@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { acceptChunk, goToNextChunk, goToPreviousChunk, rejectChunk } from '@codemirror/merge';
 import type { EditorView } from '@codemirror/view';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
-import { NgxUnifiedDiff, NgxUnifiedDiffAccept, NgxUnifiedDiffReject } from '@obsidiancodes/ngx-codemirror-diff/unified';
+import { NgxUnifiedDiffEditor, NgxUnifiedDiffAccept, NgxUnifiedDiffReject } from '@obsidiancodes/ngx-codemirror-diff/unified';
 import { CodeMirrorThemeService } from '@obsidiancodes/ngx-codemirror-theme';
 import { NgxCodemirrorEditor } from '@obsidiancodes/ngx-codemirror-view';
 
@@ -49,7 +49,7 @@ const OTHER_ORIGINAL = ORIGINAL.replace('return sum;', 'return Math.round(sum);'
 
 @Component({
   selector: 'app-unified-diff-page',
-  imports: [NgxCodemirrorEditor, NgxUnifiedDiff, NgxUnifiedDiffAccept, NgxUnifiedDiffReject, RouterLink, RouterLinkActive],
+  imports: [NgxCodemirrorEditor, NgxUnifiedDiffEditor, NgxUnifiedDiffAccept, NgxUnifiedDiffReject, RouterLink, RouterLinkActive],
   template: `
     <h2>Diff editor</h2>
     <nav class="variants">

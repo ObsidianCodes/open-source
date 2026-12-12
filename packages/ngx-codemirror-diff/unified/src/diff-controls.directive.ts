@@ -35,7 +35,7 @@ interface Slot {
 }
 
 /**
- * Host directive of `NgxUnifiedDiff`: renders the `*ngxUnifiedDiffAccept` / `*ngxUnifiedDiffReject`
+ * Host directive of `NgxUnifiedDiffEditor`: renders the `*ngxUnifiedDiffAccept` / `*ngxUnifiedDiffReject`
  * buttons (inside the editor element) as CodeMirror's merge controls. Without them: no renderer
  * (CodeMirror's own buttons).
  *
