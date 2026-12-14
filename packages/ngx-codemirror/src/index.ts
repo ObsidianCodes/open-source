@@ -1,5 +1,5 @@
 export { NgxCodeMirrorEditor } from './lib/editor/editor';
-export { CODEMIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/handle';
+export { CODE_MIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/handle';
 export {
   provideCodeMirror,
   withExtensions,
@@ -7,7 +7,7 @@ export {
   type CodeMirrorFeature,
 } from './lib/config/provide';
 export {
-  CODEMIRROR_THEME_MODE,
+  CODE_MIRROR_THEME_MODE,
   type CodeMirrorConfig,
   type CodeMirrorExtensionItem,
   type CodeMirrorTheme,
@@ -18,11 +18,13 @@ export { NgxCodeMirrorPanelContent } from './lib/templates/panel-content';
 export { NgxCodeMirrorPanelFooter } from './lib/templates/panel-footer';
 export { NgxCodeMirrorPanelHeader } from './lib/templates/panel-header';
 export { NgxCodeMirrorPlaceholder } from './lib/templates/placeholder';
+export { NgxCodeMirrorHoverTooltipDirective } from './lib/templates/hover-tooltip.directive';
 export {
-  NgxCodeMirrorHoverTooltipDirective,
+  CODE_MIRROR_HOVER_SOURCE,
+  provideCodeMirrorHoverSource,
   type CodeMirrorHover,
   type CodeMirrorHoverSource,
-} from './lib/templates/hover-tooltip.directive';
+} from './lib/templates/hover-source';
 
 // For this package's other entry points. Not public API.
 export { ɵCodeMirrorController, ɵdescribeConflict } from './lib/editor/controller';
