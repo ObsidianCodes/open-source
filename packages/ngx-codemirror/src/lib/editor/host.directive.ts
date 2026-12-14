@@ -19,7 +19,7 @@ import {
 } from '@codemirror/state';
 import { EditorView, type Command } from '@codemirror/view';
 import { ɵCodeMirrorController } from './controller';
-import { CODE_MIRROR_EDITOR, type CodeMirrorEditor } from './handle';
+import { CODE_MIRROR_EDITOR, type CodeMirrorEditor } from './token';
 
 /**
  * Internal (`ɵ`): host directive of the components with one editor. Creates the view in the host
