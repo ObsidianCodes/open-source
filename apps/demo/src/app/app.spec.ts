@@ -15,6 +15,6 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('ngx-codemirror demo');
-    expect(compiled.querySelectorAll('nav a')).toHaveLength(3);
+    expect(compiled.querySelectorAll('nav a')).toHaveLength(2);
   });
 });

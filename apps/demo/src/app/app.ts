@@ -9,8 +9,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       <h1>ngx-codemirror demo</h1>
       <nav>
         <a routerLink="/editor" routerLinkActive="active">Editor</a>
-        <a routerLink="/editor-linter" routerLinkActive="active">Editor linter</a>
-        <a routerLink="/editor-diff" routerLinkActive="active">Diff editor</a>
+        <a routerLink="/diff" routerLinkActive="active">Diff</a>
       </nav>
     </header>
     <main><router-outlet /></main>
