@@ -1,13 +1,27 @@
-export { CODEMIRROR_CONFIG, provideCodeMirrorConfig } from './lib/provider';
-export { type CodeMirrorConfig } from './lib/model';
-export { CODEMIRROR_THEME, type CodeMirrorTheme, type CodeMirrorThemeState } from './lib/theme-contract';
-export { createCodeMirrorFeature, withExtensions, type CodeMirrorFeature } from './lib/feature/factory';
+export { NgxCodemirrorEditor } from './lib/editor/editor';
+export { CODEMIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/handle';
 export {
-  CODEMIRROR_EDITOR,
-  type CodeMirrorEditor,
-  type CodeMirrorExtensionHandle,
-  type CodeMirrorExtensionOptions,
-  type CodeMirrorSelectOptions,
-} from './lib/editor';
-export { ɵinjectCodeMirrorSetup, ɵsetDoc } from './lib/editor-setup';
-export { ɵCodeMirrorEditorBinding } from './lib/editor-binding';
+  provideCodeMirror,
+  withExtensions,
+  withTheme,
+  type CodeMirrorFeature,
+} from './lib/config/provide';
+export {
+  CODEMIRROR_THEME_MODE,
+  type CodeMirrorConfig,
+  type CodeMirrorExtensionItem,
+  type CodeMirrorTheme,
+  type CodeMirrorThemeMode,
+} from './lib/config/tokens';
+export { NgxPanel, NgxPanelContent, NgxPanelFooter, NgxPanelHeader } from './lib/sockets/panel';
+export { NgxPlaceholder } from './lib/sockets/placeholder';
+export {
+  NgxHoverTooltip,
+  type CodeMirrorHover,
+  type CodeMirrorHoverSource,
+} from './lib/sockets/hover-tooltip';
+
+// For this package's other entry points. Not public API.
+export { ɵCodeMirrorController, ɵdescribeConflict } from './lib/editor/controller';
+export { ɵCodeMirrorHost } from './lib/editor/host';
+export { ɵrenderTemplate, type ɵRenderedTemplate } from './lib/sockets/render-template';
