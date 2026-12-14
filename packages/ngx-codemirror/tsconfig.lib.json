@@ -7,6 +7,32 @@
     "inlineSources": true,
     "types": []
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
+  "include": [
+    "src/**/*.ts",
+    "forms/src/**/*.ts",
+    "diff/unified/src/**/*.ts",
+    "diff/split/src/**/*.ts",
+    "search/src/**/*.ts",
+    "lint/src/**/*.ts",
+    "autocomplete/src/**/*.ts",
+    "language/src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "forms/src/**/*.spec.ts",
+    "forms/src/**/*.test.ts",
+    "diff/unified/src/**/*.spec.ts",
+    "diff/unified/src/**/*.test.ts",
+    "diff/split/src/**/*.spec.ts",
+    "diff/split/src/**/*.test.ts",
+    "search/src/**/*.spec.ts",
+    "search/src/**/*.test.ts",
+    "lint/src/**/*.spec.ts",
+    "lint/src/**/*.test.ts",
+    "autocomplete/src/**/*.spec.ts",
+    "autocomplete/src/**/*.test.ts",
+    "language/src/**/*.spec.ts",
+    "language/src/**/*.test.ts"
+  ]
 }
