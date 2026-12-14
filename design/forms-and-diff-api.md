@@ -113,7 +113,7 @@ Config applies to both sides. One side only: wrap.
 </ngx-code-mirror-split-diff-editor>
 ```
 
-- Wrapper provides its side as `CODEMIRROR_EDITOR`. Sockets + feature directives inside work unchanged.
+- Wrapper provides its side as `CODE_MIRROR_EDITOR`. Sockets + feature directives inside work unchanged.
 - `doc` changes: `MergeView` made again ✔ `setState()` on a side would drop CodeMirror's internal diff state. Handles stay same objects, `merge()` has new value.
 - `docEditor.open()`: new `MergeView` too. `originalEditor.open()`: same as `setDoc()`, that side has no undo to clear.
 - Sockets straight inside, without a side: Angular's "no provider" error. `ngx-code-mirror-split-doc` / `ngx-code-mirror-split-original` say which.

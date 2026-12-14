@@ -4,7 +4,7 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { keymap, lineNumbers } from '@codemirror/view';
 import {
-  CODEMIRROR_THEME_MODE,
+  CODE_MIRROR_THEME_MODE,
   provideCodeMirror,
   withExtensions,
   withTheme,
@@ -29,6 +29,6 @@ export const appConfig: ApplicationConfig = {
       // Any CodeMirror theme per mode: our own (CSS variables) for light, a third-party one for dark.
       withTheme({ light: demoLight, dark: oneDark }),
     ),
-    { provide: CODEMIRROR_THEME_MODE, useFactory: () => inject(AppTheme).mode },
+    { provide: CODE_MIRROR_THEME_MODE, useFactory: () => inject(AppTheme).mode },
   ],
 };

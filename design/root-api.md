@@ -34,11 +34,13 @@ providers: [
 | Export | Job |
 |---|---|
 | `NgxCodeMirrorEditor` | component, one `EditorView` |
-| `CODEMIRROR_EDITOR` | token: editor handle, for directives on the element |
+| `CODE_MIRROR_EDITOR` | token: editor handle, for directives on the element |
 | `provideCodeMirror(config, ...features)` | config, per injector level |
 | `withExtensions([...])` | native extensions, or tokens of them. Merges with parent's |
 | `withTheme({ light, dark })` | theme extension per mode |
-| `CODEMIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
+| `CODE_MIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
+| `provideCodeMirrorHoverSource(factory)` | finds what hover tooltips show. Optional: default = word under the pointer. `factory`: injection context, returns `hoverAt`. Nearest wins |
+| `CODE_MIRROR_HOVER_SOURCE` | its token, for a class of your own |
 | `NgxCodeMirrorPanel` + header, content, footer; `NgxCodeMirrorHoverTooltipDirective`, `NgxCodeMirrorPlaceholder` | sockets: your UI inside CodeMirror |
 
 `/forms` reuses editor internals: how = decided when building it.
@@ -161,7 +163,7 @@ Depends on data (language per file): directive with own input, live:
 @Directive({ selector: '[appLanguage]' })
 export class Language {
   readonly appLanguage = input.required<Extension>();
-  constructor() { inject(CODEMIRROR_EDITOR).extension(this.appLanguage); }
+  constructor() { inject(CODE_MIRROR_EDITOR).extension(this.appLanguage); }
 }
 ```
 
@@ -182,7 +184,7 @@ withTheme({ light: myLight, dark: oneDark })   // each optional: CodeMirror's de
 App owns the mode. We only read it:
 
 ```ts
-{ provide: CODEMIRROR_THEME_MODE, useFactory: () => inject(AppTheme).mode }
+{ provide: CODE_MIRROR_THEME_MODE, useFactory: () => inject(AppTheme).mode }
 ```
 
 - Not provided: light.
@@ -236,7 +238,7 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 ### How it connects
 
-- Socket injects `CODEMIRROR_EDITOR`, adds native extension with only the render option. CodeMirror merges it with app's config ✔
+- Socket injects `CODE_MIRROR_EDITOR`, adds native extension with only the render option. CodeMirror merges it with app's config ✔
 - Editor has no `<ng-content>`: sockets aren't visible until placed ✔
 - `@if` around socket: added / removed live ✔
 - Panel closed, reopened: same component, typed text kept ✔
@@ -248,7 +250,7 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 | Entry | Component (once) | Template (many) → gets | Behavior directives |
 |---|---|---|---|
-| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`source`, `hoverTime`) → your data | |
+| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`hoverTime`, `hideOnChange`) → word under the pointer, or `data` from `provideCodeMirrorHoverSource()` | |
 | root | `ngx-code-mirror-placeholder` | | |
 | `/search` | `ngx-code-mirror-search-panel` (`top`) | | `ngxCodeMirrorSearchInput`, `ngxCodeMirrorReplaceInput`, `ngxCodeMirrorSearchNext`, `ngxCodeMirrorSearchPrevious`, `ngxCodeMirrorReplaceNext`, `ngxCodeMirrorReplaceAll`, `ngxCodeMirrorSearchClose` |
 | `/lint` | | `ngxCodeMirrorLintMessage` → `Diagnostic` | |
