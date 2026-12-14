@@ -327,180 +327,30 @@ importers:
       '@angular/core':
         specifier: ^22.2.0
         version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@codemirror/view':
-        specifier: ^6.44.0
-        version: 6.44.2
-
-  packages/ngx-codemirror-autocomplete:
-    dependencies:
-      '@angular/common':
+      '@angular/forms':
         specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
+        version: 22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@codemirror/autocomplete':
-        specifier: ^6.20.0
+        specifier: ^6.20.4
         version: 6.20.4
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-collab:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/collab':
-        specifier: ^6.1.0
-        version: 6.1.1
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-commands:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/commands':
-        specifier: ^6.11.0
-        version: 6.11.2
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-diff:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
+      '@codemirror/language':
+        specifier: ^6.13.1
+        version: 6.13.1
+      '@codemirror/lint':
+        specifier: ^6.9.8
+        version: 6.9.8
       '@codemirror/merge':
         specifier: ^6.13.0
         version: 6.13.0
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@codemirror/view':
-        specifier: ^6.44.0
-        version: 6.44.2
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-language:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/language':
-        specifier: ^6.13.0
-        version: 6.13.1
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-lint:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/lint':
-        specifier: ^6.9.0
-        version: 6.9.8
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@codemirror/view':
-        specifier: ^6.44.0
-        version: 6.44.2
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-search:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
       '@codemirror/search':
-        specifier: ^6.7.0
+        specifier: ^6.7.3
         version: 6.7.3
       '@codemirror/state':
         specifier: ^6.7.0
         version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-theme:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
-
-  packages/ngx-codemirror-view:
-    dependencies:
-      '@angular/common':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)
-      '@angular/forms':
-        specifier: ^22.2.0
-        version: 22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(@angular/platform-browser@22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@codemirror/state':
-        specifier: ^6.7.0
-        version: 6.7.6
       '@codemirror/view':
         specifier: ^6.44.0
         version: 6.44.2
-      '@obsidiancodes/ngx-codemirror':
-        specifier: workspace:^
-        version: link:../ngx-codemirror
 
 packages:
 
