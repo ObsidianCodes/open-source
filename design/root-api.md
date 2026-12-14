@@ -25,7 +25,7 @@ providers: [
 ]
 ```
 ```html
-<ngx-codemirror-editor [doc]="source()" [readonly]="locked()" #editor="ngxCodemirror" />
+<ngx-code-mirror-editor [doc]="source()" [readonly]="locked()" #editor="ngxCodeMirror" />
 <button (click)="save(editor.getText())">Save</button>
 ```
 
@@ -33,13 +33,13 @@ providers: [
 
 | Export | Job |
 |---|---|
-| `NgxCodemirrorEditor` | component, one `EditorView` |
+| `NgxCodeMirrorEditor` | component, one `EditorView` |
 | `CODEMIRROR_EDITOR` | token: editor handle, for directives on the element |
 | `provideCodeMirror(config, ...features)` | config, per injector level |
 | `withExtensions([...])` | native extensions, or tokens of them. Merges with parent's |
 | `withTheme({ light, dark })` | theme extension per mode |
 | `CODEMIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
-| `NgxPanel` + header, content, footer; `NgxHoverTooltipDirective`, `NgxPlaceholder` | sockets: your UI inside CodeMirror |
+| `NgxCodeMirrorPanel` + header, content, footer; `NgxCodeMirrorHoverTooltipDirective`, `NgxCodeMirrorPlaceholder` | sockets: your UI inside CodeMirror |
 
 `/forms` reuses editor internals: how = decided when building it.
 
@@ -197,27 +197,27 @@ CodeMirror asks for DOM in some places. Socket = your Angular UI, declared insid
 Config (DI) says *what runs*. Socket says *how it looks*.
 
 ```html
-<ngx-codemirror-editor [doc]="source()">
+<ngx-code-mirror-editor [doc]="source()">
 
-  <ngx-panel>
-    <ngx-panel-header>Problems</ngx-panel-header>
-    <ngx-panel-content>{{ count() }} found</ngx-panel-content>
-    <ngx-panel-footer><button ngxAcceptChunk>Accept current</button></ngx-panel-footer>
-  </ngx-panel>
+  <ngx-code-mirror-panel>
+    <ngx-code-mirror-panel-header>Problems</ngx-code-mirror-panel-header>
+    <ngx-code-mirror-panel-content>{{ count() }} found</ngx-code-mirror-panel-content>
+    <ngx-code-mirror-panel-footer><button ngxCodeMirrorAcceptChunk>Accept current</button></ngx-code-mirror-panel-footer>
+  </ngx-code-mirror-panel>
 
-  <ngx-search-panel>
-    <input ngxSearchInput />
-    <button ngxSearchNext>Next</button>
-    <button ngxSearchClose>Close</button>
-  </ngx-search-panel>
+  <ngx-code-mirror-search-panel>
+    <input ngxCodeMirrorSearchInput />
+    <button ngxCodeMirrorSearchNext>Next</button>
+    <button ngxCodeMirrorSearchClose>Close</button>
+  </ngx-code-mirror-search-panel>
 
-  <ng-template ngxLintMessage let-diagnostic>{{ diagnostic.message }}</ng-template>
+  <ng-template ngxCodeMirrorLintMessage let-diagnostic>{{ diagnostic.message }}</ng-template>
 
-  <ng-template ngxChunkControls>
-    <button ngxAcceptChunk>Keep</button>
-    <button ngxRejectChunk>Undo</button>
+  <ng-template ngxCodeMirrorChunkControls>
+    <button ngxCodeMirrorAcceptChunk>Keep</button>
+    <button ngxCodeMirrorRejectChunk>Undo</button>
   </ng-template>
-</ngx-codemirror-editor>
+</ngx-code-mirror-editor>
 ```
 
 ### Three forms. Rule = how many times shown
@@ -230,8 +230,8 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 ### Behavior directives
 
-- Act on nearest scope: `ngxAcceptChunk` inside `ngxChunkControls` = that chunk; anywhere else in the editor = chunk at cursor ✔
-- Parts find parent by DI (`ngxSearchNext` → `ngx-search-panel`). Outside it: Angular's missing provider error.
+- Act on nearest scope: `ngxCodeMirrorAcceptChunk` inside `ngxCodeMirrorChunkControls` = that chunk; anywhere else in the editor = chunk at cursor ✔
+- Parts find parent by DI (`ngxCodeMirrorSearchNext` → `ngx-code-mirror-search-panel`). Outside it: Angular's missing provider error.
 - No styles from us. Parts (`-header`, `-content`, `-footer`) = layout slots only.
 
 ### How it connects
@@ -248,14 +248,14 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 | Entry | Component (once) | Template (many) → gets | Behavior directives |
 |---|---|---|---|
-| root | `ngx-panel` (`top`) | `ngxHoverTooltip` (`source`, `hoverTime`) → your data | |
-| root | `ngx-placeholder` | | |
-| `/search` | `ngx-search-panel` (`top`) | | `ngxSearchInput`, `ngxReplaceInput`, `ngxSearchNext`, `ngxSearchPrevious`, `ngxReplaceNext`, `ngxReplaceAll`, `ngxSearchClose` |
-| `/lint` | | `ngxLintMessage` → `Diagnostic` | |
-| `/diff/unified` | | `ngxChunkControls` | `ngxAcceptChunk`, `ngxRejectChunk` |
-| `/diff/split` | | `ngxRevertControl` → direction. One `<button>` root: CodeMirror positions it | |
-| `/autocomplete` later | | `ngxCompletionInfo`, `ngxCompletionOption` (`position`) → `Completion` | |
-| `/language` later | | `ngxFoldMarker` → `open`; `ngxFoldPlaceholder` → line count | `ngxUnfold` |
+| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`source`, `hoverTime`) → your data | |
+| root | `ngx-code-mirror-placeholder` | | |
+| `/search` | `ngx-code-mirror-search-panel` (`top`) | | `ngxCodeMirrorSearchInput`, `ngxCodeMirrorReplaceInput`, `ngxCodeMirrorSearchNext`, `ngxCodeMirrorSearchPrevious`, `ngxCodeMirrorReplaceNext`, `ngxCodeMirrorReplaceAll`, `ngxCodeMirrorSearchClose` |
+| `/lint` | | `ngxCodeMirrorLintMessage` → `Diagnostic` | |
+| `/diff/unified` | | `ngxCodeMirrorChunkControls` | `ngxCodeMirrorAcceptChunk`, `ngxCodeMirrorRejectChunk` |
+| `/diff/split` | | `ngxCodeMirrorRevertControl` → direction. One `<button>` root: CodeMirror positions it | |
+| `/autocomplete` later | | `ngxCodeMirrorCompletionInfo`, `ngxCodeMirrorCompletionOption` (`position`) → `Completion` | |
+| `/language` later | | `ngxCodeMirrorFoldMarker` → `open`; `ngxCodeMirrorFoldPlaceholder` → line count | `ngxCodeMirrorUnfold` |
 
 ### Resolved ends
 
@@ -263,10 +263,10 @@ Each prototyped in real browser. Panel, search, chunk controls, lint message: al
 
 | End | Resolution |
 |---|---|
-| Search focus | `ngxSearchInput` marks the field. Open + reopen focus it ✔ |
+| Search focus | `ngxCodeMirrorSearchInput` marks the field. Open + reopen focus it ✔ |
 | Lint panel | Socket changes diagnostics at the source: `transactionExtender` re-sends `setDiagnosticsEffect` with our `renderMessage`. Covers text tooltip, gutter tooltip, panel ✔ Own `renderMessage` on a diagnostic wins |
 | Fold marker | Socket adds own `foldGutter({ markerDOM })`, hides the plain one by CSS (`:has()`). App config keeps its `foldGutter()`. One visible ✔ Position: after other gutters (`Prec.low`) |
-| Completion side box | New socket `ngxCompletionInfo`: own tooltip beside selected row, from `selectedCompletion()`. Works for any source, language packages too. Flips at screen edge ✔ Hides native box |
+| Completion side box | New socket `ngxCodeMirrorCompletionInfo`: own tooltip beside selected row, from `selectedCompletion()`. Works for any source, language packages too. Flips at screen edge ✔ Hides native box |
 | Cleanup, no end signal | After each editor update: view whose element left the page is destroyed. 5 rounds of completion + lint hover: none left over, none reused after destroy. Editor destroyed: 0 left ✔ |
 
 What stays CodeMirror's: action buttons + source around a lint message. No match count in search.

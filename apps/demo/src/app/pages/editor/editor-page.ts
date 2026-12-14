@@ -12,15 +12,15 @@ import { redo, undo, undoDepth } from '@codemirror/commands';
 import type { EditorView } from '@codemirror/view';
 import {
   CODEMIRROR_EDITOR,
-  NgxCodemirrorEditor,
-  NgxHoverTooltipDirective,
-  NgxPanel,
-  NgxPanelContent,
-  NgxPanelHeader,
-  NgxPlaceholder,
+  NgxCodeMirrorEditor,
+  NgxCodeMirrorHoverTooltipDirective,
+  NgxCodeMirrorPanel,
+  NgxCodeMirrorPanelContent,
+  NgxCodeMirrorPanelHeader,
+  NgxCodeMirrorPlaceholder,
   type CodeMirrorHover,
 } from '@obsidiancodes/ngx-codemirror';
-import { NgxCodemirrorField } from '@obsidiancodes/ngx-codemirror/forms';
+import { NgxCodeMirrorField } from '@obsidiancodes/ngx-codemirror/forms';
 import { AppTheme } from '../../theme';
 
 const SAMPLE = `// Sample
@@ -36,13 +36,13 @@ function greet(name) {
   selector: 'app-editor-page',
   imports: [
     FormField,
-    NgxCodemirrorEditor,
-    NgxCodemirrorField,
-    NgxHoverTooltipDirective,
-    NgxPanel,
-    NgxPanelContent,
-    NgxPanelHeader,
-    NgxPlaceholder,
+    NgxCodeMirrorEditor,
+    NgxCodeMirrorField,
+    NgxCodeMirrorHoverTooltipDirective,
+    NgxCodeMirrorPanel,
+    NgxCodeMirrorPanelContent,
+    NgxCodeMirrorPanelHeader,
+    NgxCodeMirrorPlaceholder,
   ],
   template: `
     <h2>Editor</h2>
@@ -60,13 +60,13 @@ function greet(name) {
       >
     </div>
 
-    <h3><code>&lt;ngx-codemirror-field&gt;</code>: string value, signal forms</h3>
+    <h3><code>&lt;ngx-code-mirror-field&gt;</code>: string value, signal forms</h3>
     <p>
       Required, at most 300 characters, written to the form after 300 ms or on blur
       (<code>debounce()</code>).
     </p>
 
-    <ngx-codemirror-field [formField]="form.code" aria-label="Code" />
+    <ngx-code-mirror-field [formField]="form.code" aria-label="Code" />
 
     <div class="controls">
       <button type="button" (click)="form.code().value.set(sample)">Set value</button>
@@ -82,31 +82,32 @@ function greet(name) {
     </div>
     <pre>{{ model().code }}</pre>
 
-    <h3><code>&lt;ngx-codemirror-editor&gt;</code>: no value, no string per keystroke</h3>
+    <h3><code>&lt;ngx-code-mirror-editor&gt;</code>: no value, no string per keystroke</h3>
     <p>
       Opens <code>[doc]</code>, never writes back. Live stats read <code>doc()</code> (a
       <code>Text</code>): no string. The text is built only on "Read text".
     </p>
 
-    <ngx-codemirror-editor
-      #plain="ngxCodemirror"
+    <ngx-code-mirror-editor
+      #plain="ngxCodeMirror"
       [doc]="source()"
       [readonly]="readonly()"
       aria-label="Plain editor"
     >
       @if (stats()) {
-        <ngx-panel>
-          <ngx-panel-header><strong>Stats</strong></ngx-panel-header>
-          <ngx-panel-content
-            >{{ plain.doc()?.lines }} lines · {{ plain.doc()?.length }} chars</ngx-panel-content
+        <ngx-code-mirror-panel>
+          <ngx-code-mirror-panel-header><strong>Stats</strong></ngx-code-mirror-panel-header>
+          <ngx-code-mirror-panel-content
+            >{{ plain.doc()?.lines }} lines ·
+            {{ plain.doc()?.length }} chars</ngx-code-mirror-panel-content
           >
-        </ngx-panel>
+        </ngx-code-mirror-panel>
       }
-      <ngx-placeholder>Empty: type <b>something</b></ngx-placeholder>
-      <ng-template [ngxHoverTooltip]="wordAt" let-word
+      <ngx-code-mirror-placeholder>Empty: type <b>something</b></ngx-code-mirror-placeholder>
+      <ng-template [ngxCodeMirrorHoverTooltip]="wordAt" let-word
         >{{ word.text }}: {{ word.text.length }} letters</ng-template
       >
-    </ngx-codemirror-editor>
+    </ngx-code-mirror-editor>
 
     <div class="controls">
       <button type="button" [disabled]="!canUndo()" (click)="plain.run(undo)">Undo</button>

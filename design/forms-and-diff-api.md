@@ -7,7 +7,7 @@ Shared: same providers, theme, handle, sockets as root. Options = config, fixed 
 ## 1. `/forms`
 
 ```html
-<ngx-codemirror-field [formField]="form.query" aria-label="Query" />
+<ngx-code-mirror-field [formField]="form.query" aria-label="Query" />
 ```
 
 Only piece with a live string. Simple use case: small text in a signal form.
@@ -35,8 +35,8 @@ Implements Angular's `FormValueControl<string>`.
 Two components, same inputs. Swap with `@if`.
 
 ```html
-<ngx-codemirror-unified-diff-editor [original]="before()" [doc]="after()" />
-<ngx-codemirror-split-diff-editor   [original]="before()" [doc]="after()" />
+<ngx-code-mirror-unified-diff-editor [original]="before()" [doc]="after()" />
+<ngx-code-mirror-split-diff-editor   [original]="before()" [doc]="after()" />
 ```
 
 | Input | Type | Change → |
@@ -72,13 +72,13 @@ getOriginal(): string;                       // base, accepted changes included
 
 Today: directive on editor. New: own component, so both diffs look alike.
 
-- `#diff="ngxUnifiedDiff"`: the three above + `run()`. Full handle: `diff.editor`.
+- `#diff="ngxCodeMirrorUnifiedDiff"`: the three above + `run()`. Full handle: `diff.editor`.
 - `run(goToNextChunk)`, `run(acceptChunk)`: native commands.
 
 ```html
-<ng-template ngxChunkControls>
-  <button ngxAcceptChunk>Keep</button>
-  <button ngxRejectChunk>Undo</button>
+<ng-template ngxCodeMirrorChunkControls>
+  <button ngxCodeMirrorAcceptChunk>Keep</button>
+  <button ngxCodeMirrorRejectChunk>Undo</button>
 </ng-template>
 ```
 
@@ -103,20 +103,20 @@ readonly merge: Signal<MergeView | null>;    // raw API, advanced
 Config applies to both sides. One side only: wrap.
 
 ```html
-<ngx-codemirror-split-diff-editor [original]="before()" [doc]="after()">
-  <ngx-split-original><ngx-panel>Before</ngx-panel></ngx-split-original>
-  <ngx-split-doc><ngx-panel>After</ngx-panel></ngx-split-doc>
+<ngx-code-mirror-split-diff-editor [original]="before()" [doc]="after()">
+  <ngx-code-mirror-split-original><ngx-code-mirror-panel>Before</ngx-code-mirror-panel></ngx-code-mirror-split-original>
+  <ngx-code-mirror-split-doc><ngx-code-mirror-panel>After</ngx-code-mirror-panel></ngx-code-mirror-split-doc>
 
-  <ng-template ngxRevertControl let-direction>
+  <ng-template ngxCodeMirrorRevertControl let-direction>
     <button>{{ direction === 'a-to-b' ? '→' : '←' }}</button>
   </ng-template>
-</ngx-codemirror-split-diff-editor>
+</ngx-code-mirror-split-diff-editor>
 ```
 
 - Wrapper provides its side as `CODEMIRROR_EDITOR`. Sockets + feature directives inside work unchanged.
 - `doc` changes: `MergeView` made again ✔ `setState()` on a side would drop CodeMirror's internal diff state. Handles stay same objects, `merge()` has new value.
 - `docEditor.open()`: new `MergeView` too. `originalEditor.open()`: same as `setDoc()`, that side has no undo to clear.
-- Sockets straight inside, without a side: Angular's "no provider" error. `ngx-split-doc` / `ngx-split-original` say which.
+- Sockets straight inside, without a side: Angular's "no provider" error. `ngx-code-mirror-split-doc` / `ngx-code-mirror-split-original` say which.
 - Host needs a height: one scroll for both sides.
 
 ## Effect on root
@@ -132,8 +132,8 @@ Config applies to both sides. One side only: wrap.
 
 ## Must be in the docs (when written)
 
-- `[readonly]` stops typing only. Accept, reject, revert still change the text (CodeMirror's behavior). View-only diff: unified `withUnifiedDiff({ mergeControls: false })`, no `ngxAcceptChunk` / `ngxRejectChunk` buttons; split without `revertControls` and without `ngxRevertControl`.
-- `@if` around `ngxChunkControls`: switching it while the diff is open rebuilds the diff, expanded lines collapse again.
+- `[readonly]` stops typing only. Accept, reject, revert still change the text (CodeMirror's behavior). View-only diff: unified `withUnifiedDiff({ mergeControls: false })`, no `ngxCodeMirrorAcceptChunk` / `ngxCodeMirrorRejectChunk` buttons; split without `revertControls` and without `ngxCodeMirrorRevertControl`.
+- `@if` around `ngxCodeMirrorChunkControls`: switching it while the diff is open rebuilds the diff, expanded lines collapse again.
 - Split, top panel on the doc side only, very first line changed: that line's arrow sits too high by the panel's height. Give both sides a top panel.
 
 ## Today → here
@@ -144,6 +144,6 @@ Config applies to both sides. One side only: wrap.
 | `[value]` on split | `[doc]` |
 | `[options]`, `ngxUnifiedDiffOptions` | `withSplitDiff()`, `withUnifiedDiff()` |
 | `ngxUnifiedDiffEnabled` | `@if` |
-| `*ngxUnifiedDiffAccept`, `*ngxUnifiedDiffReject` | `ngxChunkControls` |
-| `*ngxSplitDiffRevert` | `ngxRevertControl` |
+| `*ngxUnifiedDiffAccept`, `*ngxUnifiedDiffReject` | `ngxCodeMirrorChunkControls` |
+| `*ngxSplitDiffRevert` | `ngxCodeMirrorRevertControl` |
 | `docA()`, `getText(side)`, `run(cmd, side)` | `originalEditor.…`, `docEditor.…` |

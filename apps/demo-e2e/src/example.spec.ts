@@ -5,5 +5,5 @@ test('redirects to the editor page and renders CodeMirror', async ({ page }) => 
 
   await expect(page).toHaveURL(/\/editor$/);
   await expect(page.locator('h1')).toContainText('ngx-codemirror demo');
-  await expect(page.locator('ngx-codemirror-editor .cm-editor')).toBeVisible();
+  await expect(page.locator('ngx-code-mirror-editor .cm-editor')).toBeVisible();
 });

@@ -1,17 +1,17 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { goToNextChunk, goToPreviousChunk } from '@codemirror/merge';
-import { NgxPanel } from '@obsidiancodes/ngx-codemirror';
+import { NgxCodeMirrorPanel } from '@obsidiancodes/ngx-codemirror';
 import {
-  NgxRevertControlDirective,
-  NgxSplitDiffEditor,
-  NgxSplitDocDirective,
-  NgxSplitOriginalDirective,
+  NgxCodeMirrorRevertControlDirective,
+  NgxCodeMirrorSplitDiffEditor,
+  NgxCodeMirrorSplitDocDirective,
+  NgxCodeMirrorSplitOriginalDirective,
 } from '@obsidiancodes/ngx-codemirror/diff/split';
 import {
-  NgxAcceptChunkDirective,
-  NgxChunkControlsDirective,
-  NgxRejectChunkDirective,
-  NgxUnifiedDiffEditor,
+  NgxCodeMirrorAcceptChunkDirective,
+  NgxCodeMirrorChunkControlsDirective,
+  NgxCodeMirrorRejectChunkDirective,
+  NgxCodeMirrorUnifiedDiffEditor,
 } from '@obsidiancodes/ngx-codemirror/diff/unified';
 import { AppTheme } from '../../theme';
 
@@ -31,15 +31,15 @@ const FILES = [
 @Component({
   selector: 'app-diff-page',
   imports: [
-    NgxAcceptChunkDirective,
-    NgxChunkControlsDirective,
-    NgxPanel,
-    NgxRejectChunkDirective,
-    NgxRevertControlDirective,
-    NgxSplitDiffEditor,
-    NgxSplitDocDirective,
-    NgxSplitOriginalDirective,
-    NgxUnifiedDiffEditor,
+    NgxCodeMirrorAcceptChunkDirective,
+    NgxCodeMirrorChunkControlsDirective,
+    NgxCodeMirrorPanel,
+    NgxCodeMirrorRejectChunkDirective,
+    NgxCodeMirrorRevertControlDirective,
+    NgxCodeMirrorSplitDiffEditor,
+    NgxCodeMirrorSplitDocDirective,
+    NgxCodeMirrorSplitOriginalDirective,
+    NgxCodeMirrorUnifiedDiffEditor,
   ],
   template: `
     <h2>Diff</h2>
@@ -64,7 +64,7 @@ const FILES = [
     </div>
 
     @if (split()) {
-      <ngx-codemirror-split-diff-editor
+      <ngx-code-mirror-split-diff-editor
         class="split"
         [original]="original()"
         [doc]="doc()"
@@ -72,38 +72,42 @@ const FILES = [
         aria-label="After"
         original-aria-label="Before"
       >
-        <ngx-split-original><ngx-panel top>Before</ngx-panel></ngx-split-original>
-        <ngx-split-doc
-          ><ngx-panel top>After: {{ chunks() }} changes</ngx-panel></ngx-split-doc
+        <ngx-code-mirror-split-original
+          ><ngx-code-mirror-panel top>Before</ngx-code-mirror-panel></ngx-code-mirror-split-original
+        >
+        <ngx-code-mirror-split-doc
+          ><ngx-code-mirror-panel top
+            >After: {{ chunks() }} changes</ngx-code-mirror-panel
+          ></ngx-code-mirror-split-doc
         >
         @if (custom()) {
-          <ng-template ngxRevertControl let-direction>
+          <ng-template ngxCodeMirrorRevertControl let-direction>
             <button type="button" aria-label="Revert this change">
               {{ direction === 'a-to-b' ? '»' : '«' }}
             </button>
           </ng-template>
         }
-      </ngx-codemirror-split-diff-editor>
+      </ngx-code-mirror-split-diff-editor>
     } @else {
-      <ngx-codemirror-unified-diff-editor
+      <ngx-code-mirror-unified-diff-editor
         [original]="original()"
         [doc]="doc()"
         [readonly]="readonly()"
         aria-label="Changes"
       >
-        <ngx-panel>
+        <ngx-code-mirror-panel>
           {{ chunks() }} changes left
-          <button ngxAcceptChunk>Accept at cursor</button>
-          <button ngxRejectChunk>Reject at cursor</button>
-        </ngx-panel>
+          <button ngxCodeMirrorAcceptChunk>Accept at cursor</button>
+          <button ngxCodeMirrorRejectChunk>Reject at cursor</button>
+        </ngx-code-mirror-panel>
         @if (custom()) {
-          <ng-template ngxChunkControls>
+          <ng-template ngxCodeMirrorChunkControls>
             <span class="count">{{ chunks() }} left</span>
-            <button ngxAcceptChunk>Keep</button>
-            <button ngxRejectChunk>Undo</button>
+            <button ngxCodeMirrorAcceptChunk>Keep</button>
+            <button ngxCodeMirrorRejectChunk>Undo</button>
           </ng-template>
         }
-      </ngx-codemirror-unified-diff-editor>
+      </ngx-code-mirror-unified-diff-editor>
     }
 
     <div class="controls">
@@ -163,8 +167,8 @@ export class DiffPage {
   protected readonly doc = signal(FILES[0].doc);
   protected readonly read = signal<{ original: string; doc: string } | null>(null);
 
-  private readonly unifiedDiff = viewChild(NgxUnifiedDiffEditor);
-  private readonly splitDiff = viewChild(NgxSplitDiffEditor);
+  private readonly unifiedDiff = viewChild(NgxCodeMirrorUnifiedDiffEditor);
+  private readonly splitDiff = viewChild(NgxCodeMirrorSplitDiffEditor);
   /** Whichever is shown: both have the same methods. */
   protected readonly diff = computed(() => (this.splitDiff() ?? this.unifiedDiff())!);
   protected readonly chunks = computed(
