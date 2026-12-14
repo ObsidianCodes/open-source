@@ -1,5 +1,5 @@
 export { NgxCodeMirrorEditor } from './lib/editor/editor';
-export { CODE_MIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/handle';
+export { CODE_MIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/token';
 export {
   provideCodeMirror,
   withExtensions,

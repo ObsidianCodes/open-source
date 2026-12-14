@@ -1,6 +1,6 @@
 import { Directive, booleanAttribute, inject, input, untracked } from '@angular/core';
 import { hoverTooltip } from '@codemirror/view';
-import { CODE_MIRROR_EDITOR } from '../editor/handle';
+import { CODE_MIRROR_EDITOR } from '../editor/token';
 import { CODE_MIRROR_HOVER_SOURCE } from './hover-source';
 import { ɵTemplateRendererDirective } from './template-renderer.directive';
 

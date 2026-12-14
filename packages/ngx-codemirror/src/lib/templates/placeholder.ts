@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject } from "@angular/core";
 import { EditorView, placeholder } from "@codemirror/view";
-import { CODE_MIRROR_EDITOR } from "../editor/handle";
+import { CODE_MIRROR_EDITOR } from "../editor/token";
 
 /**
  * Shown while the editor it is in has no text.

@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { showPanel } from '@codemirror/view';
-import { CODE_MIRROR_EDITOR } from '../editor/handle';
+import { CODE_MIRROR_EDITOR } from '../editor/token';
 
 /**
  * A panel of the editor it is in, below the text (or above: `top`). Stays in view while the text scrolls.
