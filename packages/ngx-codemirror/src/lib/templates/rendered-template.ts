@@ -8,12 +8,12 @@ import {
 } from '@angular/core';
 
 /** Internal: the element CodeMirror places, with a template in it.
- * 
+ *
  * called by `ɵTemplateRendererDirective` to render a template in a component container.
- * 
+ *
  */
 @Component({
-  selector: 'ngx-rendered-template',
+  selector: 'ngx-code-mirror-rendered-template',
   imports: [NgTemplateOutlet],
   template: `
     <ng-container
