@@ -39,7 +39,7 @@ providers: [
 | `withExtensions([...])` | native extensions, or tokens of them. Merges with parent's |
 | `withTheme({ light, dark })` | theme extension per mode |
 | `CODEMIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
-| `NgxPanel` + header, content, footer; `NgxHoverTooltip`, `NgxPlaceholder` | sockets: your UI inside CodeMirror |
+| `NgxPanel` + header, content, footer; `NgxHoverTooltipDirective`, `NgxPlaceholder` | sockets: your UI inside CodeMirror |
 
 `/forms` reuses editor internals: how = decided when building it.
 

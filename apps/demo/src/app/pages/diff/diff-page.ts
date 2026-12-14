@@ -2,15 +2,15 @@ import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { goToNextChunk, goToPreviousChunk } from '@codemirror/merge';
 import { NgxPanel } from '@obsidiancodes/ngx-codemirror';
 import {
-  NgxRevertControl,
+  NgxRevertControlDirective,
   NgxSplitDiffEditor,
-  NgxSplitDoc,
-  NgxSplitOriginal,
+  NgxSplitDocDirective,
+  NgxSplitOriginalDirective,
 } from '@obsidiancodes/ngx-codemirror/diff/split';
 import {
-  NgxAcceptChunk,
-  NgxChunkControls,
-  NgxRejectChunk,
+  NgxAcceptChunkDirective,
+  NgxChunkControlsDirective,
+  NgxRejectChunkDirective,
   NgxUnifiedDiffEditor,
 } from '@obsidiancodes/ngx-codemirror/diff/unified';
 import { AppTheme } from '../../theme';
@@ -31,14 +31,14 @@ const FILES = [
 @Component({
   selector: 'app-diff-page',
   imports: [
-    NgxAcceptChunk,
-    NgxChunkControls,
+    NgxAcceptChunkDirective,
+    NgxChunkControlsDirective,
     NgxPanel,
-    NgxRejectChunk,
-    NgxRevertControl,
+    NgxRejectChunkDirective,
+    NgxRevertControlDirective,
     NgxSplitDiffEditor,
-    NgxSplitDoc,
-    NgxSplitOriginal,
+    NgxSplitDocDirective,
+    NgxSplitOriginalDirective,
     NgxUnifiedDiffEditor,
   ],
   template: `

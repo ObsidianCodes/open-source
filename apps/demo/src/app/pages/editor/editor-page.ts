@@ -13,7 +13,7 @@ import type { EditorView } from '@codemirror/view';
 import {
   CODEMIRROR_EDITOR,
   NgxCodemirrorEditor,
-  NgxHoverTooltip,
+  NgxHoverTooltipDirective,
   NgxPanel,
   NgxPanelContent,
   NgxPanelHeader,
@@ -38,7 +38,7 @@ function greet(name) {
     FormField,
     NgxCodemirrorEditor,
     NgxCodemirrorField,
-    NgxHoverTooltip,
+    NgxHoverTooltipDirective,
     NgxPanel,
     NgxPanelContent,
     NgxPanelHeader,
