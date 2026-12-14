@@ -1,5 +1,5 @@
-export { NgxUnifiedDiffEditor } from './lib/unified-diff-editor';
+export { NgxCodeMirrorUnifiedDiffEditor } from './lib/unified-diff-editor';
 export { withUnifiedDiff, type CodeMirrorUnifiedDiffConfig } from './lib/config';
-export { NgxChunkControlsDirective } from './lib/chunk-controls.directive';
-export { NgxAcceptChunkDirective } from './lib/accept-chunk.directive';
-export { NgxRejectChunkDirective } from './lib/reject-chunk.directive';
+export { NgxCodeMirrorChunkControlsDirective } from './lib/chunk-controls.directive';
+export { NgxCodeMirrorAcceptChunkDirective } from './lib/accept-chunk.directive';
+export { NgxCodeMirrorRejectChunkDirective } from './lib/reject-chunk.directive';
