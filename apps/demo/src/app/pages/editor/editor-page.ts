@@ -9,16 +9,14 @@ import {
   required,
 } from '@angular/forms/signals';
 import { redo, undo, undoDepth } from '@codemirror/commands';
-import type { EditorView } from '@codemirror/view';
 import {
-  CODEMIRROR_EDITOR,
+  CODE_MIRROR_EDITOR,
   NgxCodeMirrorEditor,
   NgxCodeMirrorHoverTooltipDirective,
   NgxCodeMirrorPanel,
   NgxCodeMirrorPanelContent,
   NgxCodeMirrorPanelHeader,
   NgxCodeMirrorPlaceholder,
-  type CodeMirrorHover,
 } from '@obsidiancodes/ngx-codemirror';
 import { NgxCodeMirrorField } from '@obsidiancodes/ngx-codemirror/forms';
 import { AppTheme } from '../../theme';
@@ -104,7 +102,7 @@ function greet(name) {
         </ngx-code-mirror-panel>
       }
       <ngx-code-mirror-placeholder>Empty: type <b>something</b></ngx-code-mirror-placeholder>
-      <ng-template [ngxCodeMirrorHoverTooltip]="wordAt" let-word
+      <ng-template ngxCodeMirrorHoverTooltip let-word
         >{{ word.text }}: {{ word.text.length }} letters</ng-template
       >
     </ngx-code-mirror-editor>
@@ -165,22 +163,7 @@ export class EditorPage {
   protected readonly stats = signal(true);
   protected readonly undo = undo;
   protected readonly redo = redo;
-  private readonly plain = viewChild.required(CODEMIRROR_EDITOR);
+  private readonly plain = viewChild.required(CODE_MIRROR_EDITOR);
   private readonly undoCount = computed(() => this.plain().select((state) => undoDepth(state)));
   protected readonly canUndo = computed(() => (this.undoCount()() ?? 0) > 0);
-
-  /** Any word under the pointer. */
-  protected readonly wordAt = (
-    view: EditorView,
-    pos: number,
-  ): CodeMirrorHover<{ text: string }> | null => {
-    const word = view.state.wordAt(pos);
-    return (
-      word && {
-        pos: word.from,
-        end: word.to,
-        data: { text: view.state.sliceDoc(word.from, word.to) },
-      }
-    );
-  };
 }

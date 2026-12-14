@@ -24,6 +24,7 @@ export {
   provideCodeMirrorHoverSource,
   type CodeMirrorHover,
   type CodeMirrorHoverSource,
+  type CodeMirrorHoveredWord,
 } from './lib/templates/hover-source';
 
 // For this package's other entry points. Not public API.
