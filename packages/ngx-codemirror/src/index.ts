@@ -1,4 +1,4 @@
-export { NgxCodemirrorEditor } from './lib/editor/editor';
+export { NgxCodeMirrorEditor } from './lib/editor/editor';
 export { CODEMIRROR_EDITOR, type CodeMirrorEditor } from './lib/editor/handle';
 export {
   provideCodeMirror,
@@ -13,13 +13,13 @@ export {
   type CodeMirrorTheme,
   type CodeMirrorThemeMode,
 } from './lib/config/tokens';
-export { NgxPanel } from './lib/templates/panel';
-export { NgxPanelContent } from './lib/templates/panel-content';
-export { NgxPanelFooter } from './lib/templates/panel-footer';
-export { NgxPanelHeader } from './lib/templates/panel-header';
-export { NgxPlaceholder } from './lib/templates/placeholder';
+export { NgxCodeMirrorPanel } from './lib/templates/panel';
+export { NgxCodeMirrorPanelContent } from './lib/templates/panel-content';
+export { NgxCodeMirrorPanelFooter } from './lib/templates/panel-footer';
+export { NgxCodeMirrorPanelHeader } from './lib/templates/panel-header';
+export { NgxCodeMirrorPlaceholder } from './lib/templates/placeholder';
 export {
-  NgxHoverTooltipDirective,
+  NgxCodeMirrorHoverTooltipDirective,
   type CodeMirrorHover,
   type CodeMirrorHoverSource,
 } from './lib/templates/hover-tooltip.directive';
