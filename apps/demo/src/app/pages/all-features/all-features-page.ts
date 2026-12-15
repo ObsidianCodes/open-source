@@ -26,7 +26,15 @@ import {
   NgxCodeMirrorRejectChunkDirective,
   NgxCodeMirrorUnifiedDiffEditor,
 } from '@obsidiancodes/ngx-codemirror/diff/unified';
+import {
+  NgxCodeMirrorCompletionInfoDirective,
+  NgxCodeMirrorCompletionOptionDirective,
+} from '@obsidiancodes/ngx-codemirror/autocomplete';
 import { NgxCodeMirrorField } from '@obsidiancodes/ngx-codemirror/forms';
+import {
+  NgxCodeMirrorFoldPlaceholderDirective,
+  NgxCodeMirrorUnfoldDirective,
+} from '@obsidiancodes/ngx-codemirror/language';
 import { NgxCodeMirrorLintMessageDirective } from '@obsidiancodes/ngx-codemirror/lint';
 import { LINT_SAMPLE } from '../../codemirror/demo-lint';
 import { DemoSearchPanel } from '../../codemirror/demo-search-panel';
@@ -43,8 +51,11 @@ const CHANGED = `function total(items) {\n  var sum = 0; // TODO: reduce\n  retu
     FormField,
     NgxCodeMirrorAcceptChunkDirective,
     NgxCodeMirrorChunkControlsDirective,
+    NgxCodeMirrorCompletionInfoDirective,
+    NgxCodeMirrorCompletionOptionDirective,
     NgxCodeMirrorEditor,
     NgxCodeMirrorField,
+    NgxCodeMirrorFoldPlaceholderDirective,
     NgxCodeMirrorHoverTooltipDirective,
     NgxCodeMirrorLintMessageDirective,
     NgxCodeMirrorPanel,
@@ -57,6 +68,7 @@ const CHANGED = `function total(items) {\n  var sum = 0; // TODO: reduce\n  retu
     NgxCodeMirrorSplitDiffEditor,
     NgxCodeMirrorSplitDocDirective,
     NgxCodeMirrorSplitOriginalDirective,
+    NgxCodeMirrorUnfoldDirective,
     NgxCodeMirrorUnifiedDiffEditor,
   ],
   template: `
@@ -64,7 +76,8 @@ const CHANGED = `function total(items) {\n  var sum = 0; // TODO: reduce\n  retu
     <p>
       Every entry point on one page. Config: <code>route.ts</code> (lint, search keys, diff options)
       on top of <code>app.config.ts</code>. In any editor: <kbd>Mod-f</kbd> search,
-      <kbd>Mod-Shift-m</kbd> lint panel.
+      <kbd>Mod-Shift-m</kbd> lint panel, <kbd>Ctrl-Space</kbd> completion,
+      <kbd>Ctrl-Shift-[</kbd> fold.
     </p>
     <div class="controls">
       <button type="button" (click)="theme.toggle()">Theme: {{ theme.mode() }}</button>
@@ -74,7 +87,7 @@ const CHANGED = `function total(items) {\n  var sum = 0; // TODO: reduce\n  retu
       >
     </div>
 
-    <h3>Editor: panel, placeholder, hover, search, lint message</h3>
+    <h3>Editor: panel, placeholder, hover, search, lint message, completion, fold placeholder</h3>
     <ngx-code-mirror-editor
       #editor="ngxCodeMirror"
       [doc]="sample"
@@ -99,6 +112,17 @@ const CHANGED = `function total(items) {\n  var sum = 0; // TODO: reduce\n  retu
       <app-demo-search-panel />
       <ng-template ngxCodeMirrorLintMessage let-diagnostic>
         <b>{{ diagnostic.severity }}</b> {{ diagnostic.message }}
+      </ng-template>
+      <ng-template ngxCodeMirrorCompletionInfo let-completion>
+        <strong>{{ completion.label }}</strong> {{ completion.detail }}
+      </ng-template>
+      <ng-template ngxCodeMirrorCompletionOption [position]="90" let-completion>
+        @if (completion.boost) {
+          <span>★</span>
+        }
+      </ng-template>
+      <ng-template ngxCodeMirrorFoldPlaceholder let-lines>
+        <button ngxCodeMirrorUnfold>⋯ {{ lines }} lines</button>
       </ng-template>
     </ngx-code-mirror-editor>
     <div class="controls">
