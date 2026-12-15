@@ -257,7 +257,7 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 | `/diff/unified` | | `ngxCodeMirrorChunkControls` | `ngxCodeMirrorAcceptChunk`, `ngxCodeMirrorRejectChunk` |
 | `/diff/split` | | `ngxCodeMirrorRevertControl` → direction. One `<button>` root: CodeMirror positions it | |
 | `/autocomplete` later | | `ngxCodeMirrorCompletionInfo`, `ngxCodeMirrorCompletionOption` (`position`) → `Completion` | |
-| `/language` later | | `ngxCodeMirrorFoldMarker` → `open`; `ngxCodeMirrorFoldPlaceholder` → line count | `ngxCodeMirrorUnfold` |
+| `/language` later | | `ngxCodeMirrorFoldPlaceholder` → line count | `ngxCodeMirrorUnfold` |
 
 ### Resolved ends
 
@@ -267,7 +267,7 @@ Each prototyped in real browser. Panel, search, chunk controls, lint message: al
 |---|---|
 | Search focus | `ngxCodeMirrorSearchInput` marks the field. Open + reopen focus it ✔ |
 | Lint panel | Socket changes diagnostics at the source: `transactionExtender` re-sends `setDiagnosticsEffect` with our `renderMessage`. Covers text tooltip, gutter tooltip, panel ✔ Own `renderMessage` on a diagnostic wins |
-| Fold marker | Socket adds own `foldGutter({ markerDOM })`, hides the plain one by CSS (`:has()`). App config keeps its `foldGutter()`. One visible ✔ Position: after other gutters (`Prec.low`) |
+| Fold marker | Dropped: no socket. Gutter stays app config: `foldGutter({ openText, closedText, markerDOM })` + CSS. Why: each `foldGutter()` = own column, so a socket gutter means two columns or CSS hiding (fragile: same class, empty viewport shows both; app's `domEventHandlers` lost). One Angular view per visible line for a chevron. Angular adds nothing |
 | Completion side box | New socket `ngxCodeMirrorCompletionInfo`: own tooltip beside selected row, from `selectedCompletion()`. Works for any source, language packages too. Flips at screen edge ✔ Hides native box |
 | Cleanup, no end signal | After each editor update: view whose element left the page is destroyed. 5 rounds of completion + lint hover: none left over, none reused after destroy. Editor destroyed: 0 left ✔ |
 
@@ -280,6 +280,11 @@ Later, if asked: cursor tooltip, custom gutter, inline widgets. Need ranges kept
 - Unified re-collapse bug: options fixed at creation, nothing rebuilt.
 - Unified never collapsing on load: text is in first state.
 - `[extensions]` input, multi token, theme service, `enabled` switch on unified diff.
+
+## Must be in the docs (when written)
+
+- Fold gutter is app config, no socket. Looks: `foldGutter({ openText, closedText })`, CSS on `.cm-foldGutter`, or `markerDOM` for own DOM. Icons (e.g. `@ng-icons` SVG strings): `markerDOM` builds the element.
+- `foldGutter()` raw at two levels = two columns: not a nearest-wins value. Replaceable per route: list it as a token (`FOLD_GUTTER`), provide the token again below. Same rule as every option-taking extension (see Scopes).
 
 ## Decided
 
