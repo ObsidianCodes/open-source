@@ -1,1 +1,12 @@
-export {};
+export { NgxCodeMirrorSearchPanel } from './lib/search-panel';
+export { NgxCodeMirrorSearchInputDirective } from './lib/search-input.directive';
+export { NgxCodeMirrorReplaceInputDirective } from './lib/replace-input.directive';
+export { NgxCodeMirrorSearchCaseSensitiveDirective } from './lib/search-case-sensitive.directive';
+export { NgxCodeMirrorSearchRegexpDirective } from './lib/search-regexp.directive';
+export { NgxCodeMirrorSearchWholeWordDirective } from './lib/search-whole-word.directive';
+export { NgxCodeMirrorSearchNextDirective } from './lib/search-next.directive';
+export { NgxCodeMirrorSearchPreviousDirective } from './lib/search-previous.directive';
+export { NgxCodeMirrorReplaceNextDirective } from './lib/replace-next.directive';
+export { NgxCodeMirrorReplaceAllDirective } from './lib/replace-all.directive';
+export { NgxCodeMirrorSelectAllMatchesDirective } from './lib/select-all-matches.directive';
+export { NgxCodeMirrorSearchCloseDirective } from './lib/search-close.directive';
