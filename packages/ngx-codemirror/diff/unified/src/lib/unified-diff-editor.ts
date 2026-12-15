@@ -57,6 +57,8 @@ import { UNIFIED_DIFF_CONFIG } from './config';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NgxCodeMirrorUnifiedDiffEditor {
+  private readonly host = inject(ɵCodeMirrorHostDirective);
+
   /** What `doc` is compared with. When it changes, edits in the editor stay. */
   readonly original = input<string | Text>('');
   /**
@@ -65,7 +67,6 @@ export class NgxCodeMirrorUnifiedDiffEditor {
    */
   readonly doc = input<string | Text>('');
 
-  private readonly host = inject(ɵCodeMirrorHostDirective);
   /** The editor: `run()`, `select()`, `view`... */
   readonly editor: CodeMirrorEditor = this.host;
 
