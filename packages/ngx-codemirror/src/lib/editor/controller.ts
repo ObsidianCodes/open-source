@@ -1,8 +1,8 @@
 import {
   DestroyRef,
   assertInInjectionContext,
+  afterRenderEffect,
   computed,
-  effect,
   inject,
   linkedSignal,
   signal,
@@ -57,16 +57,19 @@ export class ɵCodeMirrorController implements CodeMirrorEditor {
    *   isn't enough (a side of a `MergeView`).
    */
   constructor(private readonly openInView?: (doc: string | Text) => void) {
-    effect(() => {
-      const extensions = this.extensions();
-      const view = this.view();
-      if (!view || extensions === this.applied) return;
-      this.applied = extensions;
-      untracked(() =>
-        ɵdescribeConflict(() =>
-          view.dispatch({ effects: this.compartment.reconfigure(extensions) }),
-        ),
-      );
+    // After render: directives that add extensions have their inputs.
+    afterRenderEffect({
+      write: () => {
+        const extensions = this.extensions();
+        const view = this.view();
+        if (!view || extensions === this.applied) return;
+        this.applied = extensions;
+        untracked(() =>
+          ɵdescribeConflict(() =>
+            view.dispatch({ effects: this.compartment.reconfigure(extensions) }),
+          ),
+        );
+      },
     });
   }
 
