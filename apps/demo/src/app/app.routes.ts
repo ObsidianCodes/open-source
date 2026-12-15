@@ -5,5 +5,8 @@ export const appRoutes: Route[] = [
   { path: '', pathMatch: 'full', redirectTo: 'editor' },
   { path: 'editor', loadChildren: () => import('./pages/editor/route') },
   { path: 'diff', loadChildren: () => import('./pages/diff/route') },
+  { path: 'search', loadChildren: () => import('./pages/search/route') },
+  { path: 'lint', loadChildren: () => import('./pages/lint/route') },
+  { path: 'all-features', loadChildren: () => import('./pages/all-features/route') },
   { path: '**', redirectTo: 'editor' },
 ];
