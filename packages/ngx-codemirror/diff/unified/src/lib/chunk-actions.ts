@@ -9,12 +9,24 @@ export interface ChunkActions {
 }
 export const CHUNK_ACTIONS = new InjectionToken<ChunkActions>('CODE_MIRROR_CHUNK_ACTIONS');
 
-/** On `mousedown`, as CodeMirror's own buttons: a click would first move the cursor. Keyboard: the click it makes. */
+/**
+ * Both events go to `run()`, which keeps the one that acts. No condition in the binding: Angular
+ * cancels an event whose handler returns `false`.
+ */
 export const ACTION_HOST = {
   type: 'button',
-  '(mousedown)': '$event.button === 0 && run($event)',
-  '(click)': '$event.detail === 0 && run($event)',
+  '(mousedown)': 'run($event)',
+  '(click)': 'run($event)',
 };
+
+/**
+ * Mouse: the left button's `mousedown`, as CodeMirror's own buttons (a click would first move the
+ * cursor). Keyboard: the click it makes, which has no `mousedown`.
+ */
+function acts(event: Event): boolean {
+  const { button, detail } = event as MouseEvent;
+  return event.type === 'mousedown' ? button === 0 : detail === 0;
+}
 
 /** The change these controls are on, or else the one at the cursor. */
 export function runOnChunk(
@@ -23,6 +35,7 @@ export function runOnChunk(
   editor: CodeMirrorEditor,
   command: Command,
 ) {
+  if (!acts(event)) return;
   event.preventDefault();
   if (action) action(event);
   else editor.run(command);

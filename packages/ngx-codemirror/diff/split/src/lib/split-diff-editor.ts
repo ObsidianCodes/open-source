@@ -6,6 +6,7 @@ import {
   Renderer2,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
@@ -165,18 +166,21 @@ export class NgxCodeMirrorSplitDiffEditor implements SplitDiffSides {
     // After render: inputs are set, so the documents and extensions are in the first states.
     afterNextRender(() => this.mount());
 
-    // A revert template that comes or goes later.
+    // A revert template that comes or goes later. After render: the content query and the
+    // MergeView are settled, and this only writes CodeMirror's DOM.
     let mountedOptions: unknown;
-    effect(() => {
-      const options = this.options();
-      const merge = this.merge();
-      if (!merge) return;
-      const { revertControls, renderRevertControl } = options;
-      if (mountedOptions && mountedOptions !== options) {
-        untracked(() => merge.reconfigure({ revertControls, renderRevertControl }));
-      }
-      mountedOptions = options;
-      this.revertControl()?.watch(merge.dom);
+    afterRenderEffect({
+      write: () => {
+        const options = this.options();
+        const merge = this.merge();
+        if (!merge) return;
+        const { revertControls, renderRevertControl } = options;
+        if (mountedOptions && mountedOptions !== options) {
+          untracked(() => merge.reconfigure({ revertControls, renderRevertControl }));
+        }
+        mountedOptions = options;
+        this.revertControl()?.watch(merge.dom);
+      },
     });
 
     inject(DestroyRef).onDestroy(() => this.unmount());
