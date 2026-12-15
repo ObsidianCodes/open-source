@@ -10,6 +10,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       <nav>
         <a routerLink="/editor" routerLinkActive="active">Editor</a>
         <a routerLink="/diff" routerLinkActive="active">Diff</a>
+        <a routerLink="/search" routerLinkActive="active">Search</a>
+        <a routerLink="/lint" routerLinkActive="active">Lint</a>
+        <a routerLink="/all-features" routerLinkActive="active">All features</a>
       </nav>
     </header>
     <main><router-outlet /></main>
