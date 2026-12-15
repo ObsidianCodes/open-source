@@ -4,8 +4,11 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "rules": {
+    "angular/inject-first": "error"
+  },
   "env": {
     "builtin": true
-  }
+  },
+  "jsPlugins": ["./tools/oxlint/angular-plugin.mts"]
 }

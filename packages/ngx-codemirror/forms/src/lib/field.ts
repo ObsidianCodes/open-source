@@ -50,6 +50,9 @@ import { ɵCodeMirrorHostDirective } from '@obsidiancodes/ngx-codemirror';
   host: { '(focusout)': 'onFocusOut($event)' },
 })
 export class NgxCodeMirrorField implements FormValueControl<string> {
+  private readonly host = inject(ɵCodeMirrorHostDirective);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   /** The text. Set from outside (loaded, reset), it replaces the editor's: undo history starts over, the cursor stays. */
   readonly value = model('');
   /** No editing and no focus. */
@@ -61,8 +64,6 @@ export class NgxCodeMirrorField implements FormValueControl<string> {
   /** The user left the field. */
   readonly touch = output<void>();
 
-  private readonly host = inject(ɵCodeMirrorHostDirective);
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** The value the editor has: what it was given, or what it last wrote. */
   private current = '';
 
