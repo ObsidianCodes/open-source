@@ -12,6 +12,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <a routerLink="/diff" routerLinkActive="active">Diff</a>
         <a routerLink="/search" routerLinkActive="active">Search</a>
         <a routerLink="/lint" routerLinkActive="active">Lint</a>
+        <a routerLink="/autocomplete" routerLinkActive="active">Autocomplete</a>
+        <a routerLink="/folding" routerLinkActive="active">Folding</a>
+        <a routerLink="/language" routerLinkActive="active">Language</a>
         <a routerLink="/all-features" routerLinkActive="active">All features</a>
       </nav>
     </header>
