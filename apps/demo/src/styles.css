@@ -7,3 +7,13 @@
   --demo-gutter-text: #8b8f99;
   --demo-active-line: #eef3ff;
 }
+
+/* Diff controls live inside CodeMirror: global, and starting with .cm-editor to win over its own button styles. */
+.cm-editor .cm-chunkButtons button,
+.cm-merge-revert button {
+  color: inherit;
+}
+.cm-editor .cm-chunkButtons button {
+  border: 1px solid currentColor;
+  background: transparent;
+}

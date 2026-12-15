@@ -1,0 +1,11 @@
+- [ ] ngx-codemirror
+- [ ] ngx-codemirror-autocomplete
+- [ ] ngx-codemirror-collab
+- [ ] ngx-codemirror-commands
+- [ ] ngx-codemirror-diff
+- [ ] ngx-codemirror-i18n
+- [ ] ngx-codemirror-language
+- [ ] ngx-codemirror-lint
+- [ ] ngx-codemirror-search
+- [x] ngx-codemirror-theme
+- [x] ngx-codemirror-view 
