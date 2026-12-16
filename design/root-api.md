@@ -39,7 +39,7 @@ providers: [
 | `withExtensions([...])` | native extensions, or tokens of them. Merges with parent's |
 | `withTheme({ light, dark })` | theme extension per mode |
 | `CODE_MIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
-| `provideCodeMirrorHoverSource(factory)` | finds what hover tooltips show. Optional: default = word under the pointer. `factory`: injection context, returns `hoverAt`. Nearest wins |
+| `withHoverSource(factory)` | finds what hover tooltips show. Optional: default = word under the pointer. `factory`: injection context, returns `hoverAt`. Nearest wins |
 | `CODE_MIRROR_HOVER_SOURCE` | its token, for a class of your own |
 | `NgxCodeMirrorPanel` + header, content, footer; `NgxCodeMirrorHoverTooltipDirective`, `NgxCodeMirrorPlaceholder` | sockets: your UI inside CodeMirror |
 
@@ -250,7 +250,7 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 | Entry | Component (once) | Template (many) → gets | Behavior directives |
 |---|---|---|---|
-| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`hoverTime`, `hideOnChange`) → word under the pointer, or `data` from `provideCodeMirrorHoverSource()` | |
+| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`hoverTime`, `hideOnChange`) → word under the pointer, or `data` from `withHoverSource()` | |
 | root | `ngx-code-mirror-placeholder` | | |
 | `/search` | `ngx-code-mirror-search-panel` (`top`) | | `ngxCodeMirrorSearchInput`, `ngxCodeMirrorReplaceInput`, `ngxCodeMirrorSearchNext`, `ngxCodeMirrorSearchPrevious`, `ngxCodeMirrorReplaceNext`, `ngxCodeMirrorReplaceAll`, `ngxCodeMirrorSearchClose` |
 | `/lint` | | `ngxCodeMirrorLintMessage` → `Diagnostic` | |

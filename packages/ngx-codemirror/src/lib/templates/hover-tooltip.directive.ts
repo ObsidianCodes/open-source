@@ -6,7 +6,7 @@ import { ɵTemplateRendererDirective } from './template-renderer.directive';
 
 /**
  * The tooltip shown when the pointer rests on the text. `let-x` is the word there, as
- * `CodeMirrorHoveredWord`. To show something else: `provideCodeMirrorHoverSource()`.
+ * `CodeMirrorHoveredWord`. To show something else: `withHoverSource()` in `provideCodeMirror()`.
  *
  * @example
  * ```html
