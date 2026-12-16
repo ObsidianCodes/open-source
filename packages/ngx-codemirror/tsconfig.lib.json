@@ -15,7 +15,8 @@
     "search/src/**/*.ts",
     "lint/src/**/*.ts",
     "autocomplete/src/**/*.ts",
-    "language/src/**/*.ts"
+    "language/src/**/*.ts",
+    "i18n/src/**/*.ts"
   ],
   "exclude": [
     "src/**/*.spec.ts",
@@ -33,6 +34,8 @@
     "autocomplete/src/**/*.spec.ts",
     "autocomplete/src/**/*.test.ts",
     "language/src/**/*.spec.ts",
-    "language/src/**/*.test.ts"
+    "language/src/**/*.test.ts",
+    "i18n/src/**/*.spec.ts",
+    "i18n/src/**/*.test.ts"
   ]
 }
