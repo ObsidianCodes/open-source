@@ -31,7 +31,8 @@
       "@obsidiancodes/ngx-codemirror/autocomplete": [
         "./packages/ngx-codemirror/autocomplete/src/index.ts"
       ],
-      "@obsidiancodes/ngx-codemirror/language": ["./packages/ngx-codemirror/language/src/index.ts"]
+      "@obsidiancodes/ngx-codemirror/language": ["./packages/ngx-codemirror/language/src/index.ts"],
+      "@obsidiancodes/ngx-codemirror/i18n": ["./packages/ngx-codemirror/i18n/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

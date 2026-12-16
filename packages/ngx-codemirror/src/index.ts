@@ -21,7 +21,7 @@ export { NgxCodeMirrorPlaceholder } from './lib/templates/placeholder';
 export { NgxCodeMirrorHoverTooltipDirective } from './lib/templates/hover-tooltip.directive';
 export {
   CODE_MIRROR_HOVER_SOURCE,
-  provideCodeMirrorHoverSource,
+  withHoverSource,
   type CodeMirrorHover,
   type CodeMirrorHoverSource,
   type CodeMirrorHoveredWord,

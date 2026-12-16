@@ -39,11 +39,13 @@ providers: [
 | `withExtensions([...])` | native extensions, or tokens of them. Merges with parent's |
 | `withTheme({ light, dark })` | theme extension per mode |
 | `CODE_MIRROR_THEME_MODE` | token: `Signal<'light' \| 'dark'>` |
-| `provideCodeMirrorHoverSource(factory)` | finds what hover tooltips show. Optional: default = word under the pointer. `factory`: injection context, returns `hoverAt`. Nearest wins |
+| `withHoverSource(factory)` | finds what hover tooltips show. Optional: default = word under the pointer. `factory`: injection context, returns `hoverAt`. Nearest wins |
 | `CODE_MIRROR_HOVER_SOURCE` | its token, for a class of your own |
 | `NgxCodeMirrorPanel` + header, content, footer; `NgxCodeMirrorHoverTooltipDirective`, `NgxCodeMirrorPlaceholder` | sockets: your UI inside CodeMirror |
 
 `/forms` reuses editor internals: how = decided when building it.
+
+`/i18n`: `withPhrases(map)`, `withPhraseFactory(factory)`. See Config → Phrases.
 
 ## 1. Editor
 
@@ -112,6 +114,19 @@ export const LINT = new InjectionToken<Extension>('LINT', {
 - Token looked up from the editor: nearest provider wins. Instance shared by editors under that provider.
 - Token may hold `Signal<Extension>`: live, own compartment. For values that change app-wide.
 
+### Phrases: `/i18n` (#18)
+
+```ts
+withPhrases(phrases)                                          // fixed: `$localize` build-time, hardcoded
+withPhraseFactory(() => map | Signal | Observable | Promise)  // injection context: i18n libs, runtime loads
+```
+
+- Adapter normalizes; never picks language. No `LOCALE_ID`, no locale packs, no lib adapters.
+- Merge per key: parents < `withPhrases` < `withPhraseFactory`. Both allowed on one level. Async: `{}` until first value → CodeMirror's English.
+- → `Signal<Extension>` of `EditorState.phrases.of(...)`: language switch = reconfigure, no rebuild.
+- Keys: `CodeMirrorPhraseKey`, types only, read from `@codemirror/*` sources. Recheck on version bump.
+- Features add items via `ɵitems`; `provideCodeMirror` makes one `EXTENSION_ITEMS` per level.
+
 ### Scopes
 
 Levels merge: child's extensions + parent's. Child's first ✔
@@ -169,7 +184,7 @@ export class Language {
 
 ### Order
 
-Directives' → `withExtensions` → theme → `config` → built-ins.
+Directives' → `withExtensions` / phrases (feature order) → theme → `config` → built-ins.
 
 Built-ins, always on, last so user's wins: `CSP_NONCE` → `EditorView.cspNonce`, `ErrorHandler` → `EditorView.exceptionSink`.
 
@@ -250,7 +265,7 @@ Config (DI) says *what runs*. Socket says *how it looks*.
 
 | Entry | Component (once) | Template (many) → gets | Behavior directives |
 |---|---|---|---|
-| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`hoverTime`, `hideOnChange`) → word under the pointer, or `data` from `provideCodeMirrorHoverSource()` | |
+| root | `ngx-code-mirror-panel` (`top`) | `ngxCodeMirrorHoverTooltip` (`hoverTime`, `hideOnChange`) → word under the pointer, or `data` from `withHoverSource()` | |
 | root | `ngx-code-mirror-placeholder` | | |
 | `/search` | `ngx-code-mirror-search-panel` (`top`) | | `ngxCodeMirrorSearchInput`, `ngxCodeMirrorReplaceInput`, `ngxCodeMirrorSearchNext`, `ngxCodeMirrorSearchPrevious`, `ngxCodeMirrorReplaceNext`, `ngxCodeMirrorReplaceAll`, `ngxCodeMirrorSearchClose` |
 | `/lint` | | `ngxCodeMirrorLintMessage` → `Diagnostic` | |

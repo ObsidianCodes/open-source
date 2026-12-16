@@ -14,6 +14,8 @@ export interface CodeMirrorFeature {
   readonly ɵkind: string;
   /** Internal. */
   readonly ɵproviders: readonly Provider[];
+  /** Internal: extension items this level adds, ahead of its parents'. */
+  readonly ɵitems?: readonly CodeMirrorExtensionItem[];
 }
 
 /**
@@ -49,7 +51,22 @@ export function provideCodeMirror(
         };
       },
     },
+    ...extensionItemsProvider(features.flatMap((feature) => feature.ɵitems ?? [])),
     ...features.flatMap((feature) => feature.ɵproviders),
+  ];
+}
+
+/** One provider for every feature's items: this level's, then the parents'. */
+function extensionItemsProvider(items: readonly CodeMirrorExtensionItem[]): Provider[] {
+  if (!items.length) return [];
+  return [
+    {
+      provide: EXTENSION_ITEMS,
+      useFactory: () => [
+        ...items,
+        ...(inject(EXTENSION_ITEMS, { skipSelf: true, optional: true }) ?? []),
+      ],
+    },
   ];
 }
 
@@ -75,18 +92,7 @@ export function provideCodeMirror(
  * ```
  */
 export function withExtensions(extensions: readonly CodeMirrorExtensionItem[]): CodeMirrorFeature {
-  return {
-    ɵkind: 'withExtensions',
-    ɵproviders: [
-      {
-        provide: EXTENSION_ITEMS,
-        useFactory: () => [
-          ...extensions,
-          ...(inject(EXTENSION_ITEMS, { skipSelf: true, optional: true }) ?? []),
-        ],
-      },
-    ],
-  };
+  return { ɵkind: 'withExtensions', ɵproviders: [], ɵitems: extensions };
 }
 
 /** The look in light and dark mode. Which one is active: `CODE_MIRROR_THEME_MODE`. Replaces the parents'. */
