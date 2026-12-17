@@ -1,0 +1,27 @@
+{
+  "name": "docs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/docs",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "vitepress dev", "cwd": "apps/docs" }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/**/*", "!{projectRoot}/.vitepress/{cache,dist}/**/*"],
+      "outputs": ["{projectRoot}/.vitepress/dist"],
+      "options": { "command": "vitepress build", "cwd": "apps/docs" }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "dependsOn": ["build"],
+      "options": { "command": "vitepress preview", "cwd": "apps/docs" }
+    }
+  }
+}
