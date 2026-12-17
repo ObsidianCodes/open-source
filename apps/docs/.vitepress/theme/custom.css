@@ -1,0 +1,50 @@
+/* brand: Angular red */
+:root {
+  --vp-c-brand-1: #c3002f;
+  --vp-c-brand-2: #a30027;
+  --vp-c-brand-3: #c3002f;
+  --vp-c-brand-soft: rgba(195, 0, 47, 0.12);
+}
+
+.dark {
+  --vp-c-brand-1: #ff6b8a;
+  --vp-c-brand-2: #f0476d;
+  --vp-c-brand-3: #c3002f;
+  --vp-c-brand-soft: rgba(255, 107, 138, 0.16);
+}
+
+/* ---------- example slot: StackBlitz goes here later ---------- */
+
+.example-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 180px;
+  margin: 16px 0;
+  padding: 24px;
+  border: 2px dashed var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  text-align: center;
+}
+
+.example-slot-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+.example-slot-title {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .example-slot-link {
+  font-size: 14px;
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  cursor: default;
+}
