@@ -19,7 +19,7 @@ export const appConfig: ApplicationConfig = {
 \`\`\`
 
 \`\`\`html [editor.html]
-<!-- Angular templates inside CodeMirror -->
+<!-- Angular templates for CodeMirror's UI -->
 <ngx-code-mirror-editor [doc]="source()">
   <ngx-code-mirror-panel top>
     <app-undo-button />

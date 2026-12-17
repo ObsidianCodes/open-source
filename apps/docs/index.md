@@ -4,7 +4,7 @@ layout: home
 hero:
   name: ngx-codemirror
   text: Angular adapter for CodeMirror 6.
-  tagline: CodeMirror's own API, without the friction of native JavaScript in Angular. Configure through DI, read state as signals, render Angular templates inside the editor.
+  tagline: CodeMirror's own API, without the friction of native JavaScript in Angular. Configure through DI, read state as signals, and use Angular templates for panels, tooltips and diff controls.
   actions:
     - theme: brand
       text: Get started
@@ -25,7 +25,7 @@ features:
     details: Inputs are signals, and so is the editor's state. Read anything with <code>select()</code> or the document with <code>doc()</code>. Light and dark themes follow your app's own signal.
     link: /guide/editor
     linkText: Editor & handle
-  - title: Templates inside CodeMirror
+  - title: Templates for CodeMirror's UI
     details: Panels, the placeholder, hover tooltips, lint messages, completion info, fold placeholders and diff controls are all ordinary Angular templates.
     link: /guide/hover
     linkText: Hover tooltip

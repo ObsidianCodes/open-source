@@ -12,7 +12,7 @@ ngx-codemirror is a young library, so AI coding agents are unlikely to know much
 
 ## 1. The ngx-codemirror skill
 
-The skill covers what an agent needs to write correct code with this library: which entry point to import from, how to configure editors through DI, how to read and change the text, how to put templates inside the editor, and where the library stops and CodeMirror begins. Agents that support [skills](https://skills.sh), such as Claude Code, Codex and Cursor, pick it up on their own whenever they work on editor code.
+The skill covers what an agent needs to write correct code with this library: which entry point to import from, how to configure editors through DI, how to read and change the text, which parts of the editor's UI take templates, and where the library stops and CodeMirror begins. Agents that support [skills](https://skills.sh), such as Claude Code, Codex and Cursor, pick it up on their own whenever they work on editor code.
 
 To install it:
 

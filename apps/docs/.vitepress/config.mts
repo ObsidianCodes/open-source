@@ -5,15 +5,16 @@ const DOMAIN = 'https://ngx-codemirror.obsidiancodes.com';
 
 // Intro of /llms.txt, the index AI agents read first.
 const llmsDescription =
-  'Angular adapter for CodeMirror 6. Configure editors through dependency injection, read editor state as signals, and render Angular templates inside CodeMirror: panels, tooltips, lint messages, completion info, fold placeholders, search panel and diff controls.';
+  'Angular adapter for CodeMirror 6. Configure editors through dependency injection, read editor state as signals, and use Angular templates for specific parts of the editor UI: panels, tooltips, lint messages, completion info, fold placeholders, search panel and diff controls.';
 
 const llmsDetails = `One npm package, \`@obsidiancodes/ngx-codemirror\`, with a root entry and secondary entry points: \`/forms\`, \`/diff/unified\`, \`/diff/split\`, \`/search\`, \`/lint\`, \`/autocomplete\`, \`/language\`, \`/i18n\`. Requires Angular 22.2 or newer.
 
-Mental model: CodeMirror's own extensions go into \`provideCodeMirror({}, withExtensions([...]))\` at any injector level. \`<ngx-code-mirror-editor>\` renders the editor. Components and \`ng-template\` directives placed inside that element become CodeMirror UI.
+Mental model: CodeMirror's own extensions go into \`provideCodeMirror({}, withExtensions([...]))\` at any injector level. \`<ngx-code-mirror-editor>\` renders the editor. The library's components and \`ng-template\` directives go inside that element, and each one fills a specific part of CodeMirror's UI.
 
 Constraints:
 - It is an adapter, not an abstraction layer. Extensions, commands and types come from the \`@codemirror/*\` packages, unchanged.
 - \`[doc]\` is one-way: typing never writes back. Read the text with \`getText()\` on demand, or use \`<ngx-code-mirror-field>\` from \`/forms\` for a value that stays in sync.
+- Templates go in those places only. Your own Angular content can't be placed in the text itself (no inline widgets or custom gutter markers).
 - Signal forms only. There is no \`ControlValueAccessor\`, so \`formControl\` and \`ngModel\` don't work.
 - \`provideCodeMirror()\` is the only provider function. Everything else is a \`with*()\` feature passed to it.
 - Before 1.0, so the API can change between versions.
@@ -24,7 +25,7 @@ Agent skill with ngx-codemirror patterns for coding agents: \`npx skills add obs
 
 export default defineConfig({
   title: 'ngx-codemirror',
-  description: 'CodeMirror 6 for Angular: signals, DI config, templates in CodeMirror sockets.',
+  description: 'CodeMirror 6 for Angular: signals, DI config, templates for panels, tooltips and diff controls.',
   cleanUrls: true,
   sitemap: { hostname: DOMAIN },
   lastUpdated: false,
