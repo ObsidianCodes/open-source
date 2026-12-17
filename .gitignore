@@ -50,3 +50,4 @@ __screenshots__/
 
 # VitePress
 apps/docs/.vitepress/cache
+release-checklist.md
