@@ -4,6 +4,7 @@ export default defineConfig({
   title: 'ngx-codemirror',
   description: 'CodeMirror 6 for Angular: signals, DI config, templates in CodeMirror sockets.',
   cleanUrls: true,
+  sitemap: { hostname: 'https://ngx-codemirror.obsidiancodes.com' },
   lastUpdated: false,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
   themeConfig: {
