@@ -1,3 +1,7 @@
+## 0.1.0-alpha.2 (2026-12-17)
+
+This was a version bump only for ngx-codemirror to align it with other projects, there were no code changes.
+
 ## 0.1.0-alpha.1 (2026-12-17)
 
 This was a version bump only for ngx-codemirror to align it with other projects, there were no code changes.
