@@ -73,6 +73,28 @@ Here's what each entry point exports:
 
 The [API reference](/api/core) has the complete list.
 
+## Working with AI
+
+If you use an AI coding agent, install the ngx-codemirror skill so it knows how the library works:
+
+::: code-group
+
+```bash [pnpm]
+pnpm dlx skills add obsidiancodes/skills --skill ngx-codemirror
+```
+
+```bash [npm]
+npx skills add obsidiancodes/skills --skill ngx-codemirror
+```
+
+```bash [bun]
+bunx skills add obsidiancodes/skills --skill ngx-codemirror
+```
+
+:::
+
+[Working with AI](/guide/working-with-ai) covers the alternatives, including docs in a format made for agents.
+
 ## Next
 
 Head over to [Getting started](/guide/getting-started) to set up your first editor in three steps.

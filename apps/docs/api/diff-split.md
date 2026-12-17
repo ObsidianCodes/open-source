@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/diff/split.'
+description: 'NgxCodeMirrorSplitDiffEditor, withSplitDiff, the wrappers for each side and the revert control directive.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/diff/split`

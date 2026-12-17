@@ -29,7 +29,7 @@ Everything below is built and documented in this guide:
 A few things still need to happen before we call the API stable:
 
 - **Tailwind v4 themes.** We want to confirm that Tailwind v4 emits the CSS variables that CodeMirror themes reference only from TypeScript, so those themes work out of the box in Tailwind projects ([#7](https://github.com/ObsidianCodes/open-source/issues/7)).
-- **Documentation.** This site is part of that work. The next step is a runnable StackBlitz example for each feature, embedded right in its page ([#26](https://github.com/ObsidianCodes/open-source/issues/26)).
+- **Documentation.** This site is part of that work. Each feature's page links to a runnable StackBlitz example.
 - **Tests.** Broader test coverage across the root entry and every secondary entry point.
 
 ## Under consideration

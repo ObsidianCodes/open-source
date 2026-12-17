@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/language.'
+description: 'NgxCodeMirrorFoldPlaceholderDirective and NgxCodeMirrorUnfoldDirective.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/language`

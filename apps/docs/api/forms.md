@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/forms.'
+description: 'NgxCodeMirrorField: inputs, value model, touch output and focus() of the signal forms control.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/forms`

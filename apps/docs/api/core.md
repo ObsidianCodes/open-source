@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror root entry.'
+description: 'Root entry: provideCodeMirror, withExtensions, withTheme, withHoverSource, NgxCodeMirrorEditor, the CodeMirrorEditor handle, panels, placeholder and hover tooltip.'
 ---
 
 # `@obsidiancodes/ngx-codemirror`

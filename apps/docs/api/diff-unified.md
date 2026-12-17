@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/diff/unified.'
+description: 'NgxCodeMirrorUnifiedDiffEditor, withUnifiedDiff and the accept, reject and chunk control directives.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/diff/unified`
