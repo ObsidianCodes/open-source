@@ -55,8 +55,8 @@ Everything ships in `@obsidiancodes/ngx-codemirror`. Each feature has its own im
 
 ## See it in action
 
-A small app that puts the pieces together: configuration through DI, a toolbar panel, hover tooltips, a custom search panel and a diff view.
+One editor, configured through DI. Its hover tooltips, lint messages, fold placeholders, completion info and search panel are all Angular templates.
 
-<LiveDemo title="ngx-codemirror playground" description="Loads only when you ask for it, so the page stays fast." />
+<LiveDemo title="ngx-codemirror playground" />
 
 </div>
