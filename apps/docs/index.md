@@ -4,7 +4,7 @@ layout: home
 hero:
   name: ngx-codemirror
   text: Angular adapter for CodeMirror 6.
-  tagline: CodeMirror's own API, without the friction of native JavaScript in Angular. Configure through DI, read state as signals, render Angular templates inside the editor.
+  tagline: Configure editors through dependency injection, read their state as signals, and use Angular templates for panels, tooltips and diff controls.
   actions:
     - theme: brand
       text: Get started
@@ -18,19 +18,19 @@ hero:
 
 features:
   - title: Configuration through DI
-    details: Call <code>provideCodeMirror()</code> at the app, route, component or directive level. Settings from each level combine, and the closest one wins.
+    details: Call <code>provideCodeMirror()</code> for the whole app, a route or a single component. Levels combine, and the closest one wins.
     link: /guide/configuration
     linkText: Configuration
-  - title: Signals in, signals out
-    details: Inputs are signals, and so is the editor's state. Read anything with <code>select()</code> or the document with <code>doc()</code>. Light and dark themes follow your app's own signal.
+  - title: State as signals
+    details: Read the document with <code>doc()</code> and any other state with <code>select()</code>. Light and dark themes follow your app's own signal.
     link: /guide/editor
     linkText: Editor & handle
-  - title: Templates inside CodeMirror
-    details: Panels, the placeholder, hover tooltips, lint messages, completion info, fold placeholders and diff controls are all ordinary Angular templates.
+  - title: Templates for CodeMirror's UI
+    details: Use your own markup for panels, the placeholder, hover tooltips, lint messages, completion info, fold placeholders, the search panel and diff controls.
     link: /guide/hover
     linkText: Hover tooltip
   - title: Native extensions
-    details: This isn't an abstraction layer. You pass CodeMirror extensions exactly as their packages export them.
+    details: Use any CodeMirror extension, exactly as its package exports it.
     link: /guide/scope
     linkText: Scope
 ---
@@ -39,7 +39,7 @@ features:
 
 ## One package, split by feature
 
-Everything ships in `@obsidiancodes/ngx-codemirror`. Each feature has its own import path, so your bundle only includes what you use.
+Each feature has its own import path, so your bundle only includes what you use.
 
 | Import path | Covers | Guide |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Everything ships in `@obsidiancodes/ngx-codemirror`. Each feature has its own im
 
 ## See it in action
 
-One editor, configured through DI. Its hover tooltips, lint messages, fold placeholders, completion info and search panel are all Angular templates.
+The tooltips, lint messages, fold placeholders, completion info and search panel in this editor are Angular templates.
 
 <LiveDemo title="ngx-codemirror playground" />
 

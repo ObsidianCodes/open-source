@@ -4,14 +4,14 @@ description: 'Unified and split diff editors, chunk controls and revert controls
 
 # Diff
 
-There are two diff entry points, and both require `@codemirror/merge`.
+Both diff editors require `@codemirror/merge`.
 
 | Entry point | Component | What it shows |
 | --- | --- | --- |
 | `…/diff/unified` | `<ngx-code-mirror-unified-diff-editor>` | One editor, with changes marked inline |
 | `…/diff/split` | `<ngx-code-mirror-split-diff-editor>` | Two editors, side by side |
 
-In both, the inputs are one-way. You read the texts back with `getText()` for the changed document and `getOriginal()` for the original.
+Inputs are one-way. Read the texts back with `getText()` and `getOriginal()`.
 
 ## Unified
 
@@ -39,17 +39,17 @@ In both, the inputs are one-way. You read the texts back with `getText()` for th
 | `run(command)` | Runs a command, such as `run(goToNextChunk)` or `run(undo)`. |
 | `editor` | The full [editor handle](/guide/editor#the-handle-codemirroreditor). |
 
-Accepting a change copies it into the original. Rejecting it puts the text back the way the original has it.
+Accepting a change copies it into the original. Rejecting it restores the original text.
 
 ### Options: `withUnifiedDiff`
 
-Takes the same options as `unifiedMergeView()`, except `original`, which comes from the input. The options are fixed once a diff is created, and a level's options replace its parent's.
+Takes the options of CodeMirror's `unifiedMergeView()`, except `original`, which is an input. They're read once, when the diff is created.
 
 ```ts
 provideCodeMirror({}, withUnifiedDiff({ collapseUnchanged: { margin: 2 }, highlightChanges: false }))
 ```
 
-`mergeControls` can be `true` (the default) for CodeMirror's buttons, or `false` for no buttons at all. To use buttons of your own, see the next section.
+`mergeControls: false` removes the accept and reject buttons, including your own from the next section.
 
 ### Your own chunk controls
 
@@ -64,10 +64,7 @@ provideCodeMirror({}, withUnifiedDiff({ collapseUnchanged: { margin: 2 }, highli
 </ngx-code-mirror-unified-diff-editor>
 ```
 
-Where you put `ngxCodeMirrorAcceptChunk` and `ngxCodeMirrorRejectChunk` decides which change they act on:
-
-- inside the template, they act on that template's change;
-- anywhere else in the editor, such as a panel, they act on the change at the cursor.
+Inside the template, the buttons act on that change. Elsewhere in the editor, such as in a panel, they act on the change at the cursor:
 
 ```html
 <ngx-code-mirror-panel top>
@@ -76,7 +73,7 @@ Where you put `ngxCodeMirrorAcceptChunk` and `ngxCodeMirrorRejectChunk` decides 
 ```
 
 ::: tip Styling
-CodeMirror applies its own styles to buttons in this spot (`.cm-deletedChunk button` gets white text and no border). To override them, start your selectors with `.cm-editor .cm-chunkButtons`.
+CodeMirror styles buttons here (white text, no border). To override that, start your selectors with `.cm-editor .cm-chunkButtons`.
 :::
 
 <Example title="Unified diff with own chunk controls" app="features" example="unified-diff-chunk-controls" />
@@ -115,13 +112,13 @@ ngx-code-mirror-split-diff-editor { height: 400px; }
 | `getText()`, `getOriginal()` | Return the two texts. |
 | `run(command)` | Runs a command on the `doc` side. |
 | `originalEditor`, `docEditor` | An [editor handle](/guide/editor#the-handle-codemirroreditor) for each side. |
-| `merge: Signal<MergeView \| null>` | For advanced use: the raw `MergeView`. A new one is created whenever `doc` changes. Don't call `destroy()` on it. |
+| `merge: Signal<MergeView \| null>` | The raw `MergeView`. `null` before it renders, and a new one whenever `doc` changes. Don't call `destroy()` on it. |
 
 Both sides get the extensions from your configuration.
 
 ### Options: `withSplitDiff`
 
-Takes `MergeView`'s options, except `renderRevertControl`. As with the unified view, they're fixed when the diff is created and replace the parent level's.
+Takes the options of CodeMirror's `MergeView`, except `renderRevertControl`. They're read once, when the diff is created.
 
 ```ts
 provideCodeMirror({}, withSplitDiff({ collapseUnchanged: {}, revertControls: 'a-to-b' }))
@@ -129,7 +126,7 @@ provideCodeMirror({}, withSplitDiff({ collapseUnchanged: {}, revertControls: 'a-
 
 ### Content for one side only
 
-To put sockets on just one side, wrap them in the element for that side:
+To add a panel or template to one side, wrap it:
 
 ```html
 <ngx-code-mirror-split-diff-editor [original]="before()" [doc]="after()">
@@ -144,7 +141,7 @@ To put sockets on just one side, wrap them in the element for that side:
 
 ### Your own revert control
 
-`ngxCodeMirrorRevertControl` renders a control between the two editors for each change, and pressing it reverts that change. `let-direction` is either `'a-to-b'` or `'b-to-a'`.
+`ngxCodeMirrorRevertControl` renders a control for each change, between the two editors. Pressing it reverts that change.
 
 ```html
 <ng-template ngxCodeMirrorRevertControl let-direction>
@@ -152,6 +149,6 @@ To put sockets on just one side, wrap them in the element for that side:
 </ng-template>
 ```
 
-The direction comes from `withSplitDiff({ revertControls })` and defaults to `'a-to-b'`, which brings back the original's text. The control works from the keyboard as well.
+`let-direction` is the `revertControls` option. The default, `'a-to-b'`, brings back the original's text. `'b-to-a'` copies the change into the original.
 
 <Example title="Split diff with revert controls" app="features" example="split-diff-revert-controls" />

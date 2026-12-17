@@ -4,17 +4,11 @@ description: 'The hover tooltip template, the default word source, your own hove
 
 # Hover tooltip
 
-`ngxCodeMirrorHoverTooltip` is a template that appears when the pointer rests over the text.
+`ngxCodeMirrorHoverTooltip` is a template that shows when the pointer rests on the text.
 
 ## Default: the word under the pointer
 
-This works without any setup. `let-x` receives the hovered word as a `CodeMirrorHoveredWord`:
-
-| Field | What it holds |
-| --- | --- |
-| `text` | The word itself. |
-| `from` | The offset where it starts. |
-| `to` | The offset where it ends. |
+Without any setup, `let-x` is the hovered word, with its `text` and its `from` and `to` offsets.
 
 ```html
 <ngx-code-mirror-editor [doc]="source()">
@@ -24,100 +18,68 @@ This works without any setup. `let-x` receives the hovered word as a `CodeMirror
 </ngx-code-mirror-editor>
 ```
 
-The tooltip stays open while the pointer is over the word.
-
 | Input | Type | What it does |
 | --- | --- | --- |
-| `hoverTime` | `number` | How long to wait before showing the tooltip, in milliseconds. Defaults to 300. |
+| `hoverTime` | `number` | Milliseconds before the tooltip shows. Defaults to 300. |
 | `hideOnChange` | `boolean` | Hides the tooltip when the text or the selection changes. |
 
 <Example title="Hover: word under the pointer" app="hover" example="hover-word" />
 
 ## Your own source
 
-When you want to show something other than the word (symbol docs, type information, the result of a lookup), register your own source with `withHoverSource()` in `provideCodeMirror()`:
+To show something else, such as docs or type information, add `withHoverSource()` to `provideCodeMirror()`:
 
 ```ts
 provideCodeMirror(
   {},
   withHoverSource(() => {
-    const symbols = inject(SymbolIndex);           // inject() here: the factory runs once, in an injection context
-    return (view, pos, side) => {
-      const symbol = symbols.find(view.state, pos);
-      if (!symbol) return null;                     // returning null means no tooltip
-      return { pos: symbol.from, end: symbol.to, data: symbol };
+    const docs = inject(KeywordDocs); // runs once, in an injection context
+    return ({ state }, pos) => {
+      const range = state.wordAt(pos);
+      if (!range) return null;
+      const word = state.sliceDoc(range.from, range.to);
+      const doc = docs.get(word);
+      return doc ? { pos: range.from, end: range.to, data: { word, doc } } : null;
     };
   }),
 )
 ```
 
-The factory returns a function with the signature `(view, pos, side) => CodeMirrorHover<T> | null | Promise<…>`.
-
-- `pos` is the document offset under the pointer. `side` tells you whether the pointer is before that position (`-1`) or after it (`1`).
-- The function can be async. If you need to ask a server, return a promise.
-
-What it returns is a `CodeMirrorHover<T>`:
+The inner function gets the view, the document offset under the pointer, and the side of that offset the pointer is on (`-1` before, `1` after). It can return a promise. Return `null` for no tooltip, or:
 
 | Field | What it holds |
 | --- | --- |
-| `pos` | The start of the range the tooltip is about. |
-| `end?` | The end of that range. The tooltip stays open while the pointer is anywhere inside it. |
+| `pos` | Start of the range the tooltip is about. |
+| `end?` | End of that range. The tooltip stays open while the pointer is inside it. |
 | `above?` | Show the tooltip above the text when there's room. |
-| `data` | Whatever your template should receive as `let-x`. |
+| `data` | What your template receives as `let-x`. |
 
-If you already have a class that does this, provide the token directly:
+The closest source wins, so a component can override the app's.
+
+If you already have a class with a `hoverAt(view, pos, side)` method (the `CodeMirrorHoverSource<T>` interface), provide it directly:
 
 ```ts
 { provide: CODE_MIRROR_HOVER_SOURCE, useExisting: SymbolHoverService }
 ```
 
-The class implements `CodeMirrorHoverSource<T>`, which has a single method, `hoverAt(view, pos, side)`.
-
 <Example title="Hover: own source" app="hover" example="hover-own-source" />
-
-## Where to set it up
-
-| What you need | What to do |
-| --- | --- |
-| The word is enough | Just add the template. No provider needed. |
-| Something else, in some editors | Call `withHoverSource()` in that component's or route's `provideCodeMirror()`. |
-| Something else, across the whole app | Make the same call in `app.config.ts`. |
-
-The closest source wins, so a component's source overrides the app's.
 
 ## Limitation: the empty box
 
-The default source answers for **every** word, and the tooltip box is created before your template gets a chance to decide anything. So if you try to filter words inside the template, you end up with an empty box over every word you skip:
+The tooltip box is created before your template runs. If you filter words in the template, every word you skip shows an empty box:
 
 ```html
-<!-- ✗ shows an empty box over every word that isn't a keyword -->
+<!-- ✗ empty box over every word that isn't a keyword -->
 <ng-template ngxCodeMirrorHoverTooltip let-word>
   @if (keywords.has(word.text)) { {{ docs[word.text] }} }
 </ng-template>
 ```
 
-To skip words properly, write your own source and return `null` for the ones you don't want. Then no box is created at all.
-
-```ts
-withHoverSource(() => {
-  const docs = inject(KeywordDocs);
-  return ({ state }, pos) => {
-    const range = state.wordAt(pos);
-    if (!range) return null;
-    const word = state.sliceDoc(range.from, range.to);
-    const doc = docs.get(word);
-    return doc ? { pos: range.from, end: range.to, data: { word, doc } } : null;
-  };
-})
-```
+Filter in your own source instead, by returning `null` as in the example above.
 
 ## Typed `let-x`
 
-With the plain directive, `let-x` is typed as `any`, because its type can't be worked out from DI. If you want it typed, or you need several tooltips that each use a different source, write your own directive that:
-
-- uses ours as a host directive,
-- provides its own source, and
-- declares an `ngTemplateContextGuard`.
+`let-x` is typed as `any`, because its type can't come from DI. To type it, or to use several tooltips with a source each, write your own directive. It uses ours as a host directive, provides its own source and declares an `ngTemplateContextGuard`:
 
 ```ts
 export interface SymbolInfo {

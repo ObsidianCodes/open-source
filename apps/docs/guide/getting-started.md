@@ -6,7 +6,7 @@ description: 'Your first ngx-codemirror editor: provide the configuration, place
 
 ## 1. Provide the configuration
 
-In `app.config.ts`, call `provideCodeMirror()`. The extensions come straight from CodeMirror's packages, unchanged.
+Call `provideCodeMirror()` in `app.config.ts`:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -24,11 +24,9 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-You can also skip this step. Without any configuration you get a plain CodeMirror editor with no extensions.
+This step is optional. Without it, you get a plain editor with no extensions.
 
 ## 2. Place the editor
-
-Add `NgxCodeMirrorEditor` to your component's imports and use it in the template:
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -53,17 +51,17 @@ export class SourceComponent {
 
 ## 3. Read the text
 
-The `[doc]` binding only goes one way. It opens a document in the editor, but typing doesn't write anything back to your signal. When you need the text, ask the editor for it:
+`[doc]` is one-way: it opens a document, and typing doesn't change your signal. Ask the editor for the text instead:
 
-- `getText()` returns the text as a string. It builds a new string every time you call it, so call it when you actually need the text (on save, for instance) rather than on every keystroke.
-- `doc()` is a signal holding CodeMirror's `Text` object. No string gets built.
-- `select(fn)` turns any state you derive from the editor into a signal.
+- `getText()` returns a string. It builds a new one on each call, so use it on save, not on every keystroke.
+- `doc()` is a signal with CodeMirror's `Text` object. It doesn't build a string.
+- `select(fn)` turns any other editor state into a signal.
 
-If you need a string that stays in sync as the user types, say for a form, use [`<ngx-code-mirror-field>`](/guide/forms) instead.
+For a string that updates as the user types, use [`<ngx-code-mirror-field>`](/guide/forms).
 
 <Example title="Basic editor" app="basics" example="basic-editor" />
 
 ## Next
 
-- [Configuration](/guide/configuration) covers injector levels, tokens and themes.
-- [Editor & handle](/guide/editor) covers everything you can do through `#editor`.
+- [Configuration](/guide/configuration): levels, tokens and themes.
+- [Editor & handle](/guide/editor): everything `#editor` can do.
