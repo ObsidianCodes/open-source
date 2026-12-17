@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/search.'
+description: 'NgxCodeMirrorSearchPanel and the input, checkbox and button directives for its parts.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/search`

@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/autocomplete.'
+description: 'NgxCodeMirrorCompletionInfoDirective and NgxCodeMirrorCompletionOptionDirective, with their template context.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/autocomplete`

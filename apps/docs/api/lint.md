@@ -1,5 +1,5 @@
 ---
-description: 'API reference for @obsidiancodes/ngx-codemirror/lint.'
+description: 'NgxCodeMirrorLintMessageDirective and its template context.'
 ---
 
 # `@obsidiancodes/ngx-codemirror/lint`

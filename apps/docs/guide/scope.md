@@ -25,8 +25,8 @@ ngx-codemirror is an adapter. Its job is to make CodeMirror comfortable to use f
 
 If your question is "which extension do I need?", CodeMirror's own documentation has the answer. These docs are about how to use it from Angular.
 
-- CodeMirror reference: <a>codemirror.net/docs/ref</a>
-- CodeMirror examples: <a>codemirror.net/examples</a>
+- CodeMirror reference: [codemirror.net/docs/ref](https://codemirror.net/docs/ref/)
+- CodeMirror examples: [codemirror.net/examples](https://codemirror.net/examples/)
 
 ## What's coming
 

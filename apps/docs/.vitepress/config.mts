@@ -1,12 +1,46 @@
 import { defineConfig } from 'vitepress';
+import llmstxt from 'vitepress-plugin-llms';
+
+const DOMAIN = 'https://ngx-codemirror.obsidiancodes.com';
+
+// Intro of /llms.txt, the index AI agents read first.
+const llmsDescription =
+  'Angular adapter for CodeMirror 6. Configure editors through dependency injection, read editor state as signals, and render Angular templates inside CodeMirror: panels, tooltips, lint messages, completion info, fold placeholders, search panel and diff controls.';
+
+const llmsDetails = `One npm package, \`@obsidiancodes/ngx-codemirror\`, with a root entry and secondary entry points: \`/forms\`, \`/diff/unified\`, \`/diff/split\`, \`/search\`, \`/lint\`, \`/autocomplete\`, \`/language\`, \`/i18n\`. Requires Angular 22.2 or newer.
+
+Mental model: CodeMirror's own extensions go into \`provideCodeMirror({}, withExtensions([...]))\` at any injector level. \`<ngx-code-mirror-editor>\` renders the editor. Components and \`ng-template\` directives placed inside that element become CodeMirror UI.
+
+Constraints:
+- It is an adapter, not an abstraction layer. Extensions, commands and types come from the \`@codemirror/*\` packages, unchanged.
+- \`[doc]\` is one-way: typing never writes back. Read the text with \`getText()\` on demand, or use \`<ngx-code-mirror-field>\` from \`/forms\` for a value that stays in sync.
+- Signal forms only. There is no \`ControlValueAccessor\`, so \`formControl\` and \`ngModel\` don't work.
+- \`provideCodeMirror()\` is the only provider function. Everything else is a \`with*()\` feature passed to it.
+- Before 1.0, so the API can change between versions.
+
+Runnable source for every example in these docs: https://github.com/ObsidianCodes/ngx-codemirror-examples
+
+Agent skill with ngx-codemirror patterns for coding agents: \`npx skills add obsidiancodes/skills --skill ngx-codemirror\`.`;
 
 export default defineConfig({
   title: 'ngx-codemirror',
   description: 'CodeMirror 6 for Angular: signals, DI config, templates in CodeMirror sockets.',
   cleanUrls: true,
-  sitemap: { hostname: 'https://ngx-codemirror.obsidiancodes.com' },
+  sitemap: { hostname: DOMAIN },
   lastUpdated: false,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
+  ],
+  vite: {
+    plugins: [
+      // Writes /llms.txt, /llms-full.txt and a .md file next to every page.
+      llmstxt({
+        domain: DOMAIN,
+        customTemplateVariables: { description: llmsDescription, details: llmsDetails },
+      }),
+    ],
+  },
   themeConfig: {
     logo: '/logo.svg',
     nav: [
@@ -25,6 +59,7 @@ export default defineConfig({
           { text: 'Panels & placeholder', link: '/guide/panels' },
           { text: 'Hover tooltip', link: '/guide/hover' },
           { text: 'Scope', link: '/guide/scope' },
+          { text: 'Working with AI', link: '/guide/working-with-ai' },
           { text: 'Roadmap', link: '/guide/roadmap' },
         ],
       },
