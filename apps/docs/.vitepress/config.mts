@@ -12,7 +12,7 @@ const llmsDetails = `One npm package, \`@obsidiancodes/ngx-codemirror\`, with a 
 Mental model: CodeMirror's own extensions go into \`provideCodeMirror({}, withExtensions([...]))\` at any injector level. \`<ngx-code-mirror-editor>\` renders the editor. The library's components and \`ng-template\` directives go inside that element, and each one fills a specific part of CodeMirror's UI.
 
 Constraints:
-- It is an adapter, not an abstraction layer. Extensions, commands and types come from the \`@codemirror/*\` packages, unchanged.
+- Extensions, commands and types come from the \`@codemirror/*\` packages, unchanged.
 - \`[doc]\` is one-way: typing never writes back. Read the text with \`getText()\` on demand, or use \`<ngx-code-mirror-field>\` from \`/forms\` for a value that stays in sync.
 - Templates go in those places only. Your own Angular content can't be placed in the text itself (no inline widgets or custom gutter markers).
 - Signal forms only. There is no \`ControlValueAccessor\`, so \`formControl\` and \`ngModel\` don't work.

@@ -4,13 +4,11 @@ description: 'NgxCodeMirrorField: an editor that works as a signal forms control
 
 # Forms
 
-These components live in `@obsidiancodes/ngx-codemirror/forms`, which requires `@angular/forms`.
-
-`<ngx-code-mirror-field>` is an editor that works as a form control. Its value is a plain string, kept up to date as the user types.
+`<ngx-code-mirror-field>` is an editor whose value is a string that updates as the user types. Import it from `@obsidiancodes/ngx-codemirror/forms`, which requires `@angular/forms`.
 
 ## Signal forms
 
-Bind it with `[formField]`, like any other control:
+Bind it with `[formField]`:
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -27,11 +25,11 @@ export class QueryForm {
 }
 ```
 
-The form takes care of `disabled`, `invalid` and `required`, and it tracks the touched state and focus the same way it does for native inputs.
+The form sets `disabled`, `readonly`, `invalid` and `required`, and tracks touched state and focus.
 
 ## On its own
 
-You don't need a form to use it. Two-way binding with `[(value)]` works just as well:
+Use `[(value)]` without a form:
 
 ```html
 <ngx-code-mirror-field [(value)]="query" aria-label="Query" />
@@ -43,19 +41,19 @@ You don't need a form to use it. Two-way binding with `[(value)]` works just as 
 
 | Member | Type | What it does |
 | --- | --- | --- |
-| `value` | `model<string>` | The text. Setting it from outside (when loading or resetting, for example) replaces the editor's content and resets history, but the cursor stays where it was. |
+| `value` | `model<string>` | The text. Setting it from outside replaces the content and resets undo history. The cursor stays. |
 | `disabled` | `boolean` | Prevents editing and focus. |
 | `readonly` | `boolean` | Prevents editing. Focus, selection and copying still work. |
 | `invalid` | `boolean` | Announced to screen readers. |
 | `required` | `boolean` | Announced to screen readers. |
 | `aria-label`, `aria-labelledby` | `string` | The accessible name. |
-| `touch` | `output<void>` | Emits when the user leaves the field. Moving focus into one of the editor's own panels doesn't count. |
-| `focus()` | method | Moves the cursor into the editor. Signal forms call this too. |
+| `touch` | `output<void>` | Emits when the user leaves the field. Moving to one of its panels doesn't count. |
+| `focus()` | method | Focuses the editor. |
 
 ## Things to know
 
-- The field builds a new string on every edit. For large documents, use `<ngx-code-mirror-editor>` instead and call `getText()` when you need the text.
-- If you'd like the form to update less often, use the form's `debounce()`.
-- Give the field a name with `aria-label` or `aria-labelledby`. A `<label for>` can't reach CodeMirror's editable element.
-- Sockets work inside the field as well: panels, hover tooltips, the search panel and so on.
-- Reactive and template-driven forms (through `ControlValueAccessor`) aren't supported yet.
+- It builds a new string on every edit. For large documents, use `<ngx-code-mirror-editor>` and `getText()`.
+- To update the form less often, use the form's `debounce()`.
+- Name it with `aria-label` or `aria-labelledby`. `<label for>` can't reach CodeMirror's editable element.
+- Panels, tooltips and the other templates work inside it too.
+- Reactive and template-driven forms aren't supported yet.

@@ -2,7 +2,7 @@
 
 CodeMirror 6 for Angular. Configure editors through dependency injection, read their state as signals, and use Angular templates for its panels, tooltips, lint messages, completion info, fold placeholders, search panels and diff controls.
 
-It's an adapter, not an abstraction layer: you use CodeMirror's own extensions, exactly as their packages export them.
+Extensions are CodeMirror's own, used exactly as their packages export them.
 
 [Official docs](https://ngx-codemirror.obsidiancodes.com) · [Live demo](https://obsidiancodes.github.io/ngx-codemirror-examples/) · [Examples](https://github.com/ObsidianCodes/ngx-codemirror-examples)
 

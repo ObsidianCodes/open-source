@@ -4,11 +4,11 @@ description: 'provideCodeMirror, injector levels, withExtensions, tokens, withTh
 
 # Configuration
 
-All configuration goes through one function, `provideCodeMirror(config, ...features)`. The first argument holds plain values. Everything else is passed as a `with*()` feature.
+`provideCodeMirror(config, ...features)` takes plain values first, then `with*()` features:
 
 ```ts
 provideCodeMirror(
-  { tabSize: 2 },                              // plain values
+  { tabSize: 2 },
   withExtensions([history(), keymap.of(defaultKeymap)]),
   withTheme({ light: myLight, dark: oneDark }),
 )
@@ -18,43 +18,41 @@ Passing the same feature twice in one call throws an error in dev mode.
 
 ## Levels
 
-`provideCodeMirror()` can go in any `providers` array: the application config, a route, a component or a directive. It applies to every editor below that point.
-
-When several levels provide configuration, it all combines, and where two levels disagree, the closer one wins.
+Call it in any `providers` array: application, route, component or directive. It applies to every editor below.
 
 ```ts
-// app.config.ts: applies to every editor
+// app.config.ts: every editor
 provideCodeMirror({ tabSize: 2 }, withExtensions([history()]))
 
-// a component: applies to its own editors only.
+// a component: only its own editors.
 // tabSize is 4 here, and history() is still on.
 @Component({
   providers: [provideCodeMirror({ tabSize: 4 }, withExtensions([lineNumbers()]))],
 })
 ```
 
-Here's how each part combines with the level above it:
+Levels combine like this:
 
-| Part | Combined with the parent level by |
+| Part | Effect on the parent level |
 | --- | --- |
-| Values (`{ tabSize }` and so on) | Merging key by key, with this level's values taking precedence |
-| `withExtensions` | Adding this level's extensions ahead of the parent's |
-| `withTheme` | Replacing the parent's theme |
-| Other `with*()` features | Described on each feature's page |
+| Values (`{ tabSize }` and so on) | Merged key by key. The closest level wins. |
+| `withExtensions` | Added ahead of the parent's extensions. |
+| `withTheme`, `withHoverSource`, `withUnifiedDiff`, `withSplitDiff` | Replaces the parent's. |
+| `withPhrases`, `withPhraseFactory` | Merged key by key. The closest level wins. |
 
 ## Values
 
-The first argument is a `CodeMirrorConfig`. Any key you leave out falls back to CodeMirror's default.
+Keys you leave out use CodeMirror's default.
 
 | Key | Type | What it does |
 | --- | --- | --- |
 | `tabSize` | `number` | Width of a tab, in spaces. |
-| `lineSeparator` | `string` | The only string treated as a line break. When it's unset, any line break is accepted on input and `\n` is used on output. |
-| `allowMultipleSelections` | `boolean` | Allows several cursors at once. You also need `drawSelection()` for them to be visible. |
+| `lineSeparator` | `string` | The only string treated as a line break. By default, any line break is read and `\n` is written. |
+| `allowMultipleSelections` | `boolean` | Allows several cursors. Add `drawSelection()` to see them. |
 
 ## `withExtensions`
 
-Takes CodeMirror extensions exactly as their packages provide them. When two extensions compete, the one listed first wins, following CodeMirror's own precedence rules.
+Takes CodeMirror extensions as their packages export them. When two compete, the first one wins.
 
 ```ts
 withExtensions([lineNumbers(), history(), keymap.of([...defaultKeymap, ...historyKeymap])])
@@ -62,10 +60,7 @@ withExtensions([lineNumbers(), history(), keymap.of([...defaultKeymap, ...histor
 
 ### Tokens instead of extensions
 
-Some extensions can't simply be created up front. List an `InjectionToken` in their place when the extension:
-
-- needs to inject services, or
-- has to be swapped out at a level further down.
+List an `InjectionToken` instead of the extension when it needs to inject services, or when a lower level should be able to replace it.
 
 ```ts
 export const LINT = new InjectionToken<Extension>('LINT', {
@@ -78,25 +73,33 @@ export const LINT = new InjectionToken<Extension>('LINT', {
 provideCodeMirror({}, withExtensions([history(), LINT]))
 ```
 
-The token is resolved from each editor's own injector, so the closest provider wins. That means a component further down can replace the extension, or turn it off altogether:
+Each editor resolves the token from its own injector, so a component can replace or remove the extension:
 
 ```ts
-// a component further down: replace it
-providers: [{ provide: LINT, useFactory: () => linter(inject(StrictRules).check) }]
+// replace it
+providers: [
+  {
+    provide: LINT,
+    useFactory: () => {
+      const rules = inject(StrictRules);
+      return linter((view) => rules.check(view));
+    },
+  },
+]
 
-// or remove it
+// remove it
 providers: [{ provide: LINT, useValue: [] }]
 ```
 
-A token can also hold a `Signal<Extension>`. When the signal changes, the editor reconfigures in place, and extensions that didn't change keep their state.
+A token can also hold a `Signal<Extension>`. When the signal changes, the editor updates in place and the other extensions keep their state.
 
 ### "Config merge conflict"
 
-If the same extension is configured twice with different options (for example `autocompletion({...})` at two levels), CodeMirror throws a "Config merge conflict" error. ngx-codemirror adds a hint to that message explaining the fix: list the extension once, as a token, and provide the token again wherever the options need to be different.
+CodeMirror throws this error when the same extension is configured twice with different options, for example `autocompletion({...})` at two levels. To fix it, list the extension once as a token, and provide that token again where the options differ.
 
 ## `withTheme`
 
-Takes one theme extension per mode. If you leave a mode out, editors in that mode use CodeMirror's default look.
+Takes one theme extension per mode. A mode without a theme uses CodeMirror's default look.
 
 ```ts
 import { oneDark } from '@codemirror/theme-one-dark';
@@ -106,7 +109,7 @@ withTheme({ light: myLightTheme, dark: oneDark })
 
 ### Theme mode
 
-The active mode comes from `CODE_MIRROR_THEME_MODE`, a `Signal<'light' | 'dark'>`. Out of the box it's always `'light'`. Your app is the one that knows which mode it's in, so provide your own signal and every editor will follow it:
+`CODE_MIRROR_THEME_MODE` holds the active mode as a signal. The default is always `'light'`, so provide your app's own signal:
 
 ```ts
 @Injectable({ providedIn: 'root' })
@@ -118,13 +121,11 @@ export class AppTheme {
 { provide: CODE_MIRROR_THEME_MODE, useFactory: () => inject(AppTheme).mode }
 ```
 
-When the mode changes, the theme is swapped in place and `EditorView.darkTheme` is updated to match.
+When it changes, editors swap themes in place.
 
 <Example title="Light / dark theme switch" app="basics" example="theme-switch" />
 
 ## Other features
-
-The secondary entry points add more features. They work the same way: you pass them to `provideCodeMirror()`.
 
 | Feature | Entry point | Guide |
 | --- | --- | --- |
@@ -133,19 +134,12 @@ The secondary entry points add more features. They work the same way: you pass t
 | `withSplitDiff` | `/diff/split` | [Diff](/guide/diff#split) |
 | `withPhrases`, `withPhraseFactory` | `/i18n` | [Localization](/guide/i18n) |
 
-## Added automatically
-
-After your own extensions, every editor also gets:
-
-- the CSP nonce from Angular's `CSP_NONCE`, if you provide one, and
-- an error handler that forwards CodeMirror's errors to Angular's `ErrorHandler`.
-
 ## Extension order
 
-When extensions compete, the first one wins. For each editor, they're ordered like this:
+Each editor's extensions are ordered like this, and the first one wins:
 
-1. Extensions the editor adds for itself, through directives and sockets placed inside it.
-2. Your `withExtensions` items, starting with the closest level.
+1. Extensions added by directives and components on or inside the editor.
+2. Your `withExtensions` items, closest level first.
 3. The theme.
 4. Plain values such as `tabSize`.
-5. The CSP nonce and the error handler.
+5. Two the library always adds: Angular's `CSP_NONCE`, if you provide one, and a handler that sends CodeMirror's errors to Angular's `ErrorHandler`.

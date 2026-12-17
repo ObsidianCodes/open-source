@@ -4,9 +4,7 @@ description: 'Build your own search panel from plain inputs and buttons.'
 
 # Search panel
 
-This page uses `@obsidiancodes/ngx-codemirror/search`, which requires `@codemirror/search`.
-
-`<ngx-code-mirror-search-panel>` replaces CodeMirror's search panel with one you build yourself. You use ordinary `<input>` and `<button>` elements and put a directive on each, so the markup and styling are entirely up to you.
+`<ngx-code-mirror-search-panel>` replaces CodeMirror's search panel with your own inputs and buttons, each with a directive. Import it from `@obsidiancodes/ngx-codemirror/search`, which requires `@codemirror/search`.
 
 ```html
 <ngx-code-mirror-editor [doc]="source()">
@@ -22,21 +20,19 @@ This page uses `@obsidiancodes/ngx-codemirror/search`, which requires `@codemirr
 
 ## Key bindings
 
-The panel adds `search()` with its own `createPanel`, but the key bindings are still up to you. Add `searchKeymap` to your configuration:
+The panel doesn't add key bindings. Add `searchKeymap` to your configuration:
 
 ```ts
 provideCodeMirror({}, withExtensions([keymap.of(searchKeymap)]))
 ```
 
-For other `search()` options such as `scrollToMatch` or `literal`, add your own `search({...})` to your configuration. The two combine.
+For options such as `scrollToMatch` or `literal`, also add `search({...})`. Leave out `createPanel`, which the panel sets itself.
 
 ## Opening and closing
 
-This works the same way as with CodeMirror's panel: `openSearchPanel` (Mod-f), `closeSearchPanel` (Escape), or a button with `ngxCodeMirrorSearchClose`. From code, call `editor.run(openSearchPanel)`.
+With `searchKeymap`, Mod-f opens the panel and Escape closes it. From code, use `editor.run(openSearchPanel)` and `editor.run(closeSearchPanel)`.
 
-If the panel is closed and then reopened, it's still the same component, so whatever it was showing is still there.
-
-When the panel opens, the `ngxCodeMirrorSearchInput` field gets focus with its text selected.
+Opening it focuses the `ngxCodeMirrorSearchInput` field and selects its text. Closing it doesn't destroy the component, so its state is kept.
 
 | Input | Type | What it does |
 | --- | --- | --- |
@@ -44,7 +40,7 @@ When the panel opens, the `ngxCodeMirrorSearchInput` field gets focus with its t
 
 ## Parts
 
-For text fields and checkboxes:
+Inputs stay in sync with the editor's query, even when it changes from code or a key binding.
 
 | Directive | Goes on | What it does |
 | --- | --- | --- |
@@ -54,9 +50,7 @@ For text fields and checkboxes:
 | `ngxCodeMirrorSearchRegexp` | `input` (checkbox) | Treat the query as a regular expression. |
 | `ngxCodeMirrorSearchWholeWord` | `input` (checkbox) | Match whole words only. |
 
-The checkbox directives set `type="checkbox"` for you.
-
-For buttons:
+The last three set `type="checkbox"` for you.
 
 | Directive | What it does |
 | --- | --- |
@@ -67,8 +61,6 @@ For buttons:
 | `ngxCodeMirrorSelectAllMatches` | Puts a cursor on every match. |
 | `ngxCodeMirrorSearchClose` | Closes the panel and returns focus to the editor. |
 
-The inputs stay in sync with the editor's current query. If the query changes somewhere else, through a key binding or from code, the panel shows the change.
-
-Shortcuts that belong to the panel, such as Escape and Mod-g, work from any element inside it.
+Panel shortcuts such as Escape and Mod-g work from any element inside it.
 
 <Example title="Own search panel with replace" app="features" example="own-search-panel" />

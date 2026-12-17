@@ -4,11 +4,11 @@ description: 'Panels above or below the text, and the empty-editor placeholder.'
 
 # Panels & placeholder
 
-Panels and the placeholder are sockets: components you put inside the editor element, which CodeMirror then moves to the right place in its own DOM.
+Both are components you put inside the editor element.
 
 ## Panel
 
-`<ngx-code-mirror-panel>` appears below the text, or above it if you add `top`. It stays in view while the text scrolls.
+`<ngx-code-mirror-panel>` sits below the text, or above it with `top`. It stays in view while the text scrolls.
 
 ```html
 <ngx-code-mirror-editor [doc]="source()">
@@ -20,24 +20,11 @@ Panels and the placeholder are sockets: components you put inside the editor ele
 </ngx-code-mirror-editor>
 ```
 
-The parts are laid out in this order:
-
-| Part | Position |
-| --- | --- |
-| `<ngx-code-mirror-panel-header>` | First |
-| `<ngx-code-mirror-panel-content>` | In the middle |
-| Anything else | After the content |
-| `<ngx-code-mirror-panel-footer>` | Last |
-
-Every part is optional, and plain content without any of them works fine.
-
-| Input | Type | What it does |
-| --- | --- | --- |
-| `top` | `boolean` | Places the panel above the text. |
+The header, content and footer elements are optional. They always appear in that order, with any other content just before the footer.
 
 ### Opening and closing
 
-A panel is shown for as long as it exists, so you open and close it with `@if`:
+A panel is open for as long as it exists, so use `@if`:
 
 ```html
 <ngx-code-mirror-editor [doc]="source()">
@@ -47,20 +34,18 @@ A panel is shown for as long as it exists, so you open and close it with `@if`:
 </ngx-code-mirror-editor>
 ```
 
-You can have several panels at once. CodeMirror decides the order they appear in.
+An editor can have several panels. CodeMirror decides their order.
 
 <Example title="Status panel" app="basics" example="status-panel" />
 
 ## Placeholder
 
-`<ngx-code-mirror-placeholder>` is shown while the editor is empty.
+`<ngx-code-mirror-placeholder>` shows while the editor is empty. Screen readers get its text as `aria-placeholder`.
 
 ```html
 <ngx-code-mirror-editor>
   <ngx-code-mirror-placeholder>Type a query…</ngx-code-mirror-placeholder>
 </ngx-code-mirror-editor>
 ```
-
-Screen readers also get its text, as `aria-placeholder`.
 
 <Example title="Placeholder" app="basics" example="placeholder" />
