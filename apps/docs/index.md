@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: ngx-codemirror
-  text: CodeMirror 6, the Angular way.
-  tagline: Configure editors through dependency injection, read their state as signals, and render your own Angular templates inside CodeMirror's panels, tooltips and widgets. CodeMirror itself stays exactly as it is.
+  text: Angular adapter for CodeMirror 6.
+  tagline: CodeMirror's own API, without the friction of native JavaScript in Angular. Configure through DI, read state as signals, render Angular templates inside the editor.
   actions:
     - theme: brand
       text: Get started
@@ -37,11 +37,11 @@ features:
 
 <div class="vp-doc" style="max-width: 1152px; margin: 48px auto 0;">
 
-## Pick an entry point
+## One package, split by feature
 
-Everything ships in one package, `@obsidiancodes/ngx-codemirror`. It's split into entry points so you only import what you actually use.
+Everything ships in `@obsidiancodes/ngx-codemirror`. Each feature has its own import path, so your bundle only includes what you use.
 
-| Entry point | Use it for | Guide |
+| Import path | Covers | Guide |
 | --- | --- | --- |
 | `@obsidiancodes/ngx-codemirror` | The editor, configuration, panels, placeholder and hover tooltip | [Getting started](/guide/getting-started) |
 | `…/forms` | Using the editor as a signal forms control | [Forms](/guide/forms) |
@@ -52,5 +52,11 @@ Everything ships in one package, `@obsidiancodes/ngx-codemirror`. It's split int
 | `…/autocomplete` | The completion info box and extra content in completion rows | [Autocomplete](/guide/autocomplete) |
 | `…/language` | Your own fold placeholder | [Folding](/guide/folding) |
 | `…/i18n` | Translating CodeMirror's built-in text | [Localization](/guide/i18n) |
+
+## See it in action
+
+A small app that puts the pieces together: configuration through DI, a toolbar panel, hover tooltips, a custom search panel and a diff view.
+
+<LiveDemo title="ngx-codemirror playground" description="Loads only when you ask for it, so the page stays fast." />
 
 </div>
