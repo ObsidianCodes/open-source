@@ -32,4 +32,4 @@ The placeholder is rendered inline, as part of the line.
 
 The directive adds `codeFolding({ placeholderDOM, preparePlaceholder })`. That combines with any `codeFolding()` in your own configuration, unless yours sets those same two options.
 
-<Example title="Fold placeholder" />
+<Example title="Fold placeholder" app="features" example="fold-placeholder" />

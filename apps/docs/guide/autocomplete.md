@@ -31,7 +31,7 @@ In both templates below, `let-completion` is CodeMirror's `Completion`, and it's
 - It sits in the same place and uses the same classes (`cm-tooltip cm-completionInfo`), so themes style it like the original.
 - For screen readers, the selected row is described by the box.
 
-<Example title="Completion info box" />
+<Example title="Completion info box" app="features" example="completion-info-box" />
 
 ## Row content
 
@@ -49,7 +49,7 @@ In both templates below, `let-completion` is CodeMirror's `Completion`, and it's
 
 You can use several of these templates, each at a different position.
 
-<Example title="Completion row content" />
+<Example title="Completion row content" app="features" example="completion-row-content" />
 
 ## How it works
 

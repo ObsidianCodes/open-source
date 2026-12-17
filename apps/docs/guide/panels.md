@@ -49,7 +49,7 @@ A panel is shown for as long as it exists, so you open and close it with `@if`:
 
 You can have several panels at once. CodeMirror decides the order they appear in.
 
-<Example title="Status panel" />
+<Example title="Status panel" app="basics" example="status-panel" />
 
 ## Placeholder
 
@@ -63,4 +63,4 @@ You can have several panels at once. CodeMirror decides the order they appear in
 
 Screen readers also get its text, as `aria-placeholder`.
 
-<Example title="Placeholder" />
+<Example title="Placeholder" app="basics" example="placeholder" />

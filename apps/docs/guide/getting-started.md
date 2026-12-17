@@ -61,7 +61,7 @@ The `[doc]` binding only goes one way. It opens a document in the editor, but ty
 
 If you need a string that stays in sync as the user types, say for a form, use [`<ngx-code-mirror-field>`](/guide/forms) instead.
 
-<Example title="Basic editor" />
+<Example title="Basic editor" app="basics" example="basic-editor" />
 
 ## Next
 

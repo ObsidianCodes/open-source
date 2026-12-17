@@ -71,4 +71,4 @@ The inputs stay in sync with the editor's current query. If the query changes so
 
 Shortcuts that belong to the panel, such as Escape and Mod-g, work from any element inside it.
 
-<Example title="Own search panel with replace" />
+<Example title="Own search panel with replace" app="features" example="own-search-panel" />

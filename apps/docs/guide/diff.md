@@ -79,7 +79,7 @@ Where you put `ngxCodeMirrorAcceptChunk` and `ngxCodeMirrorRejectChunk` decides 
 CodeMirror applies its own styles to buttons in this spot (`.cm-deletedChunk button` gets white text and no border). To override them, start your selectors with `.cm-editor .cm-chunkButtons`.
 :::
 
-<Example title="Unified diff with own chunk controls" />
+<Example title="Unified diff with own chunk controls" app="features" example="unified-diff-chunk-controls" />
 
 ## Split
 
@@ -154,4 +154,4 @@ To put sockets on just one side, wrap them in the element for that side:
 
 The direction comes from `withSplitDiff({ revertControls })` and defaults to `'a-to-b'`, which brings back the original's text. The control works from the keyboard as well.
 
-<Example title="Split diff with revert controls" />
+<Example title="Split diff with revert controls" app="features" example="split-diff-revert-controls" />
