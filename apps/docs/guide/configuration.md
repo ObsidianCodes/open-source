@@ -120,7 +120,7 @@ export class AppTheme {
 
 When the mode changes, the theme is swapped in place and `EditorView.darkTheme` is updated to match.
 
-<Example title="Light / dark theme switch" />
+<Example title="Light / dark theme switch" app="basics" example="theme-switch" />
 
 ## Other features
 

@@ -36,4 +36,4 @@ provideCodeMirror({}, withExtensions([linter(myLintSource), lintGutter()]))
 - The template applies to diagnostics created while it exists. Once it's removed, new diagnostics go back to CodeMirror's plain text.
 - A diagnostic that has its own `renderMessage` keeps using it.
 
-<Example title="Lint message template" />
+<Example title="Lint message template" app="features" example="lint-message-template" />

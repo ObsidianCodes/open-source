@@ -31,7 +31,7 @@ The tooltip stays open while the pointer is over the word.
 | `hoverTime` | `number` | How long to wait before showing the tooltip, in milliseconds. Defaults to 300. |
 | `hideOnChange` | `boolean` | Hides the tooltip when the text or the selection changes. |
 
-<Example title="Hover: word under the pointer" />
+<Example title="Hover: word under the pointer" app="hover" example="hover-word" />
 
 ## Your own source
 
@@ -73,7 +73,7 @@ If you already have a class that does this, provide the token directly:
 
 The class implements `CodeMirrorHoverSource<T>`, which has a single method, `hoverAt(view, pos, side)`.
 
-<Example title="Hover: own source" />
+<Example title="Hover: own source" app="hover" example="hover-own-source" />
 
 ## Where to set it up
 
@@ -158,4 +158,4 @@ export class SymbolHoverDirective {
 </ng-template>
 ```
 
-<Example title="Hover: typed directive" />
+<Example title="Hover: typed directive" app="hover" example="hover-typed-directive" />

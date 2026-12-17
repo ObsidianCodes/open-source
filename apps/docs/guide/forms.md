@@ -37,7 +37,7 @@ You don't need a form to use it. Two-way binding with `[(value)]` works just as 
 <ngx-code-mirror-field [(value)]="query" aria-label="Query" />
 ```
 
-<Example title="Signal forms field" />
+<Example title="Signal forms field" app="features" example="signal-forms-field" />
 
 ## Inputs and outputs
 

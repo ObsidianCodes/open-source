@@ -124,4 +124,4 @@ export class WrapDirective {
 
 Every socket in the library is built this way.
 
-<Example title="Editor handle: undo, format, wrap" />
+<Example title="Editor handle: undo, format, wrap" app="basics" example="editor-handle" />
