@@ -1,6 +1,6 @@
 {
   "name": "@obsidiancodes/ngx-codemirror",
-  "version": "0.1.0-alpha.2",
+  "version": "0.2.0",
   "description": "Angular adapter for CodeMirror 6: signals, forms and DI-friendly extensions.",
   "keywords": [
     "angular",
