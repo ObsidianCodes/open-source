@@ -28,11 +28,6 @@ If your question is "which extension do I need?", CodeMirror's own documentation
 - CodeMirror reference: <a>codemirror.net/docs/ref</a>
 - CodeMirror examples: <a>codemirror.net/examples</a>
 
-## Not supported yet
+## What's coming
 
-| Topic | Status |
-| --- | --- |
-| Focus / blur signal | In triage |
-| Collaborative editing (`@codemirror/collab`) | Not planned for v1.0 |
-| Cursor tooltips, inline widgets and gutter markers as templates | Not planned for v1.0 |
-| `ControlValueAccessor` (reactive and template-driven forms) | After v1.0 |
+Scope describes what the library is for, and that won't change. Features that fit inside it but aren't built yet are listed on the [Roadmap](/guide/roadmap).

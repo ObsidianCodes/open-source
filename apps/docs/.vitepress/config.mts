@@ -11,6 +11,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/introduction' },
       { text: 'API', link: '/api/core' },
+      { text: 'Roadmap', link: '/guide/roadmap' },
     ],
     sidebar: [
       {
@@ -23,6 +24,7 @@ export default defineConfig({
           { text: 'Panels & placeholder', link: '/guide/panels' },
           { text: 'Hover tooltip', link: '/guide/hover' },
           { text: 'Scope', link: '/guide/scope' },
+          { text: 'Roadmap', link: '/guide/roadmap' },
         ],
       },
       {
