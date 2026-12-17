@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "pub:ci": "echo 'pub:ci: stable releases not enabled yet (pre-v1). Use pub:ci:alpha.' && exit 1",
+    "pub:ci:alpha": "nx release prerelease --preid alpha --skip-publish && echo 'run npm dist-tag add @obsidiancodes/ngx-codemirror@0.1.0-alpha.[your version] latest'"
+  },
   "dependencies": {
     "@angular/common": "~22.2.0",
     "@angular/compiler": "~22.2.0",
