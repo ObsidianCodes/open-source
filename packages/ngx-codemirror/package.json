@@ -1,7 +1,27 @@
 {
   "name": "@obsidiancodes/ngx-codemirror",
   "version": "0.0.1",
+  "description": "Angular adapter for CodeMirror 6: signals, forms and DI-friendly extensions.",
+  "keywords": [
+    "angular",
+    "codemirror",
+    "editor",
+    "signals"
+  ],
+  "homepage": "https://ngx-codemirror.obsidiancodes.com",
+  "bugs": {
+    "url": "https://github.com/ObsidianCodes/open-source/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ObsidianCodes/open-source.git",
+    "directory": "packages/ngx-codemirror"
+  },
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@angular/common": "^22.2.0",
     "@angular/core": "^22.2.0",

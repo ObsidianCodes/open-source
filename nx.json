@@ -44,9 +44,20 @@
   "release": {
     "projects": ["packages/*"],
     "projectsRelationship": "independent",
-    "version": {
-      "preVersionCommand": "pnpm exec nx run-many -t build",
-      "preserveLocalDependencyProtocols": false
+    "releaseTag": {
+      "pattern": "{projectName}@{version}"
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": {
+        "createRelease": "github",
+        "renderOptions": {
+          "authors": false,
+          "applyUsernameToAuthors": false,
+          "commitReferences": true,
+          "versionTitleDate": true
+        }
+      }
     }
   },
   "generators": {
