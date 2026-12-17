@@ -12,8 +12,7 @@ Everything in this guide: the editor and its configuration, themes, panels, plac
 
 ## Before 1.0
 
-- Finish the documentation ([#24](https://github.com/ObsidianCodes/open-source/issues/24)).
-- Broader test coverage for every entry point.
+Broader test coverage for every entry point.
 
 ## Under consideration
 
