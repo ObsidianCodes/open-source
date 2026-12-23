@@ -13,6 +13,12 @@ permissions:
 jobs:
   main:
     runs-on: ubuntu-latest
+    # Mapping form is required for expressions. An empty name is a no-op, so
+    # pull_request jobs never enter nx-protected and never see the read-write token.
+    environment:
+      name: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'nx-protected' || '' }}
+    env:
+      NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:

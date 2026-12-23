@@ -36,6 +36,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Main push and workflow_dispatch may write the Nx Cloud cache. Pull
+    # requests leave the name empty so they never receive the read-write token.
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'nx-protected' || '' }}
+    env:
+      NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
